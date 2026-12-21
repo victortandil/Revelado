@@ -54,7 +54,7 @@ import java.util.concurrent.Executors;
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net", BASE = "https://" + HOST + "/";
     static final String RELEASES = "https://github.com/victortandil/revelado/releases/download/";
-    static final int PICK = 1, SAVE_AS = 2, SOURCES = 3, MAX_SIDE = 4096;
+    static final int PICK_MANY = 4, PICK = 1, SAVE_AS = 2, SOURCES = 3, MAX_SIDE = 4096;
     static volatile MainActivity current;
 
     private WebView web;
@@ -250,6 +250,10 @@ public class MainActivity extends Activity {
             });
         }
         @JavascriptInterface public void pick(String id) { pickType(id, "image/*"); }
+        @JavascriptInterface public void pickMany(String id) {
+            pickId = id;
+            runOnUiThread(() -> { Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true); try { startActivityForResult(i, PICK_MANY); } catch (ActivityNotFoundException e) { js("r", id, null); } });
+        }
         @JavascriptInterface public void pickType(String id, String mime) {
             pickId = id;
             runOnUiThread(() -> { Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType(mime).addCategory(Intent.CATEGORY_OPENABLE); try { startActivityForResult(i, PICK); } catch (ActivityNotFoundException e) { js("r", id, null); } });
@@ -336,6 +340,7 @@ public class MainActivity extends Activity {
     @Override protected void onActivityResult(int q, int r, Intent d) {
         super.onActivityResult(q, r, d);
         if (q == PICK) { String id = pickId; pickId = null; if (id != null) js("r", id, r == RESULT_OK && d != null && d.getData() != null ? expose(d.getData()) : null); }
+        else if (q == PICK_MANY) { String id = pickId; pickId = null; if (id == null) return; StringBuilder b = new StringBuilder(); if (r == RESULT_OK && d != null) { ClipData c = d.getClipData(); if (c != null) for (int i = 0; i < c.getItemCount(); i++) { Uri u = c.getItemAt(i).getUri(); if (u != null) b.append(b.length() > 0 ? "\n" : "").append(expose(u)); } else if (d.getData() != null) b.append(expose(d.getData())); } js("r", id, b.length() == 0 ? null : b.toString()); }
         else if (q == SOURCES) { String u = updateUrl; updateUrl = null; if (u == null) return; if (getPackageManager().canRequestPackageInstalls()) io.execute(() -> update(u)); else js("upd", "error", "Para actualizar hay que permitir la instalación"); }
         else if (q == SAVE_AS) { final Job j = asJob; asJob = null; if (j == null) return; if (r != RESULT_OK || d == null || d.getData() == null) { drop(j); js("r", j.id, "cancel"); return; } io.execute(() -> { try { copy(j.file, d.getData()); js("r", j.id, "ok"); } catch (IOException e) { js("r", j.id, "error"); } drop(j); }); }
     }

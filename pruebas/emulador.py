@@ -26,6 +26,31 @@ class Web:
                 q = r['result']
                 if 'exceptionDetails' in q: raise RuntimeError(json.dumps(q['exceptionDetails'])[:900])
                 return q['result'].get('value')
+def nodos():
+    x = sh('uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml'); L = []
+    for n in re.findall(r'<node [^>]*>', x):
+        d = dict(re.findall(r'([\w-]+)="([^"]*)"', n)); b = list(map(int, re.findall(r'\d+', d.get('bounds', ''))))
+        if len(b) == 4: d['c'] = ((b[0] + b[2]) // 2, (b[1] + b[3]) // 2); L.append(d)
+    return L
+def elegir(w):
+    """Elige varias fotos con el selector real de Android y arma un collage."""
+    w.js('window.__s=__ui.COL.open()'); time.sleep(7); shot('12_selector'); L = nodos(); log('selector', sorted({d.get('package', '') for d in L}))
+    F = [d for d in L if re.match(r'(Photo|Foto) ', d.get('content-desc', '')) or re.search(r'icon_thumb|icon_mime_lg|item_root', d.get('resource-id', ''))]
+    vistos = []; [vistos.append(d['c']) for d in F if all(abs(d['c'][0] - v[0]) + abs(d['c'][1] - v[1]) > 150 for v in vistos)]; log('fotos a la vista', len(vistos))
+    if len(vistos) < 2: log([(d.get('text'), d.get('content-desc'), d.get('resource-id')) for d in L][:60])
+    docs = any('documentsui' in d.get('package', '') for d in L)
+    for i, (x, y) in enumerate(vistos[:4]): sh(f'input swipe {x} {y} {x} {y} 1200' if docs and i == 0 else f'input tap {x} {y}'); time.sleep(1.5)
+    shot('12b_elegidas'); B = [d for d in nodos() if re.match(r'(Add|Select|Open|Done|Agregar|Abrir|Listo)\b', d.get('text', '') or d.get('content-desc', '')) and d.get('text', '') != 'Select all']
+    if B: x, y = B[-1]['c']; sh(f'input tap {x} {y}')
+    time.sleep(10); n = w.js('return __ui.COL.st?__ui.COL.st.ph.filter(Boolean).length:0'); log('fotos recibidas', n); shot('13_collage')
+    if not n: sh('input keyevent 4'); time.sleep(2); w.js('const L=[];for(const c of ["#e55","#5b7","#57d"]){const v=document.createElement("canvas");v.width=900;v.height=600;const x=v.getContext("2d");x.fillStyle=c;x.fillRect(0,0,900,600);L.push(v)}await __ui.COL.test(L)'); time.sleep(2)
+    w.js('__ui.COL.st.num=true;__ui.COL.st.ph[0].bn=true;__ui.COL.st.ph[0].cap="Prueba";__ui.COL.st.ratio=210/297;__ui.COL.redraw()'); time.sleep(2); shot('13b_collage_a4')
+    w.js('document.querySelector("#cok").click()'); time.sleep(8); log('collage abierto', w.js('return [__E.W,__E.H]')); shot('13c_editor')
+    log('collage a PDF', w.js('const n=await import("/js/native.js");const c=await __E.exportCanvas(__E.W,__E.H,false);const b=await n.encode(c,"pdf",.92,"fit");return [b.size,await n.save(b,"collage.pdf","gallery")]'))
+    log('errores collage', w.js('return I.all().filter(e=>e.t=="error").map(e=>e.m+" | "+e.x.slice(0,200))'))
+    w.js('__back()'); time.sleep(1); w.js('const b=[...document.querySelectorAll("#sheet button")].find(b=>/Salir|Descartar|sin guardar/i.test(b.textContent));b&&b.click()'); time.sleep(1)
+    sh(f'am start -a android.intent.action.VIEW -t image/jpeg -d content://media/external/images/media/{FOTO[0]} --grant-read-uri-permission -n {PKG}/.MainActivity'); time.sleep(7); log('vuelve a la foto', w.js('return [__E.W,__E.H]'))
+FOTO = []
 def app():
     adb('install', '-r', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)
     log(sh('dumpsys webviewupdate | grep -i "current webview"').strip())
@@ -33,7 +58,7 @@ def app():
     m = re.search(r'_id=(\d+)', sh('content query --uri content://media/external/images/media --projection _id:_display_name'))
     sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(4); shot('1_inicio')
     log('inicio', w.js('return {gl:!!window.__E,ver:Nativo.version(),max:__E&&__E.maxSide,st:getComputedStyle(document.documentElement).getPropertyValue("--st"),ua:navigator.userAgent}'))
-    log('media', m and m.group(1))
+    log('media', m and m.group(1)); FOTO.append(m.group(1))
     sh(f'am start -a android.intent.action.VIEW -t image/jpeg -d content://media/external/images/media/{m.group(1)} --grant-read-uri-permission -n {PKG}/.MainActivity'); time.sleep(6); shot('2_abierta')
     log('abierta', w.js('return [__E.W,__E.H]'))
     log('equipo', w.js('return Nativo.device()'))
@@ -64,8 +89,10 @@ def app():
     log('guardar 12 MP', w.js('const n=await import("/js/native.js");const c=await __E.exportCanvas(__E.W,__E.H,true);const b=await n.encode(c,"jpg",.92);return [b.size,await n.save(b,"grande.jpg","gallery")]'))
     log('registro IA', w.js('return I.all().filter(e=>/IA|nativo/.test(e.m)).map(e=>e.t+" "+e.m+(e.n?" x"+e.n:""))')); log('errores', w.js('return I.all().filter(e=>e.t=="error").map(e=>e.m+" | "+e.x.slice(0,200))'))
     w.js('__back()'); w.js('__ui.openTool("texto");await new Promise(r=>setTimeout(r,1500));[...document.querySelectorAll(".tabs button")].find(b=>b.textContent=="Fondo").click();[...document.querySelectorAll(".tb button")].find(b=>b.textContent=="Redondeado").click()'); time.sleep(3); shot('6e_fondo'); w.js('__back()')
+    w.js('window.__s=__ui.openTool("formas")'); time.sleep(2); w.js('document.querySelectorAll("#panel .sh")[11].click();await new Promise(r=>setTimeout(r,300));[...document.querySelectorAll("#panel .cp")].find(b=>b.textContent=="Relleno").click()'); time.sleep(2); shot('6f_formas'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(2); log('forma', w.js('return [__E.layer.name,!!__E.layer.shp]')); w.js('__back();await __E.undo()')
+    elegir(w)
     log('descarga del modelo', w.js('const n=await import("/js/native.js");let u=0;const e=await n.getModel(v=>u=v);return [e||"bien",u,n.hasModel()]'))
-    try: log('máxima calidad', w.js('await __E.undo();await __E.undo();const m=await __E.wand([[__E.W*.52,__E.H*.52,1]]);const t=performance.now();const ok=await __E.inpaint(m,{best:true});return [ok,Math.round(performance.now()-t)]')); time.sleep(2); shot('8c_maxima')
+    try: log('máxima calidad', w.js('const m=await __E.wand([[__E.W*.52,__E.H*.52,1]]);const t=performance.now();const ok=await __E.inpaint(m,{best:true});return [ok,Math.round(performance.now()-t)]')); time.sleep(2); shot('8c_maxima')
     except Exception as e: log('máxima calidad: no pudo en el emulador', str(e)[:300])
 def actualizar():
     adb('uninstall', PKG); print(adb('install', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)); sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); log('antes', sh(f'dumpsys package {PKG} | grep versionName').strip())

@@ -5,7 +5,7 @@
 <main id="home">
   <header><h1><img id="logo" src="icono.png" alt="">Revelado</h1><button class="ib" id="hset" aria-label="Opciones"></button></header>
   <button id="hopen" class="key"><span id="hic"></span><b>Abrir una foto</b><small>de tu galería</small></button>
-  <div class="grid"><button id="hcont" class="key" hidden></button><button id="hblank" class="key"></button><button id="hsheet" class="key"></button><button id="hmine" class="key"></button><button id="htheme" class="key"></button><button id="hupd" class="key"></button></div>
+  <div class="grid"><button id="hcont" class="key" hidden></button><button id="hcol" class="key"></button><button id="hblank" class="key"></button><button id="hsheet" class="key"></button><button id="hmine" class="key"></button><button id="htheme" class="key"></button><button id="hupd" class="key"></button></div>
 </main>
 <section id="ed" hidden>
   <canvas id="gl"></canvas><canvas id="ov"></canvas>
@@ -15,6 +15,7 @@
   <div id="hint" hidden></div>
   <div id="dock"><div id="panel"></div><div id="tools"></div><nav id="nav"></nav></div>
 </section>
+<section id="col" hidden><div id="ctop"><button class="ib" id="cback" aria-label="Volver al inicio"></button><b>Collage</b><span style="flex:1"></span><button class="ib" id="cundo" aria-label="Deshacer" disabled></button><button id="cok" class="done">Listo</button></div><div id="cbox"><canvas id="ccv"></canvas></div><div id="cdock"></div></section>
 <div id="scrim" hidden></div><div id="sheet" hidden role="dialog"></div>
 <div id="upd" hidden></div><div id="toast" role="status"></div><div id="busy" hidden></div>
 <script type="module" src="js/ui.js"></script>

@@ -163,7 +163,7 @@ export class Engine {
   clearOp() { this.op = null; this.paint(); }
   bake(op, label) { // aplica a resolución completa y deja un paso en el historial
     const l = this.layer, t = this.gl.tex(l.img.w, l.img.h); this.renderOp(op, l, t, [0, 0, 1, 1], true); this.gl.mips(t);
-    const p = { img: this.mkRef(t) }; if (l.text) p.text = null; this.patchLayer(p, label);
+    const p = { img: this.mkRef(t) }; if (l.text) p.text = null; if (l.shp) p.shp = null; this.patchLayer(p, label);
   }
   applyOp(label) { const o = this.op; this.op = null; if (o) this.bake(o, label); }
 
@@ -371,7 +371,7 @@ export class Engine {
   layerCanvas(l = this.layer, max = 1400) { const G = this.gl, k = Math.min(1, max / Math.max(l.img.w, l.img.h)), w = Math.max(1, Math.round(l.img.w * k)), h = Math.max(1, Math.round(l.img.h * k)), t = G.tmp(w, h); G.draw(this.P('copy'), t, { uSrc: l.img.tex, uRegion: [0, 0, 1, 1], uLod: Math.max(0, Math.log2(1 / k)), uUn: 1 }); const d = new Uint8ClampedArray(G.read(t).buffer); G.rel(t); const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d', { willReadFrequently: true }).putImageData(new ImageData(d, w, h), 0, 0); c.k = k; return c; }
   eraseLayerMask(m, w, h, label) { const t = this.grayTex(m, w, h); this.bake({ kind: 'erase', p: {}, stroke: t, strokeUv: 1, noMask: true }, label); this.gl.del(t); }
   swapLayer(cv, dx, dy, label, i = this.state.active) { // cambia la imagen manteniendo su lugar; dx,dy: corrimiento del centro en px de la imagen vieja
-    const l = this.state.layers[i], c = Math.cos(l.rot), s = Math.sin(l.rot), X = dx * l.scale * l.fx, Y = dy * l.scale; this.patchLayer({ img: this.mkRef(this.gl.tex(cv.width, cv.height, cv, true)), x: l.x + X * c - Y * s, y: l.y + X * s + Y * c, text: null }, label, i); }
+    const l = this.state.layers[i], c = Math.cos(l.rot), s = Math.sin(l.rot), X = dx * l.scale * l.fx, Y = dy * l.scale; this.patchLayer({ img: this.mkRef(this.gl.tex(cv.width, cv.height, cv, true)), x: l.x + X * c - Y * s, y: l.y + X * s + Y * c, text: null, shp: null }, label, i); }
 
   // ---------- lectura ----------
   stats() { // muestra chica para automático e histograma

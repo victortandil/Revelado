@@ -6,6 +6,7 @@ window.__nat = (k, a, b) => { if (k === 'dl') dlCb && dlCb(a, b); else if (k ===
 export const onIncoming = f => { inCb = f; const p = N && N.pending(); if (p) f(p); };
 const call = fn => new Promise(r => { const id = String(seq++); wait[id] = r; fn(id); });
 export async function pickFile(mime, accept) { if (N) { const u = await call(id => N.pickType(id, mime)); return u ? loadUrl(u + '?raw') : null; } return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); }); }
+export async function pickImages(max) { if (N && N.pickMany) { const u = await call(id => N.pickMany(id)); return u ? Promise.all(u.split('\n').slice(0, max).map(loadUrl)) : []; } return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = max > 1; i.onchange = () => r([...i.files].slice(0, max)); i.oncancel = () => r([]); i.click(); }); }
 export async function pickImage() {
   if (N) { const u = await call(id => N.pick(id)); return u ? loadUrl(u) : null; }
   return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); });
