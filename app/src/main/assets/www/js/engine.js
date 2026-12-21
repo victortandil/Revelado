@@ -29,15 +29,15 @@ export class Engine {
     this.c = canvas; this.gl = new GL(canvas); this.state = null; this.undoS = []; this.redoS = []; this.refs = new Set();
     this.view = { s: 1, x: 0, y: 0 }; this.pad = { t: 60, b: 160 }; this.op = null; this.stroke = null; this.pendMask = null; this.showMask = 1; this.maskUse = 1;
     this.cache = new Map(); this.bg = [.09, .09, .09]; this.tint = [.95, .3, .25]; this.on = {}; this.dirty = false;
-    const mem = navigator.deviceMemory || 4; this.maxSide = Math.min(mem >= 4 ? 4096 : 3000, this.gl.maxTex); this.gpuBudget = (mem >= 6 ? 420 : 260) * 1e6; this.blobBudget = (mem >= 6 ? 700 : 400) * 1e6; this.maskCap = 2560;
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; console.warn('Android liberó la placa gráfica'); });
+    const mem = navigator.deviceMemory || 4; this.maxSide = Math.min(mem >= 4 ? 4096 : 3000, this.gl.maxTex); this.gpuBudget = Math.min((mem >= 6 ? 420 : 260) * 1e6, +(localStorage.getItem('gpub') || Infinity)); this.blobBudget = (mem >= 6 ? 700 : 400) * 1e6; this.maskCap = 2560;
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; this.gpuBudget = Math.max(120e6, this.gpuBudget * .6); try { localStorage.setItem('gpub', String(this.gpuBudget)); } catch (_) { } this.emit('lost'); });
     canvas.addEventListener('webglcontextrestored', () => this.restoreCtx());
   }
   async restoreCtx() {
     this.gl.init(); this.cache.clear(); this.stroke = this.pendMask = null; this.op = null; this.thumbT = null;
     for (const r of this.refs) r.tex = null;
     this.undoS = this.undoS.filter(s => this.refsOf(s).every(r => r.blob)); this.redoS = [];
-    this.lost = false; if (this.state) { try { await this.ensure(this.state); } catch (e) { this.emit('fatal'); } } this.emit('change'); this.paint();
+    this.lost = false; if (this.state) { try { await this.ensure(this.state); } catch (e) { this.emit('fatal'); } } this.emit('change'); this.paint(); this.emit('restored');
   }
   emit(k, ...a) { this.on[k] && this.on[k](...a); }
   P(k) { return this.gl.prog(k, SH[k] || ART[k]); }
@@ -134,6 +134,7 @@ export class Engine {
       case 'erase': prog = this.P('erase'); break;
       case 'clone': prog = this.P('clone'); u = { uOff: p.off, uHeal: p.heal ? 1 : 0, uHR: p.hr, uH: p.h }; break;
       case 'patch': prog = this.P('patch'); u = { uHR: p.hr, uH: p.h }; break;
+      case 'patcha': prog = this.P('patcha'); u = { uHR: p.hr, uH: p.h, uK: p.k ?? 1 }; break;
       case 'restore': prog = this.P('restore'); u = { uH: p.h }; break;
       case 'cutout': prog = this.P('cutout'); u = { uM: p.m, uB1: p.bg, uGhost: p.ghost || 0 }; break;
       case 'ojos': { const A = new Float32Array(96); p.e.slice(0, 24).forEach((q, i) => A.set([q.x * img.w, q.y * img.h, q.r * big, 0], i * 4)); prog = this.P('ojos'); u = { uP: A, uN: Math.min(24, p.e.length), uPet: p.pet ? 1 : 0, uK: p.k, uDk: p.dk }; break; }
@@ -280,6 +281,8 @@ export class Engine {
   grayTex(m, w, h) { const d = new Uint8Array(w * h * 4); for (let i = 0; i < w * h; i++) { d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = m[i]; d[i * 4 + 3] = 255; } return this.gl.tex(w, h, d); }
   layerPx(max) { // píxeles de la capa activa sobre blanco, como mucho de lado max
     const G = this.gl, img = this.layer.img, k = Math.min(1, max / Math.max(img.w, img.h)), w = Math.max(8, Math.round(img.w * k)), h = Math.max(8, Math.round(img.h * k)), t = G.tmp(w, h); G.draw(this.P('copy'), t, { uSrc: img.tex, uRegion: [0, 0, 1, 1], uLod: Math.max(0, Math.log2(1 / k)), uUn: 1 }); const px = G.read(t).slice(); G.rel(t); return { px, w, h, k }; }
+  regionPx(reg, max) { // píxeles de una zona de la capa activa (reg en uv de capa), como mucho de lado max
+    const G = this.gl, img = this.layer.img, rw = reg[2] * img.w, rh = reg[3] * img.h, k = Math.min(1, max / Math.max(rw, rh)), w = Math.max(8, Math.round(rw * k)), h = Math.max(8, Math.round(rh * k)), t = G.tmp(w, h); G.draw(this.P('region'), t, { uSrc: img.tex, uRegion: reg }); const px = G.read(t).slice(); G.rel(t); return { px, w, h, k }; }
   redAt(x, y, rad) { // busca la pupila roja cerca de (x, y) en uv de capa; rad relativo al lado mayor
     const G = this.gl, img = this.layer.img, big = Math.max(img.w, img.h), R = Math.max(6, rad * big), n = Math.min(160, Math.max(24, Math.round(R * 2))), t = G.tmp(n, n), sx = R * 2 / img.w, sy = R * 2 / img.h; G.draw(this.P('copy'), t, { uSrc: img.tex, uRegion: [x - sx / 2, y - sy / 2, sx, sy], uLod: Math.max(0, Math.log2(R * 2 / n)), uUn: 1 }); const d = G.read(t).slice(); G.rel(t);
     const m = new Uint8Array(n * n); for (let i = 0; i < m.length; i++) { const r = d[i * 4], g = Math.max(d[i * 4 + 1], d[i * 4 + 2]); if (r > 55 && (r - g) / r > .4 && Math.hypot(i % n - n / 2, (i / n | 0) - n / 2) < n / 2) m[i] = 1; }

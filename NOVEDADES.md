@@ -1,3 +1,7 @@
+**Cambiar cara** (Retoque, sin internet): elegís la foto con la cara nueva y se acomoda a la forma, el tamaño, la luz y el tono de la otra. Si hay varias caras, tocás cuál va con cuál
+- Máscara › Copiar ahora copia también lo marcado, para pegarlo en otra foto con Insertar › Pegar
+- Si Android libera la memoria gráfica, se ve un aviso mientras se recupera (antes quedaba la pantalla negra) y la app pasa a usar menos memoria
+
 **Nuevo grupo «En la nube»** (llevan el distintivo 🌐: la foto sale del teléfono)
 - Editar con palabras: escribís qué cambiar y lo hace FLUX.2 con tu cuenta de Cloudflare
 - Rellenar con palabras: marcás una zona con Máscara y decís qué poner; el resto queda igual
