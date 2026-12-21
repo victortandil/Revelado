@@ -1,21 +1,23 @@
 # Diagnóstico de AI Horde desde GitHub Actions (el entorno de desarrollo no llega a aihorde.net)
 import json, time, base64, io, urllib.request, sys
 from PIL import Image
-API = 'https://aihorde.net/api/v2/'; H = {'apikey': '0000000000', 'Client-Agent': 'Revelado:prueba:github.com/victortandil', 'Content-Type': 'application/json'}
+API = 'https://aihorde.net/api/v2/'; H = {'apikey': '0000000000', 'Client-Agent': 'Revelado:prueba:github.com/victortandil', 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0 (Linux; Android 14) Revelado'}
 OUT = []
 def log(*a): s = ' '.join(str(x) for x in a); print(s, flush=True); OUT.append(s)
 def req(method, path, body=None):
     r = urllib.request.Request(API + path, data=json.dumps(body).encode() if body is not None else None, headers=H, method=method)
     try:
-        with urllib.request.urlopen(r, timeout=60) as x: return x.status, json.loads(x.read() or b'{}')
-    except urllib.error.HTTPError as e: return e.code, json.loads(e.read() or b'{}')
+        with urllib.request.urlopen(r, timeout=60) as x: c, t = x.status, x.read()
+    except urllib.error.HTTPError as e: c, t = e.code, e.read()
+    try: return c, json.loads(t or b'{}')
+    except Exception: log('respuesta rara', method, path, c, t[:200]); return c, {}
 im = Image.open('pruebas/foto.jpg').convert('RGB'); im.thumbnail((512, 512)); w, h = (im.width // 64) * 64, (im.height // 64) * 64; im = im.resize((w, h))
 b = io.BytesIO(); im.save(b, 'WEBP', quality=90); SRC = base64.b64encode(b.getvalue()).decode()
 rgba = im.convert('RGBA'); px = rgba.load()
 for y in range(h // 3, 2 * h // 3):
     for x in range(w // 3, 2 * w // 3): px[x, y] = (0, 0, 0, 0)
 b = io.BytesIO(); rgba.save(b, 'WEBP', lossless=True); SRCA = base64.b64encode(b.getvalue()).decode()
-st, M = req('GET', 'status/models?type=image'); inp = sorted([m for m in M if 'inpaint' in m['name'].lower() and m['count'] > 0], key=lambda m: -m['count'])
+st, M = req('GET', 'status/models?type=image'); M = M if isinstance(M, list) else []; inp = sorted([m for m in M if 'inpaint' in m['name'].lower() and m['count'] > 0], key=lambda m: -m['count'])
 log('modelos de relleno', [(m['name'], m['count']) for m in inp[:5]])
 st, U = req('GET', 'find_user'); log('usuario anónimo', st, {k: U.get(k) for k in ('username', 'kudos', 'trusted')} if isinstance(U, dict) else U)
 base = lambda **p: {'sampler_name': 'k_euler_a', 'karras': True, 'cfg_scale': 7, 'steps': 20, 'width': w, 'height': h, 'n': 1, **p}
