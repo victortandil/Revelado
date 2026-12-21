@@ -36,6 +36,8 @@ def app():
     log('media', m and m.group(1))
     sh(f'am start -a android.intent.action.VIEW -t image/jpeg -d content://media/external/images/media/{m.group(1)} --grant-read-uri-permission -n {PKG}/.MainActivity'); time.sleep(6); shot('2_abierta')
     log('abierta', w.js('return [__E.W,__E.H]'))
+    log('memoria', sh('free -m | head -2'))
+    for paso, c in dict(modelo='const r=await fetch("/ai/objeto-a.onnx");return (await r.arrayBuffer()).byteLength', worker='const W=new Worker("/js/ai-worker.js",{type:"module"});W.onerror=e=>window.E1=e.message;await new Promise(r=>setTimeout(r,3000));W.terminate();return window.E1||"bien"', leer='const t=__E.flatten(1024,683);return __E.gl.read(t).length', sujeto='const m=await __E.subject();return !!m').items(): log(paso, w.js(c))
     log('varita', w.js('const t=performance.now();const m=await __E.wand([[__E.W*.52,__E.H*.52,1]]);__E.setMask(m);await new Promise(r=>setTimeout(r,500));return Math.round(performance.now()-t)')); shot('3_varita')
     log('eliminar', w.js('const t=performance.now();const ok=await __E.inpaint(__E.state.mask.tex);return [ok,Math.round(performance.now()-t)]')); time.sleep(1); shot('4_eliminado')
     log('sujeto', w.js('await __E.undo();const t=performance.now();const m=await __E.subject();return [!!m,Math.round(performance.now()-t)]'))
@@ -61,5 +63,5 @@ def actualizar():
 rc = 0
 try: globals()[sys.argv[1]]()
 except BaseException as e: rc = 1; log('FALLÓ', traceback.format_exc()); shot('falla')
-open(f'{OUT}/{sys.argv[1]}.txt', 'w').write('\n'.join(LOG)); open(f'{OUT}/{sys.argv[1]}_logcat.txt', 'w').write('\n'.join(l for l in adb('logcat', '-d').decode(errors='replace').splitlines() if re.search(r'Revelado|AndroidRuntime|chromium|PackageInst', l))[-60000:])
+open(f'{OUT}/{sys.argv[1]}.txt', 'w').write('\n'.join(LOG)); open(f'{OUT}/{sys.argv[1]}_logcat.txt', 'w').write('\n'.join(l for l in adb('logcat', '-d').decode(errors='replace').splitlines() if re.search(r'Revelado|AndroidRuntime|chromium|PackageInst|DEBUG|libc |lowmemory|Killing|has died|Fatal|crash|lmkd|cr_', l))[-150000:])
 sys.exit(rc)
