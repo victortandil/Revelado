@@ -26,6 +26,7 @@ La firma sale de dos secretos del repositorio: `ANDROID_KEYSTORE_BASE64` y `ANDR
 | MI-GAN (Picsart AI Research) | eliminar objetos | MIT |
 | LaMa (advimman), descarga opcional | eliminar objetos en máxima calidad | Apache 2.0 |
 | Depth Anything V2 Small, exportado por onnx-community (q4f16, sin modificar) | profundidad de la foto para las luces | Apache 2.0 |
+| MODNet (Zhanghan Ke y otros), pesos guardados en media precisión | recorte de personas y pelo | Apache 2.0 |
 | U²-Netp | sujeto y quitar fondo | Apache 2.0 |
 | Fluent Emoji (Microsoft) | emojis 3D e íconos | MIT |
 | Lucide | íconos | ISC |

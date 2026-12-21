@@ -1,11 +1,12 @@
-**Nuevo**
-- Perspectiva para la foto, los stickers y la máscara: arrastrás las 4 esquinas o usás pared, piso, techo y mesa
-- Enderezar: marcás un cartel, una hoja o una pantalla y queda de frente
-- 16 filtros luminosos, que aclaran la foto
+**Quitar fondo, renovado**
+- Vista previa: lo rojo es lo que se quita
+- Sensibilidad para ajustar cuánto abarca, y suavizado del borde
+- Sumar o restar partes con pincel o con la varita, y deshacer cada trazo
+- Automático, Persona, Objeto, tu máscara o empezar de cero
 
-**Máscara**
-- La línea punteada ya no queda en la pantalla principal; el cartel avisa que la máscara sigue activa
-- Invertir y quitar la máscara con un toque desde el cartel
-
-**Correcciones**
-- Collage: si una foto no se puede leer, las demás se agregan igual y la app avisa
+**Mejores cortes**
+- Personas: el recorte ahora respeta el pelo, mechón por mechón
+- Sujeto y Quitar fondo ya no confunden a la persona con lo que tiene detrás, y no los afecta el marco
+- Nueva herramienta Persona en el grupo Máscara
+- La varita mejora sola el borde del pelo cuando tocás a una persona
+- Refinar: botón Afinar pelo y bordes, que acomoda una máscara hecha a mano
