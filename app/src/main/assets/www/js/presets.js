@@ -34,4 +34,3 @@ export const ARTS = [
 ].map(([id, name, an, a, cn, cc]) => ({ id, name, an, a, cn, c: cc }));
 
 export const BLENDS = [['Normal', 0], ['Multiplicar', 1], ['Trama', 2], ['Superponer', 3], ['Luz suave', 4], ['Luz fuerte', 11], ['Oscurecer', 5], ['Aclarar', 6], ['Sumar', 8], ['Diferencia', 7], ['Color', 9], ['Luminosidad', 10]];
-export const FONTS = [['Moderna', 'Instrument'], ['Elegante', 'Playfair'], ['Cartel', 'Bebas'], ['Titular', 'Abril'], ['Manuscrita', 'Caveat'], ['Pincel', 'Pacifico'], ['Máquina', 'SpaceMono']];

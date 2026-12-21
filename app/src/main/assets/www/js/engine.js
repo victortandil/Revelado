@@ -67,7 +67,7 @@ export class Engine {
   patchLayer(p, label, i = this.state.active) { const layers = this.state.layers.slice(); layers[i] = { ...layers[i], ...p }; this.commit({ ...this.state, layers }, label); }
   live(p, i = this.state.active) { const layers = this.state.layers.slice(); layers[i] = { ...layers[i], ...p }; this.state = { ...this.state, layers }; this.paint(); }
   gc() {
-    const keep = new Set([...this.undoS, this.state, ...this.redoS].flatMap(s => this.refsOf(s))); if (this.orig) keep.add(this.orig);
+    const keep = new Set([...this.undoS, this.state, ...this.redoS].flatMap(s => this.refsOf(s))); if (this.orig) keep.add(this.orig); if (this.pin) keep.add(this.pin);
     for (const r of this.refs) if (!keep.has(r)) { this.gl.del(r.tex); r.tex = null; r.blob = null; this.refs.delete(r); }
     for (const [k, v] of this.cache) if (![...keep].some(r => k.startsWith(r.id + ':'))) { this.gl.del(v); this.cache.delete(k); }
     this.evict();
@@ -76,7 +76,7 @@ export class Engine {
   evict() {
     const cur = new Set(this.refsOf(this.state)); let b = 0; for (const r of this.refs) if (r.tex) b += r.w * r.h * 5.3;
     const old = [...this.undoS.flatMap(s => this.refsOf(s)), this.orig, ...this.redoS.slice().reverse().flatMap(s => this.refsOf(s))].filter(Boolean);
-    for (const r of old) { if (b <= this.gpuBudget) break; if (cur.has(r) || !r.tex) continue; this.toBlob(r); this.gl.del(r.tex); r.tex = null; b -= r.w * r.h * 5.3; }
+    for (const r of old) { if (b <= this.gpuBudget) break; if (cur.has(r) || r === this.pin || !r.tex) continue; this.toBlob(r); this.gl.del(r.tex); r.tex = null; b -= r.w * r.h * 5.3; }
     const blobs = () => { let n = 0; for (const r of this.refs) if (r.blob && !r.tex) n += r.w * r.h * 4; return n; };
     if (blobs() > this.blobBudget && this.undoS.length > 2) { this.undoS.shift(); this.gc(); }
   }
@@ -134,6 +134,8 @@ export class Engine {
       case 'erase': prog = this.P('erase'); break;
       case 'clone': prog = this.P('clone'); u = { uOff: p.off, uHeal: p.heal ? 1 : 0, uHR: p.hr, uH: p.h }; break;
       case 'patch': prog = this.P('patch'); u = { uHR: p.hr, uH: p.h }; break;
+      case 'restore': prog = this.P('restore'); u = { uH: p.h }; break;
+      case 'edge': prog = this.P('edge'); u = { uB1: this.blurTex(img, Math.max(1, big * p.r * .012)), uT: .35 + p.r * .12 }; break;
       case 'light': prog = this.P('light'); u = { uDir: p.dir }; break;
       case 'blur': { const r = Math.max(.5, p.v * p.v * big * .055); prog = this.P('blur'); u = { uType: p.type, uR: r * (p.type === 1 ? .9 : 1.6), uAng: p.ang || 0, uCen: p.cen || [.5, .5] }; if (p.type === 0) { u.uB1 = this.blurTex(img, r * .35, cap); u.uB2 = this.blurTex(img, r, cap); } break; }
       case 'pixel': prog = this.P('pixel'); u = { uR: Math.max(2, big * (.004 + p.v * p.v * .09)), uType: p.type }; break;
@@ -150,7 +152,7 @@ export class Engine {
   common(l, reg, op, mask = this.state.mask) {
     const a = op.area; return {
       uSrc: l.img.tex, uRegion: reg, uSize: [l.img.w, l.img.h], uDoc: [this.W, this.H], uToDoc: this.toDoc(l), uAmount: op.amount ?? 1,
-      uMaskMode: mask && this.maskUse && !op.noMask ? this.maskUse : 0, uMask: mask && mask.tex, uUseStroke: op.stroke ? 1 : 0, uStroke: op.stroke || null,
+      uMaskMode: mask && this.maskUse && !op.noMask ? this.maskUse : 0, uMask: mask && mask.tex, uUseStroke: op.stroke ? 1 : 0, uStrokeUv: op.strokeUv ? 1 : 0, uStroke: op.stroke || null,
       uArea: a && a.t ? a.t : 0, uAreaP: a && a.t ? [a.x, a.y, a.r, a.a || 0] : [0, 0, 1, 0], uAreaQ: a ? [a.soft, a.inv ? 1 : 0, 0] : [0, 0, 0],
     };
   }
@@ -347,6 +349,11 @@ export class Engine {
     G.draw(this.P('warp'), t, { uSrc: this.warpSrc, uA: M.mul(w.A, s2f), uSize: [this.warpSrc.w, this.warpSrc.h], uBgMode: bg.mode, uBgC: bg.color ? [...bg.color, 1] : [0, 0, 0, 0], uBgT: bg.mode === 2 ? this.blurTex(this.state.layers[0].img, Math.max(this.W, this.H) * .03) : null, uBgA: M.mul(this.coverA(w.W, w.H, this.W, this.H), s2f) });
     G.draw(this.P('view'), null, { uSrc: t, uToDoc: s2f, uRes: [this.c.width, this.c.height], uBg: this.bg, uShow: 0, uDpr: this.dpr() }); G.rel(t); this.emit('painted');
   }
+
+  layerCanvas(l = this.layer, max = 1400) { const G = this.gl, k = Math.min(1, max / Math.max(l.img.w, l.img.h)), w = Math.max(1, Math.round(l.img.w * k)), h = Math.max(1, Math.round(l.img.h * k)), t = G.tmp(w, h); G.draw(this.P('copy'), t, { uSrc: l.img.tex, uRegion: [0, 0, 1, 1], uLod: Math.max(0, Math.log2(1 / k)), uUn: 1 }); const d = new Uint8ClampedArray(G.read(t).buffer); G.rel(t); const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d', { willReadFrequently: true }).putImageData(new ImageData(d, w, h), 0, 0); c.k = k; return c; }
+  eraseLayerMask(m, w, h, label) { const t = this.grayTex(m, w, h); this.bake({ kind: 'erase', p: {}, stroke: t, strokeUv: 1, noMask: true }, label); this.gl.del(t); }
+  swapLayer(cv, dx, dy, label, i = this.state.active) { // cambia la imagen manteniendo su lugar; dx,dy: corrimiento del centro en px de la imagen vieja
+    const l = this.state.layers[i], c = Math.cos(l.rot), s = Math.sin(l.rot), X = dx * l.scale * l.fx, Y = dy * l.scale; this.patchLayer({ img: this.mkRef(this.gl.tex(cv.width, cv.height, cv, true)), x: l.x + X * c - Y * s, y: l.y + X * s + Y * c, text: null }, label, i); }
 
   // ---------- lectura ----------
   stats() { // muestra chica para automático e histograma

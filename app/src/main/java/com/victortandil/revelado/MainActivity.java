@@ -148,7 +148,7 @@ public class MainActivity extends Activity {
             Map<String, String> h = new HashMap<>();
             h.put("Cache-Control", "no-store");
             try {
-                if (p.startsWith("media/")) { Uri m = media.get(p.substring(6)); if (m == null) throw new IOException("sin permiso"); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, photo(m)); }
+                if (p.startsWith("media/")) { Uri m = media.get(p.substring(6)); if (m == null) throw new IOException("sin permiso"); if ("raw".equals(u.getQuery())) return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, getContentResolver().openInputStream(m)); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, photo(m)); }
                 if (p.contains("..")) throw new IOException(p);
                 return new WebResourceResponse(mime(p), p.matches(".*\\.(html|js|mjs|css)") ? "utf-8" : null, 200, "OK", h, getAssets().open("www/" + p));
             } catch (Exception e) {
@@ -194,15 +194,16 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String version() { return BuildConfig.VERSION_NAME; }
         @JavascriptInterface public String pending() { String p = pendingUrl; pendingUrl = null; return p; }
         @JavascriptInterface public void exit() { runOnUiThread(() -> moveTaskToBack(true)); }
-        @JavascriptInterface public void bars(boolean dark) {
+        @JavascriptInterface public void bars(boolean dark, String color) {
             runOnUiThread(() -> {
-                root.setBackgroundColor(dark ? Color.rgb(0x17, 0x17, 0x17) : Color.rgb(0xe4, 0xe4, 0xe4));
+                try { root.setBackgroundColor(Color.parseColor(color)); } catch (Exception e) { root.setBackgroundColor(Color.rgb(0x17, 0x17, 0x17)); }
                 if (Build.VERSION.SDK_INT >= 30) { WindowInsetsController c = getWindow().getInsetsController(); int m = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS; if (c != null) c.setSystemBarsAppearance(dark ? 0 : m, m); }
             });
         }
-        @JavascriptInterface public void pick(String id) {
+        @JavascriptInterface public void pick(String id) { pickType(id, "image/*"); }
+        @JavascriptInterface public void pickType(String id, String mime) {
             pickId = id;
-            runOnUiThread(() -> { Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE); try { startActivityForResult(i, PICK); } catch (ActivityNotFoundException e) { js("r", id, null); } });
+            runOnUiThread(() -> { Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType(mime).addCategory(Intent.CATEGORY_OPENABLE); try { startActivityForResult(i, PICK); } catch (ActivityNotFoundException e) { js("r", id, null); } });
         }
         @JavascriptInterface public boolean begin(String id, String name, String mime, String mode) {
             try { Job j = new Job(); j.id = id; j.name = name.replaceAll("[^\\w.\\-]", "_"); j.mime = mime; j.mode = mode; File dir = new File(getCacheDir(), "salida_" + System.nanoTime()); dir.mkdirs(); j.file = new File(dir, j.name); j.out = new FileOutputStream(j.file); job = j; return true; }

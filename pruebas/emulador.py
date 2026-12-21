@@ -43,6 +43,9 @@ def app():
     log('sujeto', w.js('await __E.undo();const t=performance.now();const m=await __E.subject();return [!!m,Math.round(performance.now()-t)]'))
     w.js('__E.setMask(null);__ui.openTool("noche")'); time.sleep(4); shot('5_noche'); w.js('__back()')
     w.js('__ui.openTool("filtro")'); time.sleep(12); shot('6_filtros'); w.js('__back()')
+    w.js('__ui.openTool("texto")'); time.sleep(3); shot('6a_texto'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(2); w.js('__back()'); time.sleep(1)
+    w.js('__ui.openTool("emojis")'); time.sleep(4); shot('6b_stickers'); w.js('document.querySelectorAll(".st")[6].click()'); time.sleep(3); log('capas', w.js('return __E.state.layers.map(l=>l.name)')); w.js('__back()'); time.sleep(1)
+    w.js('__ui.openTool("marcos")'); time.sleep(8); w.js('document.querySelector(".th1").click()'); time.sleep(3); shot('6c_marcos'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(4); log('marco', w.js('return [__E.W,__E.H,__E.state.layers.length]')); w.js('__ui.theme("caramelo")'); time.sleep(1); shot('6d_tema'); w.js('__ui.theme("vidrio");await __E.undo();await __E.undo();await __E.undo()')
     for f in ('jpg', 'png', 'webp', 'pdf', 'tiff'):
         log('guardar', f, w.js(f'const n=await import("/js/native.js");const c=await __E.exportCanvas(__E.W,__E.H,!!n.FORMATS.{f}[3]);const b=await n.encode(c,"{f}",.92,"fit");return [b.size,await n.save(b,"prueba.{f}","gallery")]'))
     log(sh('ls -la /sdcard/Pictures/Revelado /sdcard/Download/Revelado'))

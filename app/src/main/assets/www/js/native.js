@@ -5,6 +5,7 @@ const wait = {}; let seq = 1; let updCb = null, inCb = null;
 window.__nat = (k, a, b) => { if (k === 'upd') updCb && updCb(a, b); else if (k === 'in') inCb && inCb(a); else if (wait[a]) { const f = wait[a]; delete wait[a]; f(b); } };
 export const onIncoming = f => { inCb = f; const p = N && N.pending(); if (p) f(p); };
 const call = fn => new Promise(r => { const id = String(seq++); wait[id] = r; fn(id); });
+export async function pickFile(mime, accept) { if (N) { const u = await call(id => N.pickType(id, mime)); return u ? loadUrl(u + '?raw') : null; } return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); }); }
 export async function pickImage() {
   if (N) { const u = await call(id => N.pick(id)); return u ? loadUrl(u) : null; }
   return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); });
@@ -26,7 +27,7 @@ export async function checkUpdate() {
   const j = await r.json(), a = (j.assets || []).find(x => x.name.endsWith('.apk')); return a && newer(j.tag_name, version) ? { v: j.tag_name.replace(/^v/, ''), url: a.browser_download_url, size: a.size, notes: j.body || '' } : null;
 }
 export function install(url, cb) { updCb = cb; N ? N.install(url) : cb('error', 'Solo disponible en la app'); }
-export const setBars = dark => N && N.bars(dark); export const exit = () => N && N.exit();
+export const setBars = (dark, col) => N && N.bars(dark, col); export const exit = () => N && N.exit();
 
 const toB = (cv, t, q) => new Promise((r, x) => cv.toBlob(b => b ? r(b) : x(new Error('codificación')), t, q));
 export const FORMATS = { jpg: ['JPG', 'image/jpeg', true, true], png: ['PNG', 'image/png'], webp: ['WebP', 'image/webp', true], pdf: ['PDF', 'application/pdf', true, true], tiff: ['TIFF', 'image/tiff', false, true] }; // nombre, mime, calidad, fondo blanco

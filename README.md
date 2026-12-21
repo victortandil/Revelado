@@ -1,6 +1,6 @@
 # Revelado
 
-Editor de fotos para Android, minimalista. Todo se procesa en el teléfono: las fotos no se suben a ningún servidor.
+Editor de fotos para Android, con temas, stickers, marcos y texto. Todo se procesa en el teléfono: las fotos no se suben a ningún servidor.
 
 **[Descargar el APK](https://github.com/victortandil/revelado/releases/latest)** (Android 10 o posterior). La app avisa cuando hay una versión nueva y la instala desde ahí.
 
@@ -25,5 +25,7 @@ La firma sale de dos secretos del repositorio: `ANDROID_KEYSTORE_BASE64` y `ANDR
 | miniSAM (destilado de Segment Anything), cuantizado a 8 bits | varita mágica | MIT |
 | MI-GAN (Picsart AI Research) | eliminar objetos | MIT |
 | U²-Netp | sujeto y quitar fondo | Apache 2.0 |
+| Fluent Emoji (Microsoft) | emojis 3D e íconos | MIT |
 | Lucide | íconos | ISC |
-| Instrument Sans, Playfair Display, Bebas Neue, Abril Fatface, Caveat, Pacifico, Space Mono | tipografías | OFL |
+| Hojas de íconos y marcos (`s/`) | stickers y marcos | aportadas por el dueño de la app |
+| 58 tipografías de Google Fonts (carpeta `fonts`) | texto e interfaz | OFL; Permanent Marker, Chewy, Yellowtail, Special Elite, Satisfy y Luckiest Guy: Apache 2.0 |

@@ -21,20 +21,21 @@ vec3 hsv2rgb(vec3 c){vec3 p=abs(fract(c.xxx+vec3(1,2./3.,1./3.))*6.-3.);return c
 const FX = HEAD + LIB + `
 uniform sampler2D uSrc,uMask,uStroke,uB1,uB2;
 uniform vec4 uRegion,uAreaP; uniform vec3 uAreaQ; uniform vec2 uSize,uDoc; uniform mat3 uToDoc;
-uniform int uMaskMode,uUseStroke,uArea; uniform float uAmount;
+uniform int uMaskMode,uUseStroke,uStrokeUv,uArea; uniform float uAmount;
 float gCov;
 vec4 un(vec4 c){return c.a>.003?vec4(c.rgb/c.a,c.a):vec4(0);}
 vec4 S(vec2 p){return un(texture(uSrc,p));}
 vec4 SL(vec2 p,float l){return un(textureLod(uSrc,p,l));}
 vec3 B(sampler2D t,vec2 p){return un(texture(t,p)).rgb;}
+vec2 gUv;
 float cover(vec2 d){float c=1.;
  if(uMaskMode>0){float m=texture(uMask,d).r;c*=uMaskMode==2?1.-m:m;}
- if(uUseStroke>0)c*=texture(uStroke,d).r;
+ if(uUseStroke>0)c*=texture(uStroke,uStrokeUv>0?gUv:d).r;
  if(uArea>0){vec2 q=d*uDoc-uAreaP.xy;float ca=cos(uAreaP.w),sa=sin(uAreaP.w);q=vec2(ca*q.x+sa*q.y,-sa*q.x+ca*q.y);
   float r=uArea==1?length(q):abs(q.y),k=smoothstep(uAreaP.z*(1.-uAreaQ.x),uAreaP.z*(1.+uAreaQ.x*.6)+1.,r);c*=uAreaQ.y>.5?k:1.-k;}
  return c;}
 //BODY
-void main(){vec2 uv=uRegion.xy+vUv*uRegion.zw;vec4 raw=texture(uSrc,uv);vec2 d=(uToDoc*vec3(uv,1)).xy;gCov=cover(d);
+void main(){vec2 uv=uRegion.xy+vUv*uRegion.zw;vec4 raw=texture(uSrc,uv);vec2 d=(uToDoc*vec3(uv,1)).xy;gUv=uv;gCov=cover(d);
  vec4 r=effect(un(raw),uv,d);r=clamp(r,0.,1.);o=mix(raw,vec4(r.rgb*r.a,r.a),clamp(gCov*uAmount,0.,1.));}
 `;
 const fx = body => FX.replace('//BODY', () => body);
@@ -137,6 +138,8 @@ void main(){vec3 h=uA*vec3(vUv,1);vec2 q=h.xy/h.z;vec2 f=max(fwidth(q),vec2(1e-6
   erase: () => fx(`vec4 effect(vec4 s,vec2 uv,vec2 d){return vec4(s.rgb,0);}`),
   clone: () => fx(`uniform vec2 uOff;uniform int uHeal;uniform vec4 uHR;uniform sampler2D uH;vec4 effect(vec4 s,vec2 uv,vec2 d){vec4 c=S(uv+uOff);if(uHeal>0)c.rgb+=texture(uH,(uv-uHR.xy)/uHR.zw).rgb*2.-1.0039216;return c;}`),
   patch: () => fx(`uniform vec4 uHR;uniform sampler2D uH;vec4 effect(vec4 s,vec2 uv,vec2 d){return vec4(texture(uH,(uv-uHR.xy)/uHR.zw).rgb,max(s.a,.999));}`),
+  restore: () => fx(`uniform sampler2D uH;vec4 effect(vec4 s,vec2 uv,vec2 d){return un(texture(uH,uv));}`),
+  edge: () => fx(`uniform float uT;vec4 effect(vec4 s,vec2 uv,vec2 d){float a=texture(uB1,uv).a;return vec4(s.rgb,min(s.a,smoothstep(uT,uT+.5,a)));}`),
   light: () => fx(`uniform float uDir;vec4 effect(vec4 s,vec2 uv,vec2 d){vec3 L=toLin(s.rgb)*exp2(uDir);return vec4(toS(L),s.a);}`),
   blur: () => fx(`uniform int uType;uniform float uR,uAng;uniform vec2 uCen;
 vec4 effect(vec4 s,vec2 uv,vec2 d){float k=clamp(gCov,0.,1.);

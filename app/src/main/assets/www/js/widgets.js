@@ -8,7 +8,7 @@ export function h(tag, props = {}, ...kids) {
 }
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export function slider({ min = -100, max = 100, val = 0, def = 0, label = 'Valor', on, end }) {
-  const fl = h('div.fl'), th = h('div.th'), z = h('div.z'), el = h('div.sl', { role: 'slider', tabIndex: 0, 'aria-label': label, 'aria-valuemin': min, 'aria-valuemax': max }, h('div.tr'), fl, z, th); let v = val, last = 0, moved;
+  const fl = h('div.fl', {}, h('b')), th = h('div.th'), z = h('div.z'), el = h('div.sl', { role: 'slider', tabIndex: 0, 'aria-label': label, 'aria-valuemin': min, 'aria-valuemax': max }, h('div.tr'), fl, z, th); let v = val, last = 0, moved;
   const pc = x => (x - min) / (max - min) * 100; const draw = () => { const a = pc(v), b = pc(clamp(def, min, max)), o = min < 0 ? b : 0; fl.style.left = Math.min(a, o) + '%'; fl.style.width = Math.abs(a - o) + '%'; th.style.left = a + '%'; z.style.left = b + '%'; el.setAttribute('aria-valuenow', v); }; draw();
   const set = (n, fire) => { n = clamp(Math.round(n), min, max); if (n === v) return; v = n; draw(); fire && on && on(v); };
   let sx, sv; el.addEventListener('pointerdown', e => { el.setPointerCapture(e.pointerId); const r = el.getBoundingClientRect(), t = performance.now(); if (t - last < 280 && !moved) { set(def, true); end && end(v); last = 0; sx = null; return; } last = t; moved = false; const x = (e.clientX - r.left) / r.width * (max - min) + min; sx = e.clientX; sv = Math.abs(pc(x) - pc(v)) / 100 * r.width < 30 ? v : x; if (sv !== v) set(sv, true); });
