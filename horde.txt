@@ -1,0 +1,14 @@
+modelos de relleno [('Anything Diffusion Inpainting', 2), ('A-Zovya RPG Inpainting', 2), ('Deliberate Inpainting', 2), ('DreamShaper Inpainting', 2), ('Epic Diffusion Inpainting', 2)]
+usuario anónimo 200 {'username': 'Anonymous#0', 'kudos': -50.0, 'trusted': False}
+img2img id 51270dc6-a065-49a2-ba66-2cd5a89ccb4c posible True fila 1234 espera 2046 kudos 5.0 
+img2img+caras id d1395339-5970-41ac-adcf-ec2030338e87 posible False fila 1236 espera 2050 kudos 4.0 [{'code': 'NoAvailableWorker', 'message': 'Warning: No available workers can fulfill this request. It will expire in 20 minutes unless a worker appears. Please confider reducing its size of the request or choosing a different model.'}]
+img2img+caras GFPGAN id 9c02a97d-22b8-4cec-8c2e-8df93d08b3e9 posible False fila 1233 espera 2042 kudos 5.0 [{'code': 'NoAvailableWorker', 'message': 'Warning: No available workers can fulfill this request. It will expire in 20 minutes unless a worker appears. Please confider reducing its size of the request or choosing a different model.'}]
+img2img+ampliar id d0f6f113-7e17-4930-b891-dd09564eacc6 posible False fila 1232 espera 2043 kudos 6.0 [{'code': 'NoAvailableWorker', 'message': 'Warning: No available workers can fulfill this request. It will expire in 20 minutes unless a worker appears. Please confider reducing its size of the request or choosing a different model.'}]
+texto+caras id f6357b25-089b-4e12-b85c-66ed57ed88c7 posible False fila 1190 espera 1988 kudos 5.0 [{'code': 'NoAvailableWorker', 'message': 'Warning: No available workers can fulfill this request. It will expire in 20 minutes unless a worker appears. Please confider reducing its size of the request or choosing a different model.'}]
+relleno id 3ac01e79-0f77-45c9-bb38-fdb0c0a92a71 posible True fila 1188 espera 1983 kudos 7.0 
+img2img+caras terminó en 11 s  imposible tamaño None censurada None modelo None meta None
+img2img+caras GFPGAN terminó en 12 s  imposible tamaño None censurada None modelo None meta None
+img2img+ampliar terminó en 12 s  imposible tamaño None censurada None modelo None meta None
+texto+caras terminó en 13 s  imposible tamaño None censurada None modelo None meta None
+img2img terminó en 544 s  imposible tamaño None censurada None modelo None meta None
+relleno sin terminar a los 10 min
