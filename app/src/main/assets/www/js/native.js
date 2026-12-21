@@ -35,6 +35,14 @@ export async function aiRun({ model, feeds, outs, drop }) { // manda los datos a
   const id = N.aiBegin(JSON.stringify({ model, feeds: F, outs, drop })), all = new Blob(parts), st = 3 * 262144; for (let i = 0; i < all.size; i += st) if (!N.aiChunk(id, await b64(all.slice(i, i + st)))) throw new Error('sin memoria para la IA');
   const u = await call(c => N.aiRun(c, id)); if (!u || u.startsWith('error:')) throw new Error(u ? u.slice(6) : 'sin respuesta'); const b = await (await fetch(u)).arrayBuffer(), v = new DataView(b), R = []; let p = 0; for (const o of outs) { if (o.keep) { R.push(null); continue; } const n = v.getInt32(p, true); p += 4; const q = b.slice(p, p + n); p += n; R.push(o.t === 'u8' ? new Uint8Array(q) : new Float32Array(q)); } return R;
 }
+// red: el teléfono hace el pedido (evita CORS); el token de Cloudflare queda guardado en Android, nunca en la web
+export const hasNet = !!(N && N.netRun); export const netHasKey = () => { try { return N ? N.netHasKey() : !!localStorage.getItem('cfk'); } catch (_) { return false; } };
+export const netSetKey = (a, t) => { if (N) N.netSetKey(a, t); else localStorage.setItem('cfk', JSON.stringify([a, t])); };
+export async function net(method, url, { headers = {}, body = null } = {}) { // → { status, blob }
+  if (!N) { let u = url; const hd = { ...headers }; if (u.includes('{CUENTA}')) { const [a, t] = JSON.parse(localStorage.getItem('cfk') || '["",""]'); u = u.replace('{CUENTA}', a); hd.Authorization = 'Bearer ' + t; } const r = await fetch(u, { method, headers: hd, body }); return { status: r.status, blob: await r.blob() }; }
+  const id = N.netBegin(); if (body) { const all = body instanceof Blob ? body : new Blob([body]), st = 3 * 262144; for (let i = 0; i < all.size; i += st) if (!N.aiChunk(id, await b64(all.slice(i, i + st)))) throw new Error('sin memoria'); }
+  const u = await call(c => N.netRun(c, id, method, url, JSON.stringify(headers))); if (!u || u.startsWith('error:')) throw new Error(u ? u.slice(6) : 'sin respuesta'); const sp = u.indexOf(' '); return { status: +u.slice(0, sp), blob: await loadUrl(u.slice(sp + 1)) };
+}
 export const aiFree = () => { try { N && N.aiFree && N.aiFree(); } catch (_) { } };
 export const LAMA = { url: `https://github.com/victortandil/Revelado/releases/download/modelos/lama.onnx`, size: 107782990 };
 export const hasModel = () => N ? N.hasModel && N.hasModel('lama') : false; let dlCb = null;

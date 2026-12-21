@@ -215,6 +215,27 @@ public class MainActivity extends Activity {
             final AiJob j = aiJobs.remove(id); if (j == null) { js("r", cb, "error:trabajo perdido"); return; }
             aiThread.execute(() -> { try { String k = UUID.randomUUID().toString(); byte[] out = ai.run(j.spec, j.data.toByteArray()); blobs.put(k, out); js("r", cb, BASE + "aiout/" + k); } catch (Throwable e) { Log.e("Revelado", "ia", e); js("r", cb, "error:" + (e instanceof OutOfMemoryError ? "falta memoria en el teléfono" : String.valueOf(e.getMessage()))); } });
         }
+        // ---------- red: solo Cloudflare (con la cuenta del usuario) y AI Horde ----------
+        @JavascriptInterface public int netBegin() { AiJob j = new AiJob(); int id; synchronized (aiJobs) { id = ++aiSeq; } aiJobs.put(id, j); return id; }
+        @JavascriptInterface public boolean netHasKey() { android.content.SharedPreferences p = getSharedPreferences("nube", MODE_PRIVATE); return !p.getString("cuenta", "").isEmpty() && !p.getString("token", "").isEmpty(); }
+        @JavascriptInterface public void netSetKey(String cuenta, String token) { getSharedPreferences("nube", MODE_PRIVATE).edit().putString("cuenta", cuenta == null ? "" : cuenta.trim()).putString("token", token == null ? "" : token.trim()).apply(); }
+        @JavascriptInterface public void netRun(String cb, int id, String method, String url, String headers) {
+            final AiJob j = aiJobs.remove(id);
+            io.execute(() -> {
+                try {
+                    android.content.SharedPreferences pr = getSharedPreferences("nube", MODE_PRIVATE);
+                    String u = url; boolean cf = u.startsWith("https://api.cloudflare.com/client/v4/accounts/{CUENTA}/ai/run/");
+                    if (cf) { String a = pr.getString("cuenta", ""); if (!a.matches("[0-9a-fA-F]{16,64}")) throw new IOException("Falta el ID de cuenta de Cloudflare en Opciones"); u = u.replace("{CUENTA}", a); }
+                    else if (!(u.startsWith("https://aihorde.net/api/v2/") || (method.equals("GET") && new URL(u).getHost().endsWith(".r2.cloudflarestorage.com")))) throw new IOException("Dirección no permitida");
+                    HttpURLConnection c = (HttpURLConnection) new URL(u).openConnection(); c.setConnectTimeout(20000); c.setReadTimeout(180000); c.setRequestMethod(method);
+                    org.json.JSONObject hd = new org.json.JSONObject(headers == null || headers.isEmpty() ? "{}" : headers); for (java.util.Iterator<String> it = hd.keys(); it.hasNext(); ) { String k = it.next(); if (!k.equalsIgnoreCase("authorization")) c.setRequestProperty(k, hd.getString(k)); }
+                    if (cf) { String t = pr.getString("token", ""); if (t.isEmpty()) throw new IOException("Falta el token de Cloudflare en Opciones"); c.setRequestProperty("Authorization", "Bearer " + t); }
+                    if (j != null && j.data.size() > 0) { c.setDoOutput(true); c.setFixedLengthStreamingMode(j.data.size()); try (OutputStream o = c.getOutputStream()) { j.data.writeTo(o); } }
+                    int code = c.getResponseCode(); InputStream in = code < 400 ? c.getInputStream() : c.getErrorStream(); java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream(); if (in != null) try (InputStream q = in) { pipe(q, b, null); }
+                    String k = UUID.randomUUID().toString(); blobs.put(k, b.toByteArray()); js("r", cb, code + " " + BASE + "aiout/" + k);
+                } catch (Exception e) { Log.e("Revelado", "red", e); js("r", cb, "error:" + (e instanceof java.net.UnknownHostException ? "Sin conexión a internet" : e instanceof java.net.SocketTimeoutException ? "El servidor tardó demasiado" : String.valueOf(e.getMessage()))); }
+            });
+        }
         @JavascriptInterface public void aiFree() { aiThread.execute(ai::free); }
         @JavascriptInterface public boolean hasModel(String n) { return n.equals("lama") && Ai.modelFile(MainActivity.this, n).exists(); }
         @JavascriptInterface public void dropModel(String n) { if (n.equals("lama")) aiThread.execute(() -> { ai.free(); Ai.modelFile(MainActivity.this, n).delete(); }); }
