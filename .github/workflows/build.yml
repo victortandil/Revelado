@@ -34,7 +34,7 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
-          pip install websocket-client
+          pip install websocket-client pillow
       - name: Probar en Android emulado
         id: emu
         uses: reactivecircus/android-emulator-runner@v2
@@ -54,8 +54,8 @@ jobs:
       - name: Compilar versión vieja para probar la actualización
         if: env.NUEVA == 'si'
         run: |
-          printf 'name=0.0.1\ncode=0\n' > version.properties; cp "$KEYSTORE_FILE" /tmp/k.jks
-          gradle --no-daemon assembleDebug -PfirmaDebug=si
+          printf 'name=0.0.1\ncode=1\n' > version.properties; cp "$KEYSTORE_FILE" /tmp/k.jks
+          gradle --no-daemon assembleDebug -PfirmaDebug=si 2>&1 | tail -30 | tee salida/gradle_vieja.txt; test "${PIPESTATUS[0]}" = 0
       - name: Probar la actualización desde la app
         if: env.NUEVA == 'si'
         uses: reactivecircus/android-emulator-runner@v2

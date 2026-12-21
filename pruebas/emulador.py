@@ -46,9 +46,19 @@ def app():
     for f in ('jpg', 'png', 'webp', 'pdf', 'tiff'):
         log('guardar', f, w.js(f'const n=await import("/js/native.js");const c=await __E.exportCanvas(__E.W,__E.H,!!n.FORMATS.{f}[3]);const b=await n.encode(c,"{f}",.92,"fit");return [b.size,await n.save(b,"prueba.{f}","gallery")]'))
     log(sh('ls -la /sdcard/Pictures/Revelado /sdcard/Download/Revelado'))
-    w.js('window.__s=(async()=>{const n=await import("/js/native.js");const c=await __E.exportCanvas(200,200,true);await n.save(await n.encode(c,"jpg",.9),"c.jpg","share")})()'); time.sleep(5); shot('7_compartir'); sh('input keyevent 4'); time.sleep(2)
+    w.js('window.__s=(async()=>{const n=await import("/js/native.js");const c=await __E.exportCanvas(200,200,true);await n.save(await n.encode(c,"jpg",.9),"c.jpg","share")})()'); 
+    for i in range(12):
+        time.sleep(3); act = sh('dumpsys activity activities | grep -E "ResumedActivity"')
+        if re.search('hooser|esolver|ntentresolver', act): break
+    log('compartir', act.strip()[:300]); shot('7_compartir'); sh('input keyevent 4'); time.sleep(2)
     log('buscar', w.js('const n=await import("/js/native.js");try{const u=await n.checkUpdate();return u||"al día"}catch(e){return "error "+e}'))
     sh('input keyevent 3'); time.sleep(4); sh(f'am start -n {PKG}/.MainActivity'); time.sleep(3); log('vuelve', w.js('return [__E.W,!!(await (await import("/js/native.js")).kv("get","draft"))]')); shot('8_vuelve')
+    from PIL import Image
+    Image.open('pruebas/foto.jpg').resize((4000, 3000)).save('/tmp/grande.jpg', quality=92); adb('push', '/tmp/grande.jpg', '/sdcard/Pictures/grande.jpg'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(5)
+    k = [re.search(r'_id=(\d+)', l).group(1) for l in sh('content query --uri content://media/external/images/media --projection _id:_display_name').splitlines() if 'grande.jpg' in l][0]
+    sh(f'am start -a android.intent.action.VIEW -t image/jpeg -d content://media/external/images/media/{k} --grant-read-uri-permission -n {PKG}/.MainActivity'); time.sleep(12)
+    log('12 megapíxeles', w.js('return [__E.W,__E.H]')); log('varita 12 MP', w.js('const m=await __E.wand([[__E.W*.52,__E.H*.52,1]]);__E.setMask(m);const ok=await __E.inpaint(__E.state.mask.tex);return ok')); time.sleep(2); shot('8b_12mp')
+    log('guardar 12 MP', w.js('const n=await import("/js/native.js");const c=await __E.exportCanvas(__E.W,__E.H,true);const b=await n.encode(c,"jpg",.92);return [b.size,await n.save(b,"grande.jpg","gallery")]'))
 def actualizar():
     adb('uninstall', PKG); print(adb('install', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)); sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); log('antes', sh(f'dumpsys package {PKG} | grep versionName').strip())
     sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(10); shot('9_aviso'); log('aviso', w.js('return document.querySelector("#upd").innerText'))
