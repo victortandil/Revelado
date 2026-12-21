@@ -219,9 +219,11 @@ export class Engine {
   commitPendMask() { const p = this.pendMask; if (!p) return; this.pendMask = null; this.setMask(p); }
   maskFromCanvas(cv, mode) { const t = this.gl.tex(cv.width, cv.height, cv); const r = this.mixMask(t, mode); this.gl.del(t); this.setMask(r); }
   invertMask() { if (!this.state.mask) return; this.setMask(this.mixMask(this.state.mask.tex, 0, true), 'Invertir máscara'); }
-  refineMask(feather, grow) { // vista previa
-    const m = this.state.mask; if (!m) return; const big = Math.max(m.w, m.h); let t = m.tex, a = null;
-    if (Math.abs(grow) > .01) { const b = this.blurTex(m, Math.abs(grow) * big * .03, 2560); a = this.gl.tmp(m.w, m.h); this.gl.draw(this.P('maskth'), a, { uX: b, uT: grow > 0 ? .09 : .91 }); t = a; }
+  growTex(src, ex = 0, co = 0) { // expande y después contrae, en píxeles de la foto. Devuelve una textura temporal
+    const G = this.gl, k = src.w / this.W; let t = G.tmp(src.w, src.h); G.draw(this.P('copy'), t, { uSrc: src, uRegion: [0, 0, 1, 1] });
+    for (const [px, min] of [[ex, 0], [co, 1]]) { let rem = px * k, acc = 0; while (rem > .01) { const s = Math.min(rem, acc ? Math.max(1.5, acc) : 1.5), n = G.tmp(src.w, src.h); G.draw(this.P('mgrow'), n, { uX: t, uR: [s / src.w, s / src.h], uMin: min }); G.rel(t); t = n; rem -= s; acc += s; } } return t; }
+  refineMask(feather, ex, co) { // vista previa
+    const m = this.state.mask; if (!m) return; const big = Math.max(m.w, m.h); let t = m.tex, a = null; if (ex || co) t = a = this.growTex(m.tex, ex, co);
     const o = this.gl.tmp(m.w, m.h);
     if (feather > .005) { const src = a || m.tex, b = this.blurTex(src, feather * feather * big * .06 + .6, 1600); this.gl.draw(this.P('copy'), o, { uSrc: b, uRegion: [0, 0, 1, 1] }); this.gl.rel(b); } else this.gl.draw(this.P('copy'), o, { uSrc: t, uRegion: [0, 0, 1, 1] });
     this.gl.rel(a); this.setPendMask(o);

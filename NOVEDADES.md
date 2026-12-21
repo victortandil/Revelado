@@ -1,12 +1,13 @@
-**Quitar fondo, renovado**
-- Vista previa: lo rojo es lo que se quita
-- Sensibilidad para ajustar cuánto abarca, y suavizado del borde
-- Sumar o restar partes con pincel o con la varita, y deshacer cada trazo
-- Automático, Persona, Objeto, tu máscara o empezar de cero
+**Expandir y contraer**
+- Dos controles en píxeles, de 0 a 100, para incluir o dejar afuera el borde
+- Están en Quitar fondo, Varita, Por color, Eliminar objeto y en Máscara → Expandir
+- Persona y Sujeto abren esos controles al terminar
 
-**Mejores cortes**
-- Personas: el recorte ahora respeta el pelo, mechón por mechón
-- Sujeto y Quitar fondo ya no confunden a la persona con lo que tiene detrás, y no los afecta el marco
-- Nueva herramienta Persona en el grupo Máscara
-- La varita mejora sola el borde del pelo cuando tocás a una persona
-- Refinar: botón Afinar pelo y bordes, que acomoda una máscara hecha a mano
+**Deshacer los toques**
+- El botón deshacer ahora quita el último punto de la varita, también en Eliminar objeto
+- Tocar un punto lo elimina, y Borrar puntos los quita todos
+- También deshace los trazos al pintar lo que querés eliminar y las muestras de color
+
+**Menú**
+- Quitar fondo está en el menú principal
+- Encuadre está dentro de Ajustes, y Formas dentro de Stickers
