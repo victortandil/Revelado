@@ -143,6 +143,26 @@ void main(){vec3 h=uA*vec3(vUv,1);vec2 q=h.xy/h.z;vec2 f=max(fwidth(q),vec2(1e-6
   bgonly: () => fx(`uniform sampler2D uM;vec4 effect(vec4 s,vec2 uv,vec2 d){return vec4(s.rgb,s.a*step(texture(uM,uv).r,.03));}`),
   edge: () => fx(`uniform float uT;vec4 effect(vec4 s,vec2 uv,vec2 d){float a=texture(uB1,uv).a;return vec4(s.rgb,min(s.a,smoothstep(uT,uT+.5,a)));}`),
   light: () => fx(`uniform float uDir;vec4 effect(vec4 s,vec2 uv,vec2 d){vec3 L=toLin(s.rgb)*exp2(uDir);return vec4(toS(L),s.a);}`),
+  // Luz que no estaba: cada punto recibe según su inclinación y distancia, y se busca en el relieve si algo le tapa la luz.
+  relight: () => fx(`uniform sampler2D uRel;uniform vec2 uSc;uniform int uN,uSteps;uniform vec4 uA[4],uC[4],uT[4];uniform float uG[6];uniform vec3 uTint;
+float H(vec2 p){return texture(uRel,p/uSc).r*uG[4]*.42;}
+vec4 effect(vec4 s,vec2 uv,vec2 d){if(s.a<.004)return s;
+ vec2 p=uv*uSc;vec4 R=texture(uRel,uv);float hz=R.r*uG[4]*.42;vec3 n=normalize(vec3(R.gb/max(sqrt(max(1.-dot(R.gb,R.gb),0.)),.15)*(.25+uG[4]*.75),1.));
+ float dx=1./float(textureSize(uSrc,0).x),dy=1./float(textureSize(uSrc,0).y),lf=max(0.,log2(1./(dx*1400.)));vec2 e=vec2(max(dx,1./1400.),max(dy,1./1400.));float tx=luma(SL(uv+vec2(e.x,0),lf).rgb)-luma(SL(uv-vec2(e.x,0),lf).rgb),ty=luma(SL(uv+vec2(0,e.y),lf).rgb)-luma(SL(uv-vec2(0,e.y),lf).rgb);n=normalize(n-vec3(clamp(vec2(tx,ty)*.8,-.3,.3),0.)*uG[4]);
+ vec3 I=toLin(s.rgb);float bl=luma(toLin(B(uB1,uv)));vec3 alb=I/(.42+.58*sqrt(bl+.02));float gl=smoothstep(.0,.35,R.r),far=mix(1.,gl,1.-uG[5])*(.35+.65*R.a);
+ vec3 add=vec3(0),hz3=vec3(0);float lit=0.,dark=0.;float j=fract(52.9829189*fract(dot(floor(uv/vec2(dx,dy)),vec2(.06711056,.00583715))));
+ for(int i=0;i<4;i++){if(i>=uN)break;vec4 A=uA[i],C=uC[i],T=uT[i];int ty0=int(A.w);vec3 P=vec3(p,hz),L=vec3(A.xy,A.z),V;float at=1.,D;
+  if(ty0==2){vec2 v=A.xy-T.xy;V=normalize(vec3(v,max(length(v)*.12,A.z*.8)));D=.9;}
+  else{V=L-P;D=length(V);V/=D;float r=D/max(T.z,.01);at=1./(1.+r*r*2.2);at*=smoothstep(2.6,.6,r)*1.6;
+   if(ty0==1){vec3 q0=vec3(T.xy,H(clamp(T.xy,vec2(0),uSc)));vec3 ax=normalize(q0-L);float ca=dot(-V,ax),wd=T.z*.55/max(length(q0-L),.05),cs=cos(atan(wd));at=smoothstep(cs-(1.-cs)*(.15+T.w*.9),cs+(1.-cs)*.35,ca)*1.15;}}
+  float nl=dot(n,V),wrap=.02+T.w*.3,df=max(0.,(nl+wrap)/(1.+wrap));df*=df*.5+.5;
+  float occ=0.,len=ty0==2?.55:min(D,1.2);if(uG[1]>0.){float st=float(uSteps);for(float k=0.;k<st;k++){float t=(k+.35+j*.65)/st;t=t*t*len;if(t<.006)continue;vec3 Q=P+V*t;if(Q.x<0.||Q.y<0.||Q.x>uSc.x||Q.y>uSc.y||Q.z>uG[4]*.42+.01)break;float o=H(Q.xy)-Q.z-.004-t*.02;float pen=.01+t*(.1+T.w*.5);occ=max(occ,smoothstep(0.,pen,o)*(1.-t/len*.45));if(occ>.97)break;}}
+  float vis=1.-occ*min(1.,uG[1]*1.25)*R.a;float k=C.w*at*far;add+=alb*C.rgb*k*df*vis;lit=max(lit,df*vis*min(1.,at));dark+=k*(1.-df*vis)*R.a;
+  vec3 hv=normalize(V+vec3(0,0,1));float sp=pow(max(dot(n,hv),0.),26.)*uG[2]*(.25+.75*smoothstep(.02,.5,bl));add+=C.rgb*sp*k*vis*.55;
+  if(uG[3]>0.&&ty0!=2){float r2=length(p-A.xy),oc=smoothstep(-.09,.05,A.z-hz);float g=exp(-r2*r2/(T.z*T.z*.02+1e-4))*.9+exp(-r2/(T.z*.38+1e-3))*.28;if(ty0==1){vec2 ax=T.xy-A.xy;float la=max(length(ax),.02);vec2 u=ax/la,w=p-A.xy;float al=dot(w,u),pe=abs(dot(w,vec2(-u.y,u.x))),wd=.012+max(al,0.)*T.z*.55/la;g=g*.6+smoothstep(wd*1.15,wd*.2,pe)*smoothstep(0.,.02,al)*exp(-al/(la*1.1))*.42*(.8+.2*vn(p*9.));}hz3+=C.rgb*g*uG[3]*oc*min(1.6,C.w)*.55;}
+ }
+ float sh=1.-uG[1]*.7*min(1.,dark)*(1.-lit);vec3 b=I*uTint*(1.-uG[0])*sh;vec3 c=b+(1.-min(b,1.))*(1.-exp(-(add+hz3)*1.15));
+ return vec4(toS(c),s.a);}`),
   blur: () => fx(`uniform int uType;uniform float uR,uAng;uniform vec2 uCen;
 vec4 effect(vec4 s,vec2 uv,vec2 d){float k=clamp(gCov,0.,1.);
  if(uType==0){gCov=1.;vec4 h=un(texture(uB1,uv)),f=un(texture(uB2,uv));vec3 c=k<.5?mix(s.rgb,h.rgb,k*2.):mix(h.rgb,f.rgb,k*2.-1.);return vec4(c,mix(s.a,k<.5?h.a:f.a,k));}

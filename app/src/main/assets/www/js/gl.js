@@ -54,8 +54,9 @@ export class GL {
     const o = { t, w, h, f: null, mip: false }; this.bytes += w * h * 4;
     if (mip) this.mips(o); return o;
   }
+  texF(w, h, f) { const g = this.g, o = this.tex(1, 1); this.bytes += (w * h * 2 - 1) * 4; g.bindTexture(g.TEXTURE_2D, o.t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA16F, w, h, 0, g.RGBA, g.FLOAT, f); o.w = w; o.h = h; o.x2 = 1; return o; } // decimales para el relieve
   mips(o) { const g = this.g; g.bindTexture(g.TEXTURE_2D, o.t); g.generateMipmap(g.TEXTURE_2D); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR_MIPMAP_LINEAR); if (!o.mip) this.bytes += o.w * o.h * 4 / 3; o.mip = true; return o; }
-  del(o) { if (!o || !o.t) return; const g = this.g; if (o.f) g.deleteFramebuffer(o.f); g.deleteTexture(o.t); this.bytes -= o.w * o.h * 4 * (o.mip ? 4 / 3 : 1); o.t = o.f = null; }
+  del(o) { if (!o || !o.t) return; const g = this.g; if (o.f) g.deleteFramebuffer(o.f); g.deleteTexture(o.t); this.bytes -= o.w * o.h * (o.x2 ? 8 : 4) * (o.mip ? 4 / 3 : 1); o.t = o.f = null; }
   // texturas temporales reutilizables
   tmp(w, h) { w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h)); const i = this.pool.findIndex(p => p.w === w && p.h === h); return i >= 0 ? this.pool.splice(i, 1)[0] : this.tex(w, h); }
   rel(...l) { for (const o of l) if (o && o.t) { if (o.mip) { this.del(o); continue; } this.pool.push(o); } while (this.pool.length > 10 || (this.pool.length && this.pool.reduce((a, p) => a + p.w * p.h, 0) > 14e6)) this.del(this.pool.shift()); }

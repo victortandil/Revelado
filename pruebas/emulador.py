@@ -81,6 +81,10 @@ def app():
     log('compartir', act.strip()[:300]); shot('7_compartir'); sh('input keyevent 4'); time.sleep(2)
     log('buscar', w.js('const n=await import("/js/native.js");try{const u=await n.checkUpdate();return u||"al día"}catch(e){return "error "+e}'))
     sh('input keyevent 3'); time.sleep(4); sh(f'am start -n {PKG}/.MainActivity'); time.sleep(3); log('vuelve', w.js('return [__E.W,!!(await (await import("/js/native.js")).kv("get","draft"))]')); shot('8_vuelve')
+    log('luces', w.js('const t=performance.now();__ui.openTool("luces");while(!(__E.op&&__E.op.kind=="relight")){if(performance.now()-t>120000)throw new Error("no terminó");await new Promise(r=>setTimeout(r,200))}return [Math.round(performance.now()-t),__E.rel.w,__E.rel.h]')); time.sleep(3); shot('6g_reflector')
+    w.js('[...document.querySelectorAll("#panel .cp")].find(b=>b.textContent.trim()=="Neón").click()'); time.sleep(3); shot('6h_neon'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(3); log('luces aplicadas', w.js('const n=__E.undoS.length;await __E.undo();return n'))
+    w.js('window.__s=__ui.openTool("formas")'); time.sleep(2); w.js('document.querySelectorAll("#panel .sh")[11].click();await new Promise(r=>setTimeout(r,300));[...document.querySelectorAll("#panel .cp")].find(b=>b.textContent=="Relleno").click()'); time.sleep(2); shot('6f_formas'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(2); log('forma', w.js('return [__E.layer.name,!!__E.layer.shp]')); w.js('__back();await __E.undo()')
+    elegir(w)
     from PIL import Image
     Image.open('pruebas/foto.jpg').resize((4000, 3000)).save('/tmp/grande.jpg', quality=92); adb('push', '/tmp/grande.jpg', '/sdcard/Pictures/grande.jpg'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(5)
     k = [re.search(r'_id=(\d+)', l).group(1) for l in sh('content query --uri content://media/external/images/media --projection _id:_display_name').splitlines() if 'grande.jpg' in l][0]
@@ -89,10 +93,8 @@ def app():
     log('guardar 12 MP', w.js('const n=await import("/js/native.js");const c=await __E.exportCanvas(__E.W,__E.H,true);const b=await n.encode(c,"jpg",.92);return [b.size,await n.save(b,"grande.jpg","gallery")]'))
     log('registro IA', w.js('return I.all().filter(e=>/IA|nativo/.test(e.m)).map(e=>e.t+" "+e.m+(e.n?" x"+e.n:""))')); log('errores', w.js('return I.all().filter(e=>e.t=="error").map(e=>e.m+" | "+e.x.slice(0,200))'))
     w.js('__back()'); w.js('__ui.openTool("texto");await new Promise(r=>setTimeout(r,1500));[...document.querySelectorAll(".tabs button")].find(b=>b.textContent=="Fondo").click();[...document.querySelectorAll(".tb button")].find(b=>b.textContent=="Redondeado").click()'); time.sleep(3); shot('6e_fondo'); w.js('__back()')
-    w.js('window.__s=__ui.openTool("formas")'); time.sleep(2); w.js('document.querySelectorAll("#panel .sh")[11].click();await new Promise(r=>setTimeout(r,300));[...document.querySelectorAll("#panel .cp")].find(b=>b.textContent=="Relleno").click()'); time.sleep(2); shot('6f_formas'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(2); log('forma', w.js('return [__E.layer.name,!!__E.layer.shp]')); w.js('__back();await __E.undo()')
-    elegir(w)
     log('descarga del modelo', w.js('const n=await import("/js/native.js");let u=0;const e=await n.getModel(v=>u=v);return [e||"bien",u,n.hasModel()]'))
-    try: log('máxima calidad', w.js('const m=await __E.wand([[__E.W*.52,__E.H*.52,1]]);const t=performance.now();const ok=await __E.inpaint(m,{best:true});return [ok,Math.round(performance.now()-t)]')); time.sleep(2); shot('8c_maxima')
+    try: log('máxima calidad', w.js('await __E.undo();await __E.undo();const m=await __E.wand([[__E.W*.52,__E.H*.52,1]]);const t=performance.now();const ok=await __E.inpaint(m,{best:true});return [ok,Math.round(performance.now()-t)]')); time.sleep(2); shot('8c_maxima')
     except Exception as e: log('máxima calidad: no pudo en el emulador', str(e)[:300])
 def actualizar():
     adb('uninstall', PKG); print(adb('install', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)); sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); log('antes', sh(f'dumpsys package {PKG} | grep versionName').strip())
@@ -109,6 +111,6 @@ def actualizar():
 sh('settings put global hide_error_dialogs 1; settings put global heads_up_notifications_enabled 0'); sh('pm disable-user --user 0 com.google.android.gms'); time.sleep(25)
 rc = 0
 try: globals()[sys.argv[1]]()
-except BaseException as e: rc = 1; log('FALLÓ', traceback.format_exc()); shot('falla')
+except BaseException as e: rc = 1; log('FALLÓ', traceback.format_exc()); log('emulador vivo' if b'device' in adb('get-state') else 'SE CERRÓ EL EMULADOR (no la app)'); shot('falla')
 open(f'{OUT}/{sys.argv[1]}.txt', 'w').write('\n'.join(LOG)); open(f'{OUT}/{sys.argv[1]}_logcat.txt', 'w').write('\n'.join(l for l in adb('logcat', '-d').decode(errors='replace').splitlines() if re.search(r'Revelado|AndroidRuntime|chromium|PackageInst|DEBUG|libc |lowmemory|Killing|has died|Fatal|crash|lmkd|cr_', l))[-150000:])
 sys.exit(rc)

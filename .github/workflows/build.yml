@@ -41,7 +41,8 @@ jobs:
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
           pip install websocket-client pillow
       - name: Probar en Android emulado
-        id: emu
+        id: emu1
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -51,6 +52,18 @@ jobs:
           ram-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: python3 pruebas/emulador.py app
+      - name: Segundo intento si el emulador se cerró
+        id: emu2
+        if: steps.emu1.outcome == 'failure'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: grep -q 'SE CERRÓ EL EMULADOR' salida/app.txt && python3 pruebas/emulador.py app
       - name: Publicar versión
         if: env.FIRMA == 'si'
         run: |
@@ -75,6 +88,6 @@ jobs:
       - name: Subir capturas e informe
         if: always()
         run: |
-          cd salida; echo "$GITHUB_SHA v$VER firma=$FIRMA emulador=${{ steps.emu.outcome }}" > resumen.txt
+          cd salida; echo "$GITHUB_SHA v$VER firma=$FIRMA emulador=${{ steps.emu1.outcome }}/${{ steps.emu2.outcome }}" > resumen.txt
           git init -q -b capturas; git config user.name ci; git config user.email ci@users.noreply.github.com; git add -A; git commit -qm "Pruebas de $GITHUB_SHA"
           git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GH_REPO.git" capturas

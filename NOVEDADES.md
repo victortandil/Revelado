@@ -1,3 +1,8 @@
+**Luces**
+- Agregá una luz que no estaba al sacar la foto: una IA mide la profundidad y la luz ilumina de un lado y hace sombra del otro
+- 9 estilos: reflector, flash, lateral, sol, atardecer, contraluz, neón, vela y policía
+- Hasta 4 luces que arrastrás con el dedo, con color, potencia, alcance, suavidad y haz visible
+
 **Collage**
 - Hasta 12 fotos, con decenas de plantillas: grillas, diagonales, círculos y corazones
 - Las fotos llenan su lugar: arrastrá, acercá con dos dedos y girá cada una

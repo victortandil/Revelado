@@ -142,6 +142,11 @@ export class Engine {
       case 'blur': { const r = Math.max(.5, p.v * p.v * big * .055); prog = this.P('blur'); u = { uType: p.type, uR: r * (p.type === 1 ? .9 : 1.6), uAng: p.ang || 0, uCen: p.cen || [.5, .5] }; if (p.type === 0) { u.uB1 = this.blurTex(img, r * .35, cap); u.uB2 = this.blurTex(img, r, cap); } break; }
       case 'pixel': prog = this.P('pixel'); u = { uR: Math.max(2, big * (.004 + p.v * p.v * .09)), uType: p.type }; break;
       case 'replace': prog = this.P('replace'); u = { uFrom: p.from, uTo: p.to, uTol: .01 + p.tol * p.tol * .5, uSoft: p.soft, uKeep: p.keep }; break;
+      case 'relight': { // luces en px de la capa / lado mayor; 4 como máximo
+        prog = this.P('relight'); const inv = M.inv(this.LM(l)), sc = [img.w / big, img.h / big], to = (x, y) => { const q = M.ap(inv, x, y); return [q[0] * sc[0], q[1] * sc[1]]; }, L = p.lights || [], A = new Float32Array(16), B = new Float32Array(16), C = new Float32Array(16), dk = Math.max(this.W, this.H) / (big * l.scale);
+        L.slice(0, 4).forEach((q, i) => { const a = to(q.x, q.y), b = to(q.tx ?? q.x, q.ty ?? q.y); A.set([a[0], a[1], q.z, q.type], i * 4); B.set([q.col[0] ** 2.2, q.col[1] ** 2.2, q.col[2] ** 2.2, q.pow], i * 4); C.set([b[0], b[1], q.r * dk, q.soft], i * 4); });
+        u = { uRel: p.map, uB1: this.blurTex(img, big * .02), uSc: sc, uN: L.length, uA: A, uC: B, uT: C, uG: [p.amb, p.sh, p.spec, p.haze, p.rel, p.bg], uTint: p.tint || [1, 1, 1], uSteps: full ? 48 : 28 }; break;
+      }
       case 'night': {
         prog = this.P('night'); const k = img.id + ':lights'; let li = this.cache.get(k);
         if (!li) { const w = Math.round(img.w * Math.min(1, 700 / big)), h = Math.round(img.h * Math.min(1, 700 / big)), a = this.gl.tmp(w, h), a2 = this.gl.tmp(w, h); this.gl.draw(this.P('copy'), a2, { uSrc: img.tex, uRegion: [0, 0, 1, 1], uLod: Math.max(0, Math.log2(img.w / w)) }); this.gl.draw(this.P('lights'), a, { uSrc: a2, uB: this.blurTex(img, big * .014) }); const b = this.blurTex(a, 14); li = this.gl.tex(b.w, b.h); this.gl.draw(this.P('copy'), li, { uSrc: b, uRegion: [0, 0, 1, 1] }); this.gl.rel(a, a2, b); this.cache.set(k, li); }
@@ -260,6 +265,9 @@ export class Engine {
   }
   async smartMask(pts, tol, all, l) { const a = l ? null : this.aiImage(1400), r = await ai('flood', { px: a.px, w: a.w, h: a.h, pts: pts.map(p => [p.x * a.k, p.y * a.k]), tol, all }); return this.grayTex(r.m, r.w, r.h); }
   grayTex(m, w, h) { const d = new Uint8Array(w * h * 4); for (let i = 0; i < w * h; i++) { d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = m[i]; d[i * 4 + 3] = 255; } return this.gl.tex(w, h, d); }
+  async reliefMap() { // relieve de la capa activa, se guarda mientras no cambie
+    const l = this.layer, img = l.img, key = img.id; if (this.rel && this.rel.key === key && this.rel.tex.t) return this.rel; const k = Math.min(1, 1024 / Math.max(img.w, img.h)), w = Math.max(16, Math.round(img.w * k)), h = Math.max(16, Math.round(img.h * k)), t = this.gl.tmp(w, h); this.gl.draw(this.P('copy'), t, { uSrc: img.tex, uRegion: [0, 0, 1, 1], uLod: Math.max(0, Math.log2(1 / k)) }); const px = this.gl.read(t).slice(); this.gl.rel(t);
+    const r = await ai('depth', { px, w, h }); if (this.rel) this.gl.del(this.rel.tex); return this.rel = { key, tex: this.gl.texF(r.w, r.h, r.d), w: r.w, h: r.h, d: r.d, head: r.head }; }
   async subject() { // detecta al sujeto y repasa su borde con el modelo de objetos
     const a = this.aiImage(1024), t = this.flatten(320, 320), sq = this.gl.read(t).slice(); this.gl.rel(t); const r = await ai('subject', { px: a.px, w: a.w, h: a.h, sq }); return r.none ? null : this.grayTex(r.m, r.w, r.h); }
   cutout(m, label) { // recorta la capa activa por la máscara (en uv de capa) y limpia el color del fondo que queda pegado al borde
