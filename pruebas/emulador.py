@@ -70,6 +70,8 @@ def actualizar():
         if '0.0.1' not in v and v: break
     log('después', v); shot('11_final')
     if '0.0.1' in v or not v: raise SystemExit('no se actualizó')
+# los Servicios de Google se actualizan al primer arranque y cierran las apps que usan su proveedor de fuentes
+sh('pm disable-user --user 0 com.google.android.gms'); time.sleep(25)
 rc = 0
 try: globals()[sys.argv[1]]()
 except BaseException as e: rc = 1; log('FALLÓ', traceback.format_exc()); shot('falla')
