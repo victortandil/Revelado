@@ -1,3 +1,5 @@
+- Los packs de stickers cargan más rápido
+
 **La app cambió de cara**
 - Estilo nuevo con botones con relieve, íconos 3D, rebotes, chispas, confeti y barras de progreso de colores
 - 9 temas, más uno que armás vos con tus colores

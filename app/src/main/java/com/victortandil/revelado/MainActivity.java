@@ -149,6 +149,7 @@ public class MainActivity extends Activity {
             h.put("Cache-Control", "no-store");
             try {
                 if (p.startsWith("media/")) { Uri m = media.get(p.substring(6)); if (m == null) throw new IOException("sin permiso"); if ("raw".equals(u.getQuery())) return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, getContentResolver().openInputStream(m)); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, photo(m)); }
+                if (p.matches("(e|s|fonts)/.*")) h.put("Cache-Control", "max-age=604800");
                 if (p.contains("..")) throw new IOException(p);
                 return new WebResourceResponse(mime(p), p.matches(".*\\.(html|js|mjs|css)") ? "utf-8" : null, 200, "OK", h, getAssets().open("www/" + p));
             } catch (Exception e) {
