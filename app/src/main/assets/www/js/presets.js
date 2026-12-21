@@ -5,6 +5,12 @@ export const FILTERS = [
     f('Claro', { exp: .1, sha: .25, vib: .18, con: .06 }), f('Nítido', { con: .16, cla: .28, tex: .2, vib: .12 }), f('Suave', { con: -.14, sha: .2, hil: -.2, sat: -.06, fad: .1 }),
     f('Fresco', { tem: -.12, vib: .3, exp: .06, sha: .15 }), f('Cálido', { tem: .22, vib: .15, con: .06 }), f('Vívido', { vib: .55, con: .14, cla: .15 }), f('Mate', { fad: .45, con: .04, sat: -.12 }), f('Bosque', { vib: .2, con: .1, tem: -.04, hsl: [[0, 0, 0], [0, 0, 0], [.25, -.1, 0], [.12, -.05, -.12], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]] }),
   ]],
+  ['Luminosos', [
+    f('Radiante', { exp: .2, sha: .35, hil: -.25, vib: .22 }), f('Mañana', { exp: .18, bri: .12, tem: .16, sha: .3, hil: -.2, hi: [.04, .02, -.03] }), f('Ventana', { bri: .3, sha: .25, whi: .32, vib: .08 }), f('Clave alta', { exp: .28, bri: .28, con: -.04, sat: -.14, whi: .2 }),
+    f('Blanco puro', { exp: .16, bri: .15, whi: .35, sha: .3, sat: -.05 }), f('Verano', { exp: .2, bri: .1, vib: .42, tem: .1, con: .06, sha: .25 }), f('Nórdico', { bri: .34, tem: -.08, sat: -.2, fad: .05, sha: .15, whi: .35 }), f('Cristalino', { exp: .16, cla: .22, sha: .4, vib: .25, whi: .2, hil: -.15 }),
+    f('Primavera', { bri: .32, vib: .38, tin: .05, sha: .2, whi: .25 }), f('Caribe', { exp: .18, bri: .1, tem: -.09, vib: .42, sha: .3 }), f('Miel', { bri: .26, tem: .24, sha: .2, whi: .25, hi: [.05, .02, -.05], vib: .1 }), f('Vainilla', { bri: .32, tem: .13, fad: .07, sat: -.1, sha: .15, whi: .35 }),
+    f('Nube', { bri: .42, con: -.06, sat: -.1, tin: .05, tex: -.2, whi: .35 }), f('Rescate', { sha: .55, bri: .36, whi: .12, vib: .1, den: .1 }), f('A contraluz', { sha: .5, exp: .1, bri: .2, hil: -.2, cla: .16, vib: .12 }), f('Gris claro', { mono: [.35, .55, .1], bri: .34, sha: .2, whi: .35 }),
+  ]],
   ['Retrato', [
     f('Piel', { sha: .22, exp: .06, tem: .07, hil: -.15, tex: -.22, hsl: [[0, -.08, .05], [0, -.05, .14], [0, -.1, .04], [0, -.15, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0]] }), f('Porcelana', { exp: .12, con: -.08, sat: -.18, sha: .25, tex: -.3, tem: -.05 }), f('Dorado', { tem: .25, sha: .2, vib: .12, sh: [.03, .0, -.03], hi: [.05, .02, -.05] }),
     f('Durazno', { tem: .12, tin: .12, fad: .22, con: -.04, hi: [.05, .0, -.01] }), f('Estudio', { con: .2, cla: .14, vig: -.35, sat: -.08 }), f('Aire', { exp: .16, hil: -.3, sha: .3, sat: -.12, fad: .15, hi: [.0, .015, .04] }),
