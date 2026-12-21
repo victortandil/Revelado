@@ -1,13 +1,9 @@
-**Expandir y contraer**
-- Dos controles en píxeles, de 0 a 100, para incluir o dejar afuera el borde
-- Están en Quitar fondo, Varita, Por color, Eliminar objeto y en Máscara → Expandir
-- Persona y Sujeto abren esos controles al terminar
+**Revivir foto** (Retoque)
+- Recupera fotos viejas: saca el velo amarillo, el grano, las rayas y las motas, y mejora la nitidez con IA
+- Si queda una raya, le pasás el dedo por encima
+- Podés dejarla con su color, en blanco y negro o en sepia
+- Protege ojos y boca para no cambiar las caras
 
-**Deshacer los toques**
-- El botón deshacer ahora quita el último punto de la varita, también en Eliminar objeto
-- Tocar un punto lo elimina, y Borrar puntos los quita todos
-- También deshace los trazos al pintar lo que querés eliminar y las muestras de color
-
-**Menú**
-- Quitar fondo está en el menú principal
-- Encuadre está dentro de Ajustes, y Formas dentro de Stickers
+**Ojos rojos** (Retoque)
+- Encuentra las caras y corrige solo las pupilas rojas; también podés tocarlas
+- Modo Mascotas para los ojos que brillan

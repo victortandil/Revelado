@@ -140,6 +140,21 @@ void main(){vec3 h=uA*vec3(vUv,1);vec2 q=h.xy/h.z;vec2 f=max(fwidth(q),vec2(1e-6
   patch: () => fx(`uniform vec4 uHR;uniform sampler2D uH;vec4 effect(vec4 s,vec2 uv,vec2 d){return vec4(texture(uH,(uv-uHR.xy)/uHR.zw).rgb,max(s.a,.999));}`),
   restore: () => fx(`uniform sampler2D uH;vec4 effect(vec4 s,vec2 uv,vec2 d){return un(texture(uH,uv));}`),
   mgrow: () => HEAD + `uniform sampler2D uX;uniform vec2 uR;uniform int uMin;void main(){float v=texture(uX,vUv).r;for(int i=0;i<24;i++){float a=float(i)*.2617994;float t=texture(uX,clamp(vUv+vec2(cos(a),sin(a))*uR,vec2(0),vec2(1))).r;v=uMin>0?min(v,t):max(v,t);}o=vec4(v,v,v,1);}`,
+  // foto vieja: rayas tapadas, nitidez de la IA y color recuperado
+  revive: () => fx(`uniform sampler2D uA,uB,uO;uniform vec3 uLo,uHi,uGam;uniform float uV[6];uniform int uHasB,uTone,uShow;
+vec4 effect(vec4 s,vec2 uv,vec2 d){vec4 a=texture(uA,uv);float m=a.a;vec3 c=s.rgb;if(uShow>0)return vec4(mix(vec3(luma(c)),vec3(1.,.12,.2),m*.85),s.a);
+ if(uHasB>0){vec3 b=texture(uB,uv).rgb;c+=(b-texture(uO,uv).rgb)*uV[0]*(1.-m);a.rgb=mix(a.rgb,b,uV[0]);}c=mix(c,a.rgb,m);
+ float l0=luma(c),lb=luma(B(uB1,uv));c+=(l0-lb)*uV[2]*.55*(1.-pow(abs(l0*2.-1.),2.));
+ vec3 q=clamp((c-uLo)/max(uHi-uLo,vec3(.08)),0.,1.);q=pow(q,uGam);if(uV[5]>0.){float n=luma(q),o=luma(c);q=n+(c-o)*1.05;}c=mix(c,q,uV[1]);
+ float l=luma(c);c=mix(c,c*c*(3.-2.*c),uV[3]*.55);l=luma(c);c=l+(c-l)*(1.+uV[4]);
+ if(uTone==1)c=vec3(luma(c));else if(uTone==2){l=luma(c);c=mix(vec3(l),vec3(l)*vec3(1.09,.98,.8)+vec3(.035,.018,0.)*(1.-l),1.);}
+ return vec4(clamp(c,0.,1.),s.a);}`),
+  // ojos: solo cambia lo que está rojo (o brillante, en mascotas) dentro de cada pupila
+  ojos: () => fx(`uniform vec4 uP[24];uniform int uN,uPet;uniform float uK,uDk;
+vec4 effect(vec4 s,vec2 uv,vec2 d){vec3 c=s.rgb;vec2 p=uv*uSize;for(int i=0;i<24;i++){if(i>=uN)break;vec4 e=uP[i];float r=length(p-e.xy)/max(e.z*uK,1.);if(r>1.)continue;float f=smoothstep(1.,.72,r),mx=max(c.g,c.b);
+  if(uPet>0){float l=luma(c),g=smoothstep(.16,.42,l);float hl=smoothstep(.86,.97,min(c.r,min(c.g,c.b)));vec3 t=vec3(l*.16+.015)*(1.2-uDk);c=mix(c,mix(t,c,hl*.85),f*g);}
+  else{float red=(c.r-mx)/(c.r+.02);float g=smoothstep(.2,.42,red)*smoothstep(.08,.2,c.r);float l=min((c.g+c.b)*.5,c.r);vec3 t=vec3(l)*(1.15-uDk*.95);c=mix(c,t,f*g);}}
+ return vec4(c,s.a);}`),
   cutmix: () => HEAD + `uniform sampler2D uX,uY,uS;uniform int uSign,uEd;void main(){vec4 e=texture(uY,vUv);float b=texture(uX,vUv).r,s=uSign==0?0.:texture(uS,vUv).r;if(uSign>0){e.r=max(e.r,s);e.g*=1.-s;}else if(uSign<0){e.g=max(e.g,s);e.r*=1.-s;}float r=max(b,e.r)*(1.-e.g);if(uEd>1){e=texture(uY,vUv);if(uSign>0)e.g*=1.-s;else e.r*=1.-s;}o=uEd>0?vec4(e.rg,0,1):vec4(r,r,r,1);}`,
   cutsens: () => HEAD + `uniform sampler2D uX,uB;uniform float uG;void main(){float a=texture(uX,vUv).r,b=texture(uB,vUv).r,r=a;if(uG<0.){float t=.5-.44*uG;r=min(a,smoothstep(t-.1,t+.06,b));}else if(uG>0.){float t=.5-.44*uG;r=max(a,smoothstep(t-.05,t+.1,b));}o=vec4(r,r,r,1);}`,
   cutout: () => fx(`uniform float uGhost;uniform sampler2D uM;vec4 effect(vec4 s,vec2 uv,vec2 d){float a=texture(uM,uv).r;vec4 b=un(texture(uB1,uv));vec3 c=s.rgb;if(a>.02&&a<.98&&b.a>.02){vec3 k=clamp((c-(1.-a)*b.rgb)/max(a,.18),0.,1.);c=mix(c,k,.9*smoothstep(.02,.2,b.a));}if(uGhost>0.)return vec4(mix(mix(vec3(luma(s.rgb)),vec3(1.,.2,.28),.42),c,a),s.a*mix(uGhost,1.,a));return vec4(c,s.a*a);}`),
