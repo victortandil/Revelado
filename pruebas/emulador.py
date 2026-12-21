@@ -117,7 +117,11 @@ def app():
     except Exception as e: log('máxima calidad: no pudo en el emulador', str(e)[:300])
 def actualizar():
     adb('uninstall', PKG); print(adb('install', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)); sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); log('antes', sh(f'dumpsys package {PKG} | grep versionName').strip())
-    sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(10); shot('9_aviso'); log('aviso', w.js('return document.querySelector("#upd").innerText'))
+    sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(10)
+    for i in range(12): # la API de GitHub a veces tarda en mostrar la versión recién publicada o limita los pedidos desde Actions
+        if w.js('return !!document.querySelector("#upd .bt")'): break
+        log('sin aviso todavía', w.js('const n=await import("/js/native.js");try{const u=await n.checkUpdate();return u?u.v:"no ve versión nueva"}catch(e){return "error "+e.message}')); time.sleep(15); w.js('location.reload()'); time.sleep(8)
+    shot('9_aviso'); log('aviso', w.js('return document.querySelector("#upd").innerText'))
     w.js('document.querySelector("#upd .bt").click()')
     for i in range(60):
         time.sleep(3); x = sh('uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml'); m = re.search(r'text="(?:Update|Actualizar|Install|Instalar)"[^>]*package="[^"]*packageinstaller[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)

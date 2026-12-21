@@ -1,0 +1,18 @@
+name: Probar AI Horde
+on:
+  push:
+    paths: ['pruebas/horde.py', '.github/workflows/horde.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  horde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow && python3 pruebas/horde.py
+      - name: Subir informe
+        if: always()
+        run: |
+          mkdir /tmp/o && cp horde.txt /tmp/o/ 2>/dev/null; cd /tmp/o && git init -q && git checkout -q -b horde && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm "horde $GITHUB_SHA" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" horde
