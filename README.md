@@ -29,6 +29,9 @@ La firma sale de dos secretos del repositorio: `ANDROID_KEYSTORE_BASE64` y `ANDR
 | MODNet (Zhanghan Ke y otros), pesos guardados en media precisión | recorte de personas y pelo | Apache 2.0 |
 | Real-ESRGAN general x4v3 (Xintao Wang y otros), convertido a ONNX en media precisión | nitidez y limpieza de fotos viejas | BSD 3-Clause |
 | MediaPipe BlazeFace (Google), conversión ONNX de keijiro | encontrar caras y ojos | Apache 2.0 |
+| SCUNet (Kai Zhang y otros), media precisión | quitar ruido y bloques de JPEG | Apache 2.0 |
+| Detector de rayas de Bringing Old Photos Back to Life (Microsoft), 8 bits | rayas en fotos viejas | MIT |
+| MediaPipe Face Mesh (Google), conversión ONNX de keijiro | puntos de la cara | Apache 2.0 |
 | U²-Netp | sujeto y quitar fondo | Apache 2.0 |
 | Fluent Emoji (Microsoft) | emojis 3D e íconos | MIT |
 | Lucide | íconos | ISC |

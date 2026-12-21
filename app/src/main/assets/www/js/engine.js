@@ -138,6 +138,10 @@ export class Engine {
       case 'cutout': prog = this.P('cutout'); u = { uM: p.m, uB1: p.bg, uGhost: p.ghost || 0 }; break;
       case 'ojos': { const A = new Float32Array(96); p.e.slice(0, 24).forEach((q, i) => A.set([q.x * img.w, q.y * img.h, q.r * big, 0], i * 4)); prog = this.P('ojos'); u = { uP: A, uN: Math.min(24, p.e.length), uPet: p.pet ? 1 : 0, uK: p.k, uDk: p.dk }; break; }
       case 'revive': prog = this.P('revive'); u = { uA: p.a, uB: p.b, uO: p.o, uHasB: p.b ? 1 : 0, uB1: p.bl || this.blurTex(img, big * .03), uLo: p.lo, uHi: p.hi, uGam: p.gam, uV: p.v, uTone: p.tone, uShow: p.show ? 1 : 0 }; break;
+      case 'blendtex': prog = this.P('blendtex'); u = { uT: p.t, uK: p.k }; break;
+      case 'premul': prog = this.P('premul'); u = { uPm: p.pm, uHasP: p.pm ? 1 : 0 }; break;
+      case 'retrato': prog = this.P('retrato'); u = { uRel: p.rel, uPm: p.pm, uHasP: p.pm ? 1 : 0, uP1: p.b1, uP2: p.b2, uF: p.f, uV: p.v }; break;
+      case 'cara': { const E8 = new Float32Array(32), K8 = new Float32Array(32); p.eyes.slice(0, 8).forEach((q, i) => E8.set([q[0] * img.w, q[1] * img.h, q[2] * big, 0], i * 4)); p.cheeks.slice(0, 8).forEach((q, i) => K8.set([q[0] * img.w, q[1] * img.h, q[2] * big, 0], i * 4)); prog = this.P('cara'); u = { uM: p.m, uB1: this.blurTex(img, big * p.sk), uE: E8, uK: K8, uNe: p.v[3] > .001 ? Math.min(8, p.eyes.length) : 0, uNk: Math.min(8, p.cheeks.length), uV: p.v, uLip: p.lip, uBlush: p.blush }; break; }
       case 'bgonly': prog = this.P('bgonly'); u = { uM: p.m }; break;
       case 'edge': prog = this.P('edge'); u = { uB1: this.blurTex(img, Math.max(1, big * p.r * .012)), uT: .35 + p.r * .12 }; break;
       case 'light': prog = this.P('light'); u = { uDir: p.dir }; break;
@@ -387,6 +391,8 @@ export class Engine {
     this.state = prev; this.commit({ ...s, W, H, layers, mask: s.mask ? warp(s.mask, mw, mh) : null }, label); this.fit();
   }
   coverA(W, H, w, h) { const a = W / H, b = w / h, sx = a > b ? 1 : a / b, sy = a > b ? b / a : 1; return M.chain(M.T(.5, .5), M.S(sx, sy), M.T(-.5, -.5)); }
+  enlarge(W, H, px, pw, ph) { // nuevo tamaño con la imagen ampliada por la IA en la capa base
+    const G = this.gl; this.transform(W, H, M.id(), 'Ampliar con IA', undefined, true); const t = G.tex(pw, ph, px), o = G.tex(W, H); G.draw(this.P('copy'), o, { uSrc: t, uRegion: [0, 0, 1, 1] }); G.del(t); const s = this.state, L = s.layers.slice(); L[0] = { ...L[0], img: this.mkRef(G.mips(o)) }; this.state = { ...s, layers: L }; this.gc && this.gc(); this.paint(); }
   resizeTo(W, H) { this.transform(W, H, M.id(), 'Tamaño', undefined, W > this.W || H > this.H); }
   quick(k) { const A = { cw: [0, -1, 0, 1, 0, 0, 0, 1, 1], ccw: [0, 1, 0, -1, 0, 0, 1, 0, 1], h: [-1, 0, 0, 0, 1, 0, 1, 0, 1], v: [1, 0, 0, 0, -1, 0, 0, 1, 1] }[k], r = k === 'cw' || k === 'ccw'; this.transform(r ? this.H : this.W, r ? this.W : this.H, A, r ? 'Girar' : 'Espejar'); }
   // vista previa de recorte/encaje: {A(uv marco→uv doc), W,H del marco, bg}

@@ -155,6 +155,21 @@ vec4 effect(vec4 s,vec2 uv,vec2 d){vec3 c=s.rgb;vec2 p=uv*uSize;for(int i=0;i<24
   if(uPet>0){float l=luma(c),g=smoothstep(.16,.42,l);float hl=smoothstep(.86,.97,min(c.r,min(c.g,c.b)));vec3 t=vec3(l*.16+.015)*(1.2-uDk);c=mix(c,mix(t,c,hl*.85),f*g);}
   else{float red=(c.r-mx)/(c.r+.02);float g=smoothstep(.2,.42,red)*smoothstep(.08,.2,c.r);float l=min((c.g+c.b)*.5,c.r);vec3 t=vec3(l)*(1.15-uDk*.95);c=mix(c,t,f*g);}}
  return vec4(c,s.a);}`),
+  blendtex: () => fx(`uniform sampler2D uT;uniform float uK;vec4 effect(vec4 s,vec2 uv,vec2 d){vec3 t=texture(uT,uv).rgb;return vec4(mix(s.rgb,t,uK),s.a);}`),
+  premul: () => fx(`uniform sampler2D uPm;uniform int uHasP;vec4 effect(vec4 s,vec2 uv,vec2 d){float w=uHasP>0?1.-texture(uPm,uv).r:1.;w=max(w,.002);return vec4(s.rgb*w,w);}`),
+  // modo retrato: cuánto se desenfoca cada punto depende de qué tan lejos está del plano en foco
+  retrato: () => fx(`uniform sampler2D uRel,uPm,uP1,uP2;uniform int uHasP;uniform float uF,uV[5];
+vec4 effect(vec4 s,vec2 uv,vec2 d){float z=texture(uRel,uv).r,e=uF-z;float k=e>0.?e:-e*uV[4]*1.4;k=smoothstep(uV[1]*.18,uV[1]*.18+.06+uV[1]*.25,k);if(uHasP>0)k*=1.-smoothstep(.35,.75,texture(uPm,uv).r)*uV[3];k*=uV[0];
+ vec4 a=texture(uP1,uv),b=texture(uP2,uv);vec3 A=a.a>.01?a.rgb/a.a:s.rgb,Bc=b.a>.01?b.rgb/b.a:A;vec3 l=Bc+max(Bc-.62,0.)*uV[2]*3.;vec3 c=k<.5?mix(s.rgb,A,k*2.):mix(A,l,k*2.-1.);return vec4(c,s.a);}`),
+  // retoque de cara: piel, dientes, ojos (más grandes y luminosos), labios y rubor
+  cara: () => fx(`uniform sampler2D uM;uniform vec4 uE[8],uK[8];uniform int uNe,uNk;uniform float uV[8];uniform vec3 uLip,uBlush;
+vec4 effect(vec4 s,vec2 uv,vec2 d){vec2 p=uv*uSize;for(int i=0;i<8;i++){if(i>=uNe)break;vec4 e=uE[i];vec2 q=p-e.xy;float r=length(q)/e.z;if(r<1.){float k=uV[3]*.3*(1.-r*r)*(1.-r*r);p=e.xy+q*(1.-k);}}
+ vec2 u=p/uSize;vec4 c4=uNe>0?S(u):s;vec3 c=c4.rgb;vec4 m=texture(uM,u);vec3 b=B(uB1,u);vec3 df=c-b;float t=abs(luma(df));c-=df*uV[0]*m.r*(1.-smoothstep(.04,.16,t));c=mix(c,c+.03*(1.-c),uV[0]*m.r*.6);
+ float l=luma(c);c=mix(c,vec3(min(1.,l*1.1+.05)),uV[1]*m.g*smoothstep(.2,.45,l));
+ c=mix(c,clamp((c-.5)*1.18+.5+.05,0.,1.),uV[2]*m.b);l=luma(c);c=mix(c,vec3(l)+(c-vec3(l))*1.25,uV[2]*m.b*.6);
+ l=luma(c);vec3 tl=clamp(uLip*l*1.9,0.,1.);c=mix(c,mix(c,tl,.75),uV[4]*m.a);
+ for(int i=0;i<8;i++){if(i>=uNk)break;vec4 k=uK[i];float r=length(p-k.xy)/k.z;c=mix(c,c*mix(vec3(1),uBlush*1.25,.55),uV[5]*exp(-r*r*2.5)*m.r*.7);}
+ return vec4(c,c4.a);}`),
   cutmix: () => HEAD + `uniform sampler2D uX,uY,uS;uniform int uSign,uEd;void main(){vec4 e=texture(uY,vUv);float b=texture(uX,vUv).r,s=uSign==0?0.:texture(uS,vUv).r;if(uSign>0){e.r=max(e.r,s);e.g*=1.-s;}else if(uSign<0){e.g=max(e.g,s);e.r*=1.-s;}float r=max(b,e.r)*(1.-e.g);if(uEd>1){e=texture(uY,vUv);if(uSign>0)e.g*=1.-s;else e.r*=1.-s;}o=uEd>0?vec4(e.rg,0,1):vec4(r,r,r,1);}`,
   cutsens: () => HEAD + `uniform sampler2D uX,uB;uniform float uG;void main(){float a=texture(uX,vUv).r,b=texture(uB,vUv).r,r=a;if(uG<0.){float t=.5-.44*uG;r=min(a,smoothstep(t-.1,t+.06,b));}else if(uG>0.){float t=.5-.44*uG;r=max(a,smoothstep(t-.05,t+.1,b));}o=vec4(r,r,r,1);}`,
   cutout: () => fx(`uniform float uGhost;uniform sampler2D uM;vec4 effect(vec4 s,vec2 uv,vec2 d){float a=texture(uM,uv).r;vec4 b=un(texture(uB1,uv));vec3 c=s.rgb;if(a>.02&&a<.98&&b.a>.02){vec3 k=clamp((c-(1.-a)*b.rgb)/max(a,.18),0.,1.);c=mix(c,k,.9*smoothstep(.02,.2,b.a));}if(uGhost>0.)return vec4(mix(mix(vec3(luma(s.rgb)),vec3(1.,.2,.28),.42),c,a),s.a*mix(uGhost,1.,a));return vec4(c,s.a*a);}`),
