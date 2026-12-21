@@ -60,16 +60,23 @@ public class MainActivity extends Activity {
     private WebView web;
     private FrameLayout root;
     private final Map<String, Uri> media = new ConcurrentHashMap<>();
-    private final ExecutorService io = Executors.newSingleThreadExecutor();
+    private final ExecutorService io = Executors.newSingleThreadExecutor(), aiThread = Executors.newSingleThreadExecutor();
+    private final Map<String, byte[]> blobs = new ConcurrentHashMap<>();
+    private final Map<Integer, AiJob> aiJobs = new ConcurrentHashMap<>();
+    private int aiSeq; private Ai ai;
     private volatile String pickId, pendingUrl, updateUrl;
     private volatile Job job, asJob;
     private boolean ready;
 
+    private static class AiJob { org.json.JSONObject spec; java.io.ByteArrayOutputStream data = new java.io.ByteArrayOutputStream(1 << 20); }
     private static class Job { String id, name, mime, mode; File file; OutputStream out; }
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         current = this;
+        ai = new Ai(getApplicationContext());
+        final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler(); final File crash = new File(getFilesDir(), "cierre.txt");
+        if (!(prev instanceof Crash)) Thread.setDefaultUncaughtExceptionHandler(new Crash(prev, crash));
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.rgb(0x17, 0x17, 0x17));
         setContentView(root);
@@ -81,6 +88,12 @@ public class MainActivity extends Activity {
         clearTemp();
         take(getIntent());
         createWeb();
+    }
+
+    private static final class Crash implements Thread.UncaughtExceptionHandler {
+        private final Thread.UncaughtExceptionHandler prev; private final File f;
+        Crash(Thread.UncaughtExceptionHandler p, File f) { prev = p; this.f = f; }
+        @Override public void uncaughtException(Thread t, Throwable e) { try (FileOutputStream o = new FileOutputStream(f)) { o.write((System.currentTimeMillis() + "\n" + e + "\n" + Log.getStackTraceString(e)).getBytes("UTF-8")); } catch (Throwable ignored) { } if (prev != null) prev.uncaughtException(t, e); }
     }
 
     private void createWeb() {
@@ -132,13 +145,14 @@ public class MainActivity extends Activity {
     @Override public void onBackPressed() { back(); }
     @Override protected void onPause() { super.onPause(); if (web != null) web.onPause(); }
     @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
-    @Override protected void onDestroy() { if (current == this) current = null; if (web != null) { root.removeAllViews(); web.destroy(); web = null; } io.shutdown(); super.onDestroy(); }
+    @Override protected void onDestroy() { if (current == this) current = null; if (web != null) { root.removeAllViews(); web.destroy(); web = null; } io.shutdown(); aiThread.execute(ai::free); aiThread.shutdown(); super.onDestroy(); }
 
     // ---------- archivos del editor ----------
     private class Client extends WebViewClient {
         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !HOST.equals(r.getUrl().getHost()); }
         @Override public void onPageFinished(WebView v, String url) { ready = true; root.requestApplyInsets(); }
         @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { // Android mató el motor: se recarga y el borrador queda para seguir
+            try (FileOutputStream o = new FileOutputStream(new File(getFilesDir(), "cierre.txt"))) { o.write((System.currentTimeMillis() + "\nAndroid cerró el motor del editor" + (d.didCrash() ? " por una falla" : " por falta de memoria") + "\n").getBytes("UTF-8")); } catch (IOException ignored) { }
             root.removeAllViews(); v.destroy(); createWeb(); return true;
         }
         @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
@@ -148,6 +162,7 @@ public class MainActivity extends Activity {
             Map<String, String> h = new HashMap<>();
             h.put("Cache-Control", "no-store");
             try {
+                if (p.startsWith("aiout/")) { byte[] b = blobs.remove(p.substring(6)); if (b == null) throw new IOException("sin datos"); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, new ByteArrayInputStream(b)); }
                 if (p.startsWith("media/")) { Uri m = media.get(p.substring(6)); if (m == null) throw new IOException("sin permiso"); if ("raw".equals(u.getQuery())) return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, getContentResolver().openInputStream(m)); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, photo(m)); }
                 if (p.matches("(e|s|fonts)/.*")) h.put("Cache-Control", "max-age=604800");
                 if (p.contains("..")) throw new IOException(p);
@@ -194,6 +209,39 @@ public class MainActivity extends Activity {
     private class Bridge {
         @JavascriptInterface public String version() { return BuildConfig.VERSION_NAME; }
         @JavascriptInterface public String pending() { String p = pendingUrl; pendingUrl = null; return p; }
+        @JavascriptInterface public int aiBegin(String spec) { try { AiJob j = new AiJob(); j.spec = new org.json.JSONObject(spec); int id; synchronized (aiJobs) { id = ++aiSeq; } aiJobs.put(id, j); return id; } catch (Exception e) { Log.e("Revelado", "ia", e); return -1; } }
+        @JavascriptInterface public boolean aiChunk(int id, String b64) { AiJob j = aiJobs.get(id); if (j == null) return false; try { byte[] b = Base64.decode(b64, Base64.DEFAULT); j.data.write(b, 0, b.length); return true; } catch (OutOfMemoryError e) { aiJobs.remove(id); return false; } }
+        @JavascriptInterface public void aiRun(String cb, int id) {
+            final AiJob j = aiJobs.remove(id); if (j == null) { js("r", cb, "error:trabajo perdido"); return; }
+            aiThread.execute(() -> { try { String k = UUID.randomUUID().toString(); byte[] out = ai.run(j.spec, j.data.toByteArray()); blobs.put(k, out); js("r", cb, BASE + "aiout/" + k); } catch (Throwable e) { Log.e("Revelado", "ia", e); js("r", cb, "error:" + (e instanceof OutOfMemoryError ? "falta memoria en el teléfono" : String.valueOf(e.getMessage()))); } });
+        }
+        @JavascriptInterface public void aiFree() { aiThread.execute(ai::free); }
+        @JavascriptInterface public boolean hasModel(String n) { return n.equals("lama") && Ai.modelFile(MainActivity.this, n).exists(); }
+        @JavascriptInterface public void dropModel(String n) { if (n.equals("lama")) aiThread.execute(() -> { ai.free(); Ai.modelFile(MainActivity.this, n).delete(); }); }
+        @JavascriptInterface public void getModel(String n, String url, double size) {
+            if (!n.equals("lama") || !url.toLowerCase().startsWith(RELEASES)) { js("dl", "error", "Dirección no válida"); return; }
+            io.execute(() -> {
+                File tmp = new File(getFilesDir(), n + ".part"); final long total = (long) size;
+                try {
+                    if (getFilesDir().getUsableSpace() < total * 1.2) throw new IOException("No hay espacio libre suficiente");
+                    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection(); c.setConnectTimeout(15000); c.setReadTimeout(30000); int code = c.getResponseCode(); if (code != 200) throw new IOException("El servidor respondió " + code);
+                    final int[] last = {-1}; try (InputStream in = c.getInputStream(); OutputStream o = new FileOutputStream(tmp)) { pipe(in, o, x -> { int q = (int) (x * 100 / total); if (q != last[0]) { last[0] = q; js("dl", "pct", String.valueOf(Math.min(100, q))); } }); }
+                    if (tmp.length() != total) throw new IOException("La descarga quedó incompleta"); if (!tmp.renameTo(Ai.modelFile(MainActivity.this, n))) throw new IOException("No se pudo guardar"); js("dl", "ok", null);
+                } catch (Exception e) { Log.e("Revelado", "modelo", e); tmp.delete(); js("dl", "error", e instanceof java.net.UnknownHostException ? "Sin conexión a internet" : String.valueOf(e.getMessage())); }
+            });
+        }
+        @JavascriptInterface public String device() { android.app.ActivityManager.MemoryInfo m = new android.app.ActivityManager.MemoryInfo(); ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).getMemoryInfo(m); android.content.pm.PackageInfo w = WebView.getCurrentWebViewPackage(); return Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + "), RAM " + (m.totalMem >> 20) + " MB (libre " + (m.availMem >> 20) + "), " + Runtime.getRuntime().availableProcessors() + " núcleos, WebView " + (w == null ? "?" : w.versionName); }
+        @JavascriptInterface public String crashes() {
+            org.json.JSONArray a = new org.json.JSONArray();
+            try {
+                if (Build.VERSION.SDK_INT >= 30) for (android.app.ApplicationExitInfo x : ((android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE)).getHistoricalProcessExitReasons(getPackageName(), 0, 8)) {
+                    String m; switch (x.getReason()) { case android.app.ApplicationExitInfo.REASON_CRASH_NATIVE: m = "La app se cerró por una falla interna"; break; case android.app.ApplicationExitInfo.REASON_ANR: m = "La app dejó de responder"; break; case android.app.ApplicationExitInfo.REASON_LOW_MEMORY: m = x.getImportance() <= 125 ? "Android cerró la app por falta de memoria" : null; break; default: m = null; }
+                    if (m != null) a.put(new org.json.JSONObject().put("d", x.getTimestamp()).put("m", m).put("x", String.valueOf(x.getDescription()) + " (memoria " + x.getPss() / 1024 + " MB)"));
+                }
+                File f = new File(getFilesDir(), "cierre.txt"); if (f.exists()) { String t; try (FileInputStream in = new FileInputStream(f)) { byte[] b = new byte[(int) f.length()]; int n = in.read(b); t = new String(b, 0, Math.max(0, n), "UTF-8"); } f.delete(); String[] q = t.split("\n", 3); a.put(new org.json.JSONObject().put("d", Long.parseLong(q[0])).put("m", q.length > 1 ? q[1] : "Cierre").put("x", q.length > 2 ? q[2] : "")); }
+            } catch (Exception e) { Log.w("Revelado", "cierres", e); }
+            java.util.List<org.json.JSONObject> l = new java.util.ArrayList<>(); for (int i = 0; i < a.length(); i++) l.add(a.optJSONObject(i)); l.sort((u, v) -> Long.compare(u.optLong("d"), v.optLong("d"))); return new org.json.JSONArray(l).toString();
+        }
         @JavascriptInterface public void exit() { runOnUiThread(() -> moveTaskToBack(true)); }
         @JavascriptInterface public void bars(boolean dark, String color) {
             runOnUiThread(() -> {

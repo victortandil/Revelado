@@ -25,7 +25,7 @@ export class GL {
   }
   init() {
     const g = this.g; this.progs = new Map(); this.pool = []; this.bytes = 0;
-    this.maxTex = Math.min(g.getParameter(g.MAX_TEXTURE_SIZE), 8192);
+    const di = g.getExtension('WEBGL_debug_renderer_info'); this.gpu = di ? g.getParameter(di.UNMASKED_RENDERER_WEBGL) : ''; this.maxTex = Math.min(g.getParameter(g.MAX_TEXTURE_SIZE), 8192);
     this.vao = g.createVertexArray(); g.bindVertexArray(this.vao);
     g.disable(g.DITHER); g.pixelStorei(g.UNPACK_ALIGNMENT, 1); g.pixelStorei(g.PACK_ALIGNMENT, 1);
     this.white = this.tex(1, 1); this.clear(this.white, 1, 1, 1, 1);

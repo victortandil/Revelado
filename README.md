@@ -21,9 +21,10 @@ La firma sale de dos secretos del repositorio: `ANDROID_KEYSTORE_BASE64` y `ANDR
 
 | Componente | Uso | Licencia |
 |---|---|---|
-| ONNX Runtime Web | ejecutar los modelos | MIT |
+| ONNX Runtime (Android y Web) | ejecutar los modelos | MIT |
 | miniSAM (destilado de Segment Anything), cuantizado a 8 bits | varita mágica | MIT |
 | MI-GAN (Picsart AI Research) | eliminar objetos | MIT |
+| LaMa (advimman), descarga opcional | eliminar objetos en máxima calidad | Apache 2.0 |
 | U²-Netp | sujeto y quitar fondo | Apache 2.0 |
 | Fluent Emoji (Microsoft) | emojis 3D e íconos | MIT |
 | Lucide | íconos | ISC |

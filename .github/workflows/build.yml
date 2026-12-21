@@ -30,6 +30,11 @@ jobs:
           cp app/build/outputs/apk/release/app-release.apk Revelado.apk
           ls -la Revelado.apk | tee salida/apk.txt
           "$(ls -d $ANDROID_HOME/build-tools/* | tail -1)/apksigner" verify --print-certs Revelado.apk | grep SHA-256 | tee -a salida/apk.txt
+      - name: Modelo de máxima calidad (una sola vez)
+        run: |
+          if gh release view modelos >/dev/null 2>&1; then echo "ya está"; else
+            cd "$RUNNER_TEMP"; npm pack @fytbob/ai-models@1.0.0 --silent; tar xzf fytbob-ai-models-1.0.0.tgz; cp package/models/lama_inpaint.onnx lama.onnx; test "$(stat -c %s lama.onnx)" = 107782990
+            gh release create modelos lama.onnx --title "Modelos de IA" --notes "LaMa (advimman/lama, Apache 2.0) en ONNX, empaquetado por @fytbob/ai-models (MIT). Lo descarga la app para el modo Máxima calidad." --prerelease --latest=false --target "$GITHUB_SHA"; fi
       - name: Habilitar aceleración del emulador
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

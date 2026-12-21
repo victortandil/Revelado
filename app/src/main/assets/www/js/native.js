@@ -2,7 +2,7 @@
 const N = window.Nativo; export const REPO = 'victortandil/revelado';
 export const version = N ? N.version() : '0.0.0'; export const isApp = !!N;
 const wait = {}; let seq = 1; let updCb = null, inCb = null;
-window.__nat = (k, a, b) => { if (k === 'upd') updCb && updCb(a, b); else if (k === 'in') inCb && inCb(a); else if (wait[a]) { const f = wait[a]; delete wait[a]; f(b); } };
+window.__nat = (k, a, b) => { if (k === 'dl') dlCb && dlCb(a, b); else if (k === 'upd') updCb && updCb(a, b); else if (k === 'in') inCb && inCb(a); else if (wait[a]) { const f = wait[a]; delete wait[a]; f(b); } };
 export const onIncoming = f => { inCb = f; const p = N && N.pending(); if (p) f(p); };
 const call = fn => new Promise(r => { const id = String(seq++); wait[id] = r; fn(id); });
 export async function pickFile(mime, accept) { if (N) { const u = await call(id => N.pickType(id, mime)); return u ? loadUrl(u + '?raw') : null; } return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); }); }
@@ -27,6 +27,18 @@ export async function checkUpdate() {
   const j = await r.json(), a = (j.assets || []).find(x => x.name.endsWith('.apk')); return a && newer(j.tag_name, version) ? { v: j.tag_name.replace(/^v/, ''), url: a.browser_download_url, size: a.size, notes: j.body || '' } : null;
 }
 export function install(url, cb) { updCb = cb; N ? N.install(url) : cb('error', 'Solo disponible en la app'); }
+export const hasAI = !!(N && N.aiBegin);
+const b64 = blob => new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result.slice(f.result.indexOf(',') + 1)); f.readAsDataURL(blob); });
+export async function aiRun({ model, feeds, outs, drop }) { // manda los datos al motor nativo y trae los resultados como binario
+  const F = [], parts = []; for (const k in feeds) { const f = feeds[k]; if (f.ref) { F.push({ k, ref: f.ref }); continue; } const u = f.d; parts.push(new Uint8Array(u.buffer, u.byteOffset, u.byteLength)); F.push({ k, t: f.t, dims: f.dims, mean: f.mean, std: f.std, len: u.byteLength }); }
+  const id = N.aiBegin(JSON.stringify({ model, feeds: F, outs, drop })), all = new Blob(parts), st = 3 * 262144; for (let i = 0; i < all.size; i += st) if (!N.aiChunk(id, await b64(all.slice(i, i + st)))) throw new Error('sin memoria para la IA');
+  const u = await call(c => N.aiRun(c, id)); if (!u || u.startsWith('error:')) throw new Error(u ? u.slice(6) : 'sin respuesta'); const b = await (await fetch(u)).arrayBuffer(), v = new DataView(b), R = []; let p = 0; for (const o of outs) { if (o.keep) { R.push(null); continue; } const n = v.getInt32(p, true); p += 4; const q = b.slice(p, p + n); p += n; R.push(o.t === 'u8' ? new Uint8Array(q) : new Float32Array(q)); } return R;
+}
+export const aiFree = () => { try { N && N.aiFree && N.aiFree(); } catch (_) { } };
+export const LAMA = { url: `https://github.com/victortandil/Revelado/releases/download/modelos/lama.onnx`, size: 107782990 };
+export const hasModel = () => N ? N.hasModel && N.hasModel('lama') : false; let dlCb = null;
+export const getModel = cb => new Promise(r => { dlCb = (k, v) => k === 'pct' ? cb(+v) : (dlCb = null, r(k === 'ok' ? '' : v || 'falló la descarga')); N.getModel('lama', LAMA.url, LAMA.size); }); export const dropModel = () => N && N.dropModel('lama');
+export const crashes = () => { try { return N && N.crashes ? JSON.parse(N.crashes()) : []; } catch (_) { return []; } }; export const device = () => { try { return N && N.device ? N.device() : navigator.userAgent; } catch (_) { return navigator.userAgent; } };
 export const setBars = (dark, col) => N && N.bars(dark, col); export const exit = () => N && N.exit();
 
 const toB = (cv, t, q) => new Promise((r, x) => cv.toBlob(b => b ? r(b) : x(new Error('codificación')), t, q));

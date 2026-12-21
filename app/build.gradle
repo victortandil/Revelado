@@ -4,13 +4,18 @@ android {
     namespace 'com.victortandil.revelado'
     compileSdk 35
     defaultConfig { applicationId 'com.victortandil.revelado'; minSdk 29; targetSdk 35; versionCode v['code'].toInteger(); versionName v['name'] }
+    dependenciesInfo { includeInApk false }
+    packaging { jniLibs { useLegacyPackaging true } }
     buildFeatures { buildConfig true }
     signingConfigs { release {
         def ks = System.getenv('KEYSTORE_FILE')
         if (ks) { storeFile file(ks); storePassword System.getenv('KEYSTORE_PASSWORD'); keyAlias 'revelado'; keyPassword System.getenv('KEYSTORE_PASSWORD') }
     } }
-    buildTypes { debug { if (project.hasProperty('firmaDebug')) signingConfig signingConfigs.release }
-        release { minifyEnabled false; signingConfig System.getenv('KEYSTORE_FILE') ? signingConfigs.release : signingConfigs.debug } }
+    buildTypes { debug { ndk { abiFilters 'arm64-v8a', 'x86_64' }
+            if (project.hasProperty('firmaDebug')) signingConfig signingConfigs.release }
+        release { minifyEnabled false; ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }; signingConfig System.getenv('KEYSTORE_FILE') ? signingConfigs.release : signingConfigs.debug } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     lint { abortOnError false; checkReleaseBuilds false }
 }
+
+dependencies { implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.22.0' }

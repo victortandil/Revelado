@@ -139,6 +139,8 @@ void main(){vec3 h=uA*vec3(vUv,1);vec2 q=h.xy/h.z;vec2 f=max(fwidth(q),vec2(1e-6
   clone: () => fx(`uniform vec2 uOff;uniform int uHeal;uniform vec4 uHR;uniform sampler2D uH;vec4 effect(vec4 s,vec2 uv,vec2 d){vec4 c=S(uv+uOff);if(uHeal>0)c.rgb+=texture(uH,(uv-uHR.xy)/uHR.zw).rgb*2.-1.0039216;return c;}`),
   patch: () => fx(`uniform vec4 uHR;uniform sampler2D uH;vec4 effect(vec4 s,vec2 uv,vec2 d){return vec4(texture(uH,(uv-uHR.xy)/uHR.zw).rgb,max(s.a,.999));}`),
   restore: () => fx(`uniform sampler2D uH;vec4 effect(vec4 s,vec2 uv,vec2 d){return un(texture(uH,uv));}`),
+  cutout: () => fx(`uniform sampler2D uM;vec4 effect(vec4 s,vec2 uv,vec2 d){float a=texture(uM,uv).r;vec4 b=un(texture(uB1,uv));vec3 c=s.rgb;if(a>.02&&a<.98&&b.a>.02){vec3 k=clamp((c-(1.-a)*b.rgb)/max(a,.18),0.,1.);c=mix(c,k,.9*smoothstep(.02,.2,b.a));}return vec4(c,s.a*a);}`),
+  bgonly: () => fx(`uniform sampler2D uM;vec4 effect(vec4 s,vec2 uv,vec2 d){return vec4(s.rgb,s.a*step(texture(uM,uv).r,.03));}`),
   edge: () => fx(`uniform float uT;vec4 effect(vec4 s,vec2 uv,vec2 d){float a=texture(uB1,uv).a;return vec4(s.rgb,min(s.a,smoothstep(uT,uT+.5,a)));}`),
   light: () => fx(`uniform float uDir;vec4 effect(vec4 s,vec2 uv,vec2 d){vec3 L=toLin(s.rgb)*exp2(uDir);return vec4(toS(L),s.a);}`),
   blur: () => fx(`uniform int uType;uniform float uR,uAng;uniform vec2 uCen;
