@@ -1,0 +1,16 @@
+plugins { id 'com.android.application' }
+def v = new Properties(); rootProject.file('version.properties').withInputStream { v.load(it) }
+android {
+    namespace 'com.victortandil.revelado'
+    compileSdk 35
+    defaultConfig { applicationId 'com.victortandil.revelado'; minSdk 29; targetSdk 35; versionCode v['code'].toInteger(); versionName v['name'] }
+    buildFeatures { buildConfig true }
+    signingConfigs { release {
+        def ks = System.getenv('KEYSTORE_FILE')
+        if (ks) { storeFile file(ks); storePassword System.getenv('KEYSTORE_PASSWORD'); keyAlias 'revelado'; keyPassword System.getenv('KEYSTORE_PASSWORD') }
+    } }
+    buildTypes { debug { if (project.hasProperty('firmaDebug')) signingConfig signingConfigs.release }
+        release { minifyEnabled false; signingConfig System.getenv('KEYSTORE_FILE') ? signingConfigs.release : signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError false; checkReleaseBuilds false }
+}

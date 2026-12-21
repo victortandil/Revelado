@@ -1,0 +1,65 @@
+"""Prueba la app real en un emulador, por el protocolo de depuración del WebView."""
+import json, os, re, subprocess, sys, time, traceback, urllib.request
+import websocket
+PKG = 'com.victortandil.revelado'; OUT = 'salida'; os.makedirs(OUT, exist_ok=True); LOG = []
+def log(*a): s = ' '.join(map(str, a)); print(s, flush=True); LOG.append(s)
+def adb(*a, **k): return subprocess.run(['adb', *a], capture_output=True, timeout=k.get('t', 120)).stdout
+def sh(c, **k): return adb('shell', c, **k).decode(errors='replace')
+def shot(n): open(f'{OUT}/{n}.png', 'wb').write(adb('exec-out', 'screencap', '-p'))
+class Web:
+    def __init__(s):
+        for i in range(60):
+            m = re.findall(r'@(webview_devtools_remote_\d+)', sh('cat /proc/net/unix'))
+            if m:
+                adb('forward', 'tcp:9222', 'localabstract:' + m[-1])
+                try:
+                    t = [x for x in json.load(urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=5)) if x['type'] == 'page']
+                    if t: s.w = websocket.create_connection(t[0]['webSocketDebuggerUrl'], timeout=400, suppress_origin=True); s.n = 0; return
+                except Exception as e: log('espera', e)
+            time.sleep(2)
+        raise SystemExit('no apareció el WebView')
+    def js(s, code):
+        s.n += 1; s.w.send(json.dumps(dict(id=s.n, method='Runtime.evaluate', params=dict(expression='(async()=>{' + code + '})()', awaitPromise=True, returnByValue=True))))
+        while True:
+            r = json.loads(s.w.recv())
+            if r.get('id') == s.n:
+                q = r['result']
+                if 'exceptionDetails' in q: raise RuntimeError(json.dumps(q['exceptionDetails'])[:900])
+                return q['result'].get('value')
+def app():
+    adb('install', '-r', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)
+    log(sh('dumpsys webviewupdate | grep -i "current webview"').strip())
+    sh('mkdir -p /sdcard/Pictures'); adb('push', 'pruebas/foto.jpg', '/sdcard/Pictures/foto.jpg'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(4)
+    m = re.search(r'_id=(\d+)', sh('content query --uri content://media/external/images/media --projection _id:_display_name'))
+    sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(4); shot('1_inicio')
+    log('inicio', w.js('return {gl:!!window.__E,ver:Nativo.version(),max:__E&&__E.maxSide,st:getComputedStyle(document.documentElement).getPropertyValue("--st"),ua:navigator.userAgent}'))
+    log('media', m and m.group(1))
+    sh(f'am start -a android.intent.action.VIEW -t image/jpeg -d content://media/external/images/media/{m.group(1)} --grant-read-uri-permission -n {PKG}/.MainActivity'); time.sleep(6); shot('2_abierta')
+    log('abierta', w.js('return [__E.W,__E.H]'))
+    log('varita', w.js('const t=performance.now();const m=await __E.wand([[__E.W*.52,__E.H*.52,1]]);__E.setMask(m);await new Promise(r=>setTimeout(r,500));return Math.round(performance.now()-t)')); shot('3_varita')
+    log('eliminar', w.js('const t=performance.now();const ok=await __E.inpaint(__E.state.mask.tex);return [ok,Math.round(performance.now()-t)]')); time.sleep(1); shot('4_eliminado')
+    log('sujeto', w.js('await __E.undo();const t=performance.now();const m=await __E.subject();return [!!m,Math.round(performance.now()-t)]'))
+    w.js('__E.setMask(null);__ui.openTool("noche")'); time.sleep(4); shot('5_noche'); w.js('__back()')
+    w.js('__ui.openTool("filtro")'); time.sleep(12); shot('6_filtros'); w.js('__back()')
+    for f in ('jpg', 'png', 'webp', 'pdf', 'tiff'):
+        log('guardar', f, w.js(f'const n=await import("/js/native.js");const c=await __E.exportCanvas(__E.W,__E.H,!!n.FORMATS.{f}[3]);const b=await n.encode(c,"{f}",.92,"fit");return [b.size,await n.save(b,"prueba.{f}","gallery")]'))
+    log(sh('ls -la /sdcard/Pictures/Revelado /sdcard/Download/Revelado'))
+    w.js('window.__s=(async()=>{const n=await import("/js/native.js");const c=await __E.exportCanvas(200,200,true);await n.save(await n.encode(c,"jpg",.9),"c.jpg","share")})()'); time.sleep(5); shot('7_compartir'); sh('input keyevent 4'); time.sleep(2)
+    log('buscar', w.js('const n=await import("/js/native.js");try{const u=await n.checkUpdate();return u||"al día"}catch(e){return "error "+e}'))
+    sh('input keyevent 3'); time.sleep(4); sh(f'am start -n {PKG}/.MainActivity'); time.sleep(3); log('vuelve', w.js('return [__E.W,!!(await (await import("/js/native.js")).kv("get","draft"))]')); shot('8_vuelve')
+def actualizar():
+    adb('uninstall', PKG); print(adb('install', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)); sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); log('antes', sh(f'dumpsys package {PKG} | grep versionName').strip())
+    sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(10); shot('9_aviso'); log('aviso', w.js('return document.querySelector("#upd").innerText'))
+    w.js('document.querySelector("#upd .bt").click()')
+    for i in range(60):
+        time.sleep(3); x = sh('uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml'); m = re.search(r'text="(?:Update|Actualizar|Install|Instalar)"[^>]*package="[^"]*packageinstaller[^"]*"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+        if m: shot('10_confirmar'); a = list(map(int, m.groups())); sh(f'input tap {(a[0]+a[2])//2} {(a[1]+a[3])//2}'); log('confirmado')
+        v = sh(f'dumpsys package {PKG} | grep versionName').strip()
+        if '0.0.1' not in v and v: break
+    log('después', v); shot('11_final')
+    if '0.0.1' in v or not v: raise SystemExit('no se actualizó')
+rc = 0
+try: globals()[sys.argv[1]]()
+except BaseException as e: rc = 1; log('FALLÓ', traceback.format_exc()); shot('falla')
+open(f'{OUT}/{sys.argv[1]}.txt', 'w').write('\n'.join(LOG)); open(f'{OUT}/{sys.argv[1]}_logcat.txt', 'w').write('\n'.join(l for l in adb('logcat', '-d').decode(errors='replace').splitlines() if re.search(r'Revelado|AndroidRuntime|chromium|PackageInst', l))[-60000:])
+sys.exit(rc)

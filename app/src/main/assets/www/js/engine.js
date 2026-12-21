@@ -1,0 +1,372 @@
+import { GL, M } from './gl.js';
+import { SH, ART, PK } from './shaders.js';
+import { ai } from './ai.js';
+let UID = 1; const uid = () => UID++;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+export const hex2rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+export const rgb2hex = c => '#' + c.map(v => Math.round(clamp(v, 0, 1) * 255).toString(16).padStart(2, '0')).join('');
+
+// Imagen inmutable: vive en la GPU y, si pasa a ser historia vieja, se baja a un Blob.
+class Ref { constructor(tex) { this.id = uid(); this.tex = tex; this.w = tex.w; this.h = tex.h; this.blob = null; } }
+
+export function curveLut(pts) { // interpolación cúbica monótona
+  const p = [...pts].sort((a, b) => a[0] - b[0]), n = p.length, out = new Float32Array(256);
+  if (n === 1) return out.fill(p[0][1]);
+  const d = [], m = [];
+  for (let i = 0; i < n - 1; i++) d[i] = (p[i + 1][1] - p[i][1]) / Math.max(1e-4, p[i + 1][0] - p[i][0]);
+  m[0] = d[0]; m[n - 1] = d[n - 2]; for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  for (let i = 0; i < n - 1; i++) { if (!d[i]) { m[i] = m[i + 1] = 0; continue; } const a = m[i] / d[i], b = m[i + 1] / d[i], s = a * a + b * b; if (s > 9) { const t = 3 / Math.sqrt(s); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; } }
+  for (let k = 0; k < 256; k++) {
+    const x = k / 255; let i = 0; if (x <= p[0][0]) { out[k] = p[0][1]; continue; } if (x >= p[n - 1][0]) { out[k] = p[n - 1][1]; continue; }
+    while (x > p[i + 1][0]) i++; const h = p[i + 1][0] - p[i][0], t = (x - p[i][0]) / h, t2 = t * t, t3 = t2 * t;
+    out[k] = clamp((2 * t3 - 3 * t2 + 1) * p[i][1] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * p[i + 1][1] + (t3 - t2) * h * m[i + 1], 0, 1);
+  }
+  return out;
+}
+
+export class Engine {
+  constructor(canvas) {
+    this.c = canvas; this.gl = new GL(canvas); this.state = null; this.undoS = []; this.redoS = []; this.refs = new Set();
+    this.view = { s: 1, x: 0, y: 0 }; this.pad = { t: 60, b: 160 }; this.op = null; this.stroke = null; this.pendMask = null; this.showMask = 1; this.maskUse = 1;
+    this.cache = new Map(); this.bg = [.09, .09, .09]; this.tint = [.95, .3, .25]; this.on = {}; this.dirty = false;
+    const mem = navigator.deviceMemory || 4; this.maxSide = Math.min(mem >= 4 ? 4096 : 3000, this.gl.maxTex); this.gpuBudget = (mem >= 6 ? 420 : 260) * 1e6; this.blobBudget = (mem >= 6 ? 700 : 400) * 1e6; this.maskCap = 2560;
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; });
+    canvas.addEventListener('webglcontextrestored', () => this.restoreCtx());
+  }
+  async restoreCtx() {
+    this.gl.init(); this.cache.clear(); this.stroke = this.pendMask = null; this.op = null; this.thumbT = null;
+    for (const r of this.refs) r.tex = null;
+    this.undoS = this.undoS.filter(s => this.refsOf(s).every(r => r.blob)); this.redoS = [];
+    this.lost = false; if (this.state) { try { await this.ensure(this.state); } catch (e) { this.emit('fatal'); } } this.emit('change'); this.paint();
+  }
+  emit(k, ...a) { this.on[k] && this.on[k](...a); }
+  P(k) { return this.gl.prog(k, SH[k] || ART[k]); }
+
+  // ---------- documento e historial ----------
+  get W() { return this.state.W; } get H() { return this.state.H; }
+  get layer() { return this.state.layers[this.state.active]; }
+  mkRef(tex) { const r = new Ref(tex); this.refs.add(r); return r; }
+  async bitmap(src, max = this.maxSide) {
+    let b = await createImageBitmap(src, { premultiplyAlpha: 'premultiply' }); const k = max / Math.max(b.width, b.height);
+    if (k < 1) { const n = await createImageBitmap(b, { resizeWidth: Math.round(b.width * k), resizeHeight: Math.round(b.height * k), resizeQuality: 'high', premultiplyAlpha: 'premultiply' }); b.close(); b = n; }
+    return b;
+  }
+  async open(blob) {
+    const b = await this.bitmap(blob); this.close(); const t = this.gl.tex(b.width, b.height, b, true); b.close();
+    const img = this.mkRef(t); this.orig = img;
+    this.state = { W: t.w, H: t.h, active: 0, mask: null, layers: [this.mkLayer(img, 'Foto', { x: t.w / 2, y: t.h / 2, base: true })] };
+    this.dirty = false; this.fit(); this.emit('change'); this.paint();
+  }
+  mkLayer(img, name, o = {}) { return { id: uid(), name, img, x: 0, y: 0, scale: 1, rot: 0, fx: 1, op: 1, blend: 0, vis: true, clip: null, ...o }; }
+  close() { this.clearOp(); this.dropStroke(); this.setPendMask(null); for (const r of this.refs) this.gl.del(r.tex); this.refs.clear(); this.undoS = []; this.redoS = []; this.state = null; this.orig = null; this.cache.clear(); this.maskUse = 1; }
+  refsOf(s) { const l = s.layers.flatMap(y => y.clip ? [y.img, y.clip] : [y.img]); if (s.mask) l.push(s.mask); return l; }
+  commit(ns, label = '') {
+    this.undoS.push(this.state); this.state = { ...ns, label }; this.redoS = []; if (this.undoS.length > 40) this.undoS.shift();
+    this.dirty = true; this.gc(); this.emit('change'); this.paint();
+  }
+  patchLayer(p, label, i = this.state.active) { const layers = this.state.layers.slice(); layers[i] = { ...layers[i], ...p }; this.commit({ ...this.state, layers }, label); }
+  live(p, i = this.state.active) { const layers = this.state.layers.slice(); layers[i] = { ...layers[i], ...p }; this.state = { ...this.state, layers }; this.paint(); }
+  gc() {
+    const keep = new Set([...this.undoS, this.state, ...this.redoS].flatMap(s => this.refsOf(s))); if (this.orig) keep.add(this.orig);
+    for (const r of this.refs) if (!keep.has(r)) { this.gl.del(r.tex); r.tex = null; r.blob = null; this.refs.delete(r); }
+    for (const [k, v] of this.cache) if (![...keep].some(r => k.startsWith(r.id + ':'))) { this.gl.del(v); this.cache.delete(k); }
+    this.evict();
+  }
+  toBlob(r) { if (!r.blob && r.tex) r.blob = new Blob([this.gl.read(r.tex)]); return r.blob; }
+  evict() {
+    const cur = new Set(this.refsOf(this.state)); let b = 0; for (const r of this.refs) if (r.tex) b += r.w * r.h * 5.3;
+    const old = [...this.undoS.flatMap(s => this.refsOf(s)), this.orig, ...this.redoS.slice().reverse().flatMap(s => this.refsOf(s))].filter(Boolean);
+    for (const r of old) { if (b <= this.gpuBudget) break; if (cur.has(r) || !r.tex) continue; this.toBlob(r); this.gl.del(r.tex); r.tex = null; b -= r.w * r.h * 5.3; }
+    const blobs = () => { let n = 0; for (const r of this.refs) if (r.blob && !r.tex) n += r.w * r.h * 4; return n; };
+    if (blobs() > this.blobBudget && this.undoS.length > 2) { this.undoS.shift(); this.gc(); }
+  }
+  async ensure(s) { for (const r of this.refsOf(s)) await this.load(r); }
+  async load(r) { if (r.tex) return; if (!r.blob) throw new Error('perdida'); const a = new Uint8Array(await r.blob.arrayBuffer()); if (!r.tex) r.tex = this.gl.tex(r.w, r.h, a, true); }
+  async step(from, to) {
+    if (!from.length || this.busy) return; this.busy = true; const s = from[from.length - 1];
+    try { await this.ensure(s); from.pop(); to.push(this.state); const dim = s.W !== this.W || s.H !== this.H; this.state = s; this.dirty = true; if (dim) this.fit(); this.gc(); }
+    catch (e) { from.length = 0; this.emit('toast', 'No quedan más pasos guardados'); }
+    this.busy = false; this.emit('change'); this.paint();
+  }
+  undo() { return this.step(this.undoS, this.redoS); } redo() { return this.step(this.redoS, this.undoS); }
+
+  // ---------- matrices ----------
+  LM(l) { return M.chain(M.T(l.x, l.y), M.R(l.rot), M.S(l.scale * l.fx, l.scale), M.T(-l.img.w / 2, -l.img.h / 2), M.S(l.img.w, l.img.h)); } // uv capa → px doc
+  toDoc(l) { return M.mul(M.S(1 / this.W, 1 / this.H), this.LM(l)); }
+  fromM(m) { const X = [m[0], m[1]], Y = [m[3], m[4]], det = X[0] * Y[1] - X[1] * Y[0], s = Math.hypot(...Y); return { scale: s, rot: Math.atan2(-Y[0], Y[1]), fx: det < 0 ? -1 : 1 }; }
+  dpr() { return this.c.width / Math.max(1, this.c.clientWidth); }
+  resize() { const d = Math.min(devicePixelRatio || 1, 2.5), w = Math.round(this.c.clientWidth * d), h = Math.round(this.c.clientHeight * d); if (w && h && (w !== this.c.width || h !== this.c.height)) { this.c.width = w; this.c.height = h; } }
+  fitView(W, H) { this.resize(); const d = this.dpr(), g = 14 * d, w = this.c.width - g * 2, t = this.pad.t * d, h = this.c.height - t - this.pad.b * d - g; const s = Math.min(w / W, h / H); return { s, x: (this.c.width - W * s) / 2, y: t + g / 2 + (h - H * s) / 2 }; }
+  fit() { if (this.state) { this.view = this.fitView(this.W, this.H); this.paint(); } }
+  s2d(cx, cy) { const d = this.dpr(); return [(cx * d - this.view.x) / this.view.s, (cy * d - this.view.y) / this.view.s]; } // css → doc
+  d2s(x, y) { const d = this.dpr(); return [(x * this.view.s + this.view.x) / d, (y * this.view.s + this.view.y) / d]; }
+  scr2doc(v = this.view, W = this.W, H = this.H) { return M.chain(M.S(1 / W, 1 / H), M.S(1 / v.s, 1 / v.s), M.T(-v.x, -v.y), M.S(this.c.width, this.c.height)); } // uv pantalla → uv doc
+
+  // ---------- desenfoque base ----------
+  blurTex(ref, sigma, cap = 1400) { // sigma en px de la imagen
+    const t = ref.tex || ref, key = ref.id ? `${ref.id}:${sigma.toFixed(2)}:${cap}` : null; if (key && this.cache.has(key)) return this.cache.get(key);
+    const f = Math.max(1, sigma / 5, Math.max(t.w, t.h) / cap), w = Math.max(2, Math.round(t.w / f)), h = Math.max(2, Math.round(t.h / f)), G = this.gl, sg = Math.max(.35, sigma * w / t.w);
+    const a = G.tmp(w, h), b = G.tmp(w, h), o = key ? G.tex(w, h) : G.tmp(w, h);
+    G.draw(this.P('copy'), a, { uSrc: t, uRegion: [0, 0, 1, 1], uLod: t.mip ? Math.max(0, Math.log2(f)) : 0 });
+    G.draw(this.P('gauss'), b, { uSrc: a, uDir: [1 / w, 0], uSig: sg }); G.draw(this.P('gauss'), o, { uSrc: b, uDir: [0, 1 / h], uSig: sg });
+    G.rel(a, b);
+    if (key) { this.cache.set(key, o); const mine = [...this.cache.keys()].filter(k => k.startsWith(ref.id + ':')); while (mine.length > 5) { const k = mine.shift(); G.del(this.cache.get(k)); this.cache.delete(k); } }
+    return o;
+  }
+
+  // ---------- operaciones ----------
+  // op = {kind, p:{...}, amount, area?}. Devuelve programa y uniforms.
+  opSetup(op, l, full) {
+    const img = l.img, big = Math.max(img.w, img.h), p = op.p, cap = full ? 4096 : 1400; let prog, u = {};
+    switch (op.kind) {
+      case 'adjust': {
+        prog = this.P('adjust'); const P = new Float32Array(PK.length); PK.forEach((k, i) => P[i] = p[k] || 0); if (p.sh || p.hi) P[PK.indexOf('spl')] = p.spl ?? 1; if (p.mono) P[PK.indexOf('mono')] = 1;
+        u = { P, uSh: p.sh || [0, 0, 0], uHi: p.hi || [0, 0, 0], uMono: p.mono || [.3, .6, .1], uB2: this.blurTex(img, big * .014), uB1: this.blurTex(img, Math.max(1, big * .0022), 2048) };
+        if (p.curve || p.curves) {
+          const c = p.curves || { rgb: p.curve }, id = JSON.stringify(c);
+          if (this.lutId !== id) { const a = curveLut(c.rgb || [[0, 0], [1, 1]]), ch = ['r', 'g', 'b'].map(k => curveLut(c[k] || [[0, 0], [1, 1]])), d = new Uint8Array(1024); for (let i = 0; i < 256; i++) { for (let k = 0; k < 3; k++) d[i * 4 + k] = Math.round(ch[k][Math.round(a[i] * 255)] * 255); d[i * 4 + 3] = 255; } this.gl.del(this.lut); this.lut = this.gl.tex(256, 1, d); this.lutId = id; }
+          u.uHasLut = 1; u.uLut = this.lut;
+        }
+        if (p.hsl) { u.uHasHsl = 1; u.uHsl = new Float32Array(p.hsl.flat()); } break;
+      }
+      case 'art': prog = this.P(p.id); u = { uA: p.a, uC: p.c, uK1: p.k1 || [0, 0, 0], uK2: p.k2 || [1, 1, 1], uB1: this.blurTex(img, p.id === 'lapiz' ? big * (.002 + p.a * .008) : p.id === 'tinta' ? big * .003 : p.id === 'neon' ? big * .004 : big * .006) }; break;
+      case 'flat': prog = this.P('flat'); u = { uColor: p.color }; break;
+      case 'erase': prog = this.P('erase'); break;
+      case 'clone': prog = this.P('clone'); u = { uOff: p.off, uHeal: p.heal ? 1 : 0, uHR: p.hr, uH: p.h }; break;
+      case 'patch': prog = this.P('patch'); u = { uHR: p.hr, uH: p.h }; break;
+      case 'light': prog = this.P('light'); u = { uDir: p.dir }; break;
+      case 'blur': { const r = Math.max(.5, p.v * p.v * big * .055); prog = this.P('blur'); u = { uType: p.type, uR: r * (p.type === 1 ? .9 : 1.6), uAng: p.ang || 0, uCen: p.cen || [.5, .5] }; if (p.type === 0) { u.uB1 = this.blurTex(img, r * .35, cap); u.uB2 = this.blurTex(img, r, cap); } break; }
+      case 'pixel': prog = this.P('pixel'); u = { uR: Math.max(2, big * (.004 + p.v * p.v * .09)), uType: p.type }; break;
+      case 'replace': prog = this.P('replace'); u = { uFrom: p.from, uTo: p.to, uTol: .01 + p.tol * p.tol * .5, uSoft: p.soft, uKeep: p.keep }; break;
+      case 'night': {
+        prog = this.P('night'); const k = img.id + ':lights'; let li = this.cache.get(k);
+        if (!li) { const w = Math.round(img.w * Math.min(1, 700 / big)), h = Math.round(img.h * Math.min(1, 700 / big)), a = this.gl.tmp(w, h), a2 = this.gl.tmp(w, h); this.gl.draw(this.P('copy'), a2, { uSrc: img.tex, uRegion: [0, 0, 1, 1], uLod: Math.max(0, Math.log2(img.w / w)) }); this.gl.draw(this.P('lights'), a, { uSrc: a2, uB: this.blurTex(img, big * .014) }); const b = this.blurTex(a, 14); li = this.gl.tex(b.w, b.h); this.gl.draw(this.P('copy'), li, { uSrc: b, uRegion: [0, 0, 1, 1] }); this.gl.rel(a, a2, b); this.cache.set(k, li); }
+        const L = p.lamps || [], R = Math.max(this.W, this.H);
+        u = { uB1: li, uB2: this.blurTex(img, big * .014), uN: [p.dark, p.moon, p.sky, p.lights, p.glow, p.stars], uLamps: L.length, uLamp: new Float32Array(32).map((_, i) => { const q = L[i >> 2]; return q ? [q.x, q.y, R * (.08 + p.lr * .5), p.lp * 1.6][i & 3] : 0; }), uLampC: p.warm || [1.25, .72, .34] }; break;
+      }
+    }
+    return { prog, u };
+  }
+  common(l, reg, op, mask = this.state.mask) {
+    const a = op.area; return {
+      uSrc: l.img.tex, uRegion: reg, uSize: [l.img.w, l.img.h], uDoc: [this.W, this.H], uToDoc: this.toDoc(l), uAmount: op.amount ?? 1,
+      uMaskMode: mask && this.maskUse && !op.noMask ? this.maskUse : 0, uMask: mask && mask.tex, uUseStroke: op.stroke ? 1 : 0, uStroke: op.stroke || null,
+      uArea: a && a.t ? a.t : 0, uAreaP: a && a.t ? [a.x, a.y, a.r, a.a || 0] : [0, 0, 1, 0], uAreaQ: a ? [a.soft, a.inv ? 1 : 0, 0] : [0, 0, 0],
+    };
+  }
+  renderOp(op, l, target, reg, full) { const { prog, u } = this.opSetup(op, l, full); this.gl.draw(prog, target, { ...this.common(l, reg, op), ...u }); return target; }
+  setOp(op) { this.op = op; this.paint(); }
+  clearOp() { this.op = null; this.paint(); }
+  bake(op, label) { // aplica a resolución completa y deja un paso en el historial
+    const l = this.layer, t = this.gl.tex(l.img.w, l.img.h); this.renderOp(op, l, t, [0, 0, 1, 1], true); this.gl.mips(t);
+    const p = { img: this.mkRef(t) }; if (l.text) p.text = null; this.patchLayer(p, label);
+  }
+  applyOp(label) { const o = this.op; this.op = null; if (o) this.bake(o, label); }
+
+  // ---------- dibujo en pantalla ----------
+  paint() { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.render(); }); }
+  compose(state, W, H, s2d, view) { // devuelve temporal WxH con todas las capas
+    const G = this.gl; let a = G.tmp(W, H), b = G.tmp(W, H); G.clear(a);
+    state.layers.forEach((l, i) => {
+      if (!l.vis || !l.img.tex) return; const inv = M.mul(M.inv(this.LM(l)), M.mul(M.S(state.W, state.H), s2d)); let lay = l.img.tex, reg = [0, 0, 1, 1], tmp = null;
+      const op = view && i === state.active ? this.op : null;
+      if (op) {
+        let x0 = 1, y0 = 1, x1 = 0, y1 = 0; // parte visible de la capa
+        const di = M.inv(s2d), c0 = M.ap(di, 0, 0), c1 = M.ap(di, 1, 1); const vx0 = Math.max(0, c0[0]), vy0 = Math.max(0, c0[1]), vx1 = Math.min(1, c1[0]), vy1 = Math.min(1, c1[1]);
+        for (const [sx, sy] of [[vx0, vy0], [vx1, vy0], [vx0, vy1], [vx1, vy1]]) { const q = M.ap(inv, sx, sy); x0 = Math.min(x0, q[0]); y0 = Math.min(y0, q[1]); x1 = Math.max(x1, q[0]); y1 = Math.max(y1, q[1]); }
+        const mg = .01; x0 = clamp(x0 - mg, 0, 1); y0 = clamp(y0 - mg, 0, 1); x1 = clamp(x1 + mg, 0, 1); y1 = clamp(y1 + mg, 0, 1);
+        if (x1 > x0 && y1 > y0) {
+          const k = this.view.s * l.scale; let w = Math.min((x1 - x0) * l.img.w, (x1 - x0) * l.img.w * k), h = Math.min((y1 - y0) * l.img.h, (y1 - y0) * l.img.h * k);
+          const q = Math.min(1, Math.sqrt(1.9e6 / (w * h))); tmp = G.tmp(w * q, h * q); reg = [x0, y0, x1 - x0, y1 - y0];
+          this.renderOp(op, l, tmp, reg, false); lay = tmp;
+        }
+      }
+      G.draw(this.P('comp'), b, { uDst: a, uLay: lay, uClip: l.clip && l.clip.tex, uHasClip: l.clip ? 1 : 0, uInv: inv, uToDoc: s2d, uReg: reg, uBlend: l.blend, uOp: l.op });
+      [a, b] = [b, a]; if (tmp) G.rel(tmp);
+    });
+    G.rel(b); return a;
+  }
+  render() {
+    if (!this.state || this.lost) return; this.resize(); const G = this.gl; if (!this.c.width) return;
+    if (this.warp) return this.renderWarp();
+    let st = this.state, s2d = this.scr2doc(), show = this.pendMask || st.mask ? this.showMask : (this.stroke && this.stroke.mask ? 1 : 0);
+    if (this.compare) {
+      if (this.op || !this.orig) st = this.state; const o = this.orig;
+      if (!this.op && o && o.tex) { const v = this.fitView(o.w, o.h); s2d = this.scr2doc(v, o.w, o.h); st = { W: o.w, H: o.h, active: 0, mask: null, layers: [this.mkLayer(o, '', { x: o.w / 2, y: o.h / 2 })] }; }
+      show = 0;
+    }
+    const t = this.compose(st, this.c.width, this.c.height, s2d, !this.compare), sk = this.stroke && this.stroke.mask;
+    const mk = this.pendMask || (this.state.mask && this.state.mask.tex) || G.black;
+    G.draw(this.P('view'), null, { uSrc: t, uMask: mk, uStroke: this.stroke ? this.stroke.tex : null, uStrokeSign: sk || 0, uToDoc: s2d, uRes: [this.c.width, this.c.height], uDocPx: [this.W, this.H], uBg: this.bg, uTint: this.tint, uShow: show, uOver: .5, uDpr: this.dpr() });
+    G.rel(t); this.emit('painted');
+  }
+  flatten(W = this.W, H = this.H, state = this.state) { return this.compose(state, W, H, M.id(), false); }
+
+  // ---------- máscara ----------
+  maskSize() { const k = Math.min(1, this.maskCap / Math.max(this.W, this.H)); return [Math.round(this.W * k), Math.round(this.H * k)]; }
+  setPendMask(t) { if (this.pendMask && this.pendMask !== t) this.gl.rel(this.pendMask); this.pendMask = t; this.paint(); }
+  mixMask(src, mode, inv = false) { const [w, h] = this.maskSize(), t = this.gl.tmp(w, h), m = this.state.mask; return this.gl.draw(this.P('maskmix'), t, { uX: m && m.tex, uY: src, uHasA: m ? 1 : 0, uMode: mode, uInvB: inv ? 1 : 0 }); }
+  setMask(tex, label = 'Máscara') { let ref = null; if (tex) { const t = this.gl.tex(tex.w, tex.h); this.gl.draw(this.P('copy'), t, { uSrc: tex, uRegion: [0, 0, 1, 1] }); this.gl.mips(t); this.gl.rel(tex); ref = this.mkRef(t); } this.pendMask = null; if (!this.state.mask) this.maskUse = 1; this.commit({ ...this.state, mask: ref }, label); }
+  commitPendMask() { const p = this.pendMask; if (!p) return; this.pendMask = null; this.setMask(p); }
+  maskFromCanvas(cv, mode) { const t = this.gl.tex(cv.width, cv.height, cv); const r = this.mixMask(t, mode); this.gl.del(t); this.setMask(r); }
+  invertMask() { if (!this.state.mask) return; this.setMask(this.mixMask(this.state.mask.tex, 0, true), 'Invertir máscara'); }
+  refineMask(feather, grow) { // vista previa
+    const m = this.state.mask; if (!m) return; const big = Math.max(m.w, m.h); let t = m.tex, a = null;
+    if (Math.abs(grow) > .01) { const b = this.blurTex(m, Math.abs(grow) * big * .03, 2560); a = this.gl.tmp(m.w, m.h); this.gl.draw(this.P('maskth'), a, { uX: b, uT: grow > 0 ? .09 : .91 }); t = a; }
+    const o = this.gl.tmp(m.w, m.h);
+    if (feather > .005) { const src = a || m.tex, b = this.blurTex(src, feather * feather * big * .06 + .6, 1600); this.gl.draw(this.P('copy'), o, { uSrc: b, uRegion: [0, 0, 1, 1] }); this.gl.rel(b); } else this.gl.draw(this.P('copy'), o, { uSrc: t, uRegion: [0, 0, 1, 1] });
+    this.gl.rel(a); this.setPendMask(o);
+  }
+  colorMask({ pts, tol, soft, contig, mode }, l = this.layer) { // pts: [{x,y,c}]
+    const G = this.gl, inv = M.mul(M.inv(this.LM(l)), M.S(this.W, this.H)), cols = new Float32Array(18); pts.forEach((p, i) => cols.set(p.c, i * 3));
+    const u = { uSrc: l.img.tex, uInv: inv, uCols: cols, uN: pts.length, uTol: .008 + tol * tol * .42, uSoft: soft, uReg: G.white }; let reg = null;
+    if (contig) {
+      const k = Math.min(1, 900 / Math.max(this.W, this.H)), w = Math.round(this.W * k), h = Math.round(this.H * k), t = G.tmp(w, h); G.draw(this.P('colmask'), t, u); const d = G.read(t), o = new Uint8Array(w * h * 4), st = [];
+      const push = i => { if (!o[i * 4] && d[i * 4] > 40) { o[i * 4] = 255; st.push(i); } };
+      for (const p of pts) { const x = clamp(Math.floor(p.x * k), 0, w - 1), y = clamp(Math.floor(p.y * k), 0, h - 1); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const X = x + a, Y = y + b; if (X >= 0 && Y >= 0 && X < w && Y < h) push(Y * w + X); } }
+      while (st.length) { const i = st.pop(), x = i % w; if (x) push(i - 1); if (x < w - 1) push(i + 1); if (i >= w) push(i - w); if (i < w * (h - 1)) push(i + w); }
+      const o2 = o.slice(); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (o[i]) { if (x) o2[i - 4] = 255; if (x < w - 1) o2[i + 4] = 255; if (y) o2[i - w * 4] = 255; if (y < h - 1) o2[i + w * 4] = 255; } }
+      G.rel(t); reg = G.tex(w, h, o2); u.uReg = reg;
+    }
+    const [w, h] = this.maskSize(), t = G.tmp(w, h); G.draw(this.P('colmask'), t, u); G.del(reg); if (mode == null) return t; const r = this.mixMask(t, mode); G.rel(t); return r;
+  }
+  maskBox(ref = this.state.mask) { // caja en px doc
+    if (!ref) return null; const k = Math.min(1, 256 / Math.max(this.W, this.H)), w = Math.max(1, Math.round(this.W * k)), h = Math.max(1, Math.round(this.H * k)), t = this.gl.tmp(w, h); this.gl.draw(this.P('copy'), t, { uSrc: ref.tex, uRegion: [0, 0, 1, 1], uLod: Math.max(0, Math.log2(ref.w / w)) });
+    const d = this.gl.read(t); this.gl.rel(t); let a = w, b = h, c = -1, e = -1; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4] > 12) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); e = Math.max(e, y); }
+    if (c < 0) return null; const X = Math.max(0, (a - 1) / w * this.W), Y = Math.max(0, (b - 1) / h * this.H); return { x: X, y: Y, w: Math.min(this.W, (c + 2) / w * this.W) - X, h: Math.min(this.H, (e + 2) / h * this.H) - Y };
+  }
+
+  // ---------- IA local ----------
+  aiImage(side) { const k = Math.min(1, side / Math.max(this.W, this.H)), w = Math.max(1, Math.round(this.W * k)), h = Math.max(1, Math.round(this.H * k)), t = this.flatten(w, h), px = this.gl.read(t).slice(); this.gl.rel(t); return { px, w, h, k }; }
+  aiKey() { return this.W + 'x' + this.H + this.state.layers.filter(l => l.vis).map(l => [l.img.id, l.x, l.y, l.scale, l.rot, l.op, l.blend].join()).join('|'); }
+  async wand(pts) { // pts en px doc: [x,y,1 incluir|0 excluir] → textura temporal con la máscara
+    const key = this.aiKey(); if (!this.emb || this.emb.key !== key) { const k = 1024 / Math.max(this.W, this.H), w = Math.round(this.W * k), h = Math.round(this.H * k), t = this.flatten(w, h), px = this.gl.read(t).slice(); this.gl.rel(t); const r = await ai('embed', { px, w, h }); this.emb = { key, px, w, h, k, emb: r.emb }; }
+    const e = this.emb, r = await ai('point', { emb: e.emb, px: e.px, w: e.w, h: e.h, pts: pts.map(p => [p[0] * e.k, p[1] * e.k, p[2]]) }); return this.grayTex(r.m, r.w, r.h);
+  }
+  grayTex(m, w, h) { const d = new Uint8Array(w * h * 4); for (let i = 0; i < w * h; i++) { d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = m[i]; d[i * 4 + 3] = 255; } return this.gl.tex(w, h, d); }
+  async subject() { const a = this.aiImage(1024), t = this.flatten(320, 320), sq = this.gl.read(t).slice(); this.gl.rel(t); const r = await ai('subject', { px: a.px, w: a.w, h: a.h, sq }); return r.none ? null : this.grayTex(r.m, r.w, r.h); }
+  async inpaint(maskTex) { // quita lo cubierto por maskTex (espacio doc) de la capa activa
+    const G = this.gl, l = this.layer, img = l.img, big = Math.max(this.W, this.H), tmp = { id: uid(), tex: maskTex, w: maskTex.w, h: maskTex.h }, [mw, mh] = this.maskSize();
+    const wide = G.tmp(mw, mh), bl = this.blurTex(maskTex, Math.max(1.2, Math.max(maskTex.w, maskTex.h) * .005)); G.draw(this.P('maskth'), wide, { uX: bl, uT: .1 }); G.rel(bl); const q = this.maskBox({ tex: wide, w: mw, h: mh }); if (!q) { G.rel(wide); return false; }
+    const inv = M.inv(this.LM(l)), c = [[q.x, q.y], [q.x + q.w, q.y], [q.x, q.y + q.h], [q.x + q.w, q.y + q.h]].map(p => M.ap(inv, ...p)); let x0 = Math.min(...c.map(p => p[0])) * img.w, x1 = Math.max(...c.map(p => p[0])) * img.w, y0 = Math.min(...c.map(p => p[1])) * img.h, y1 = Math.max(...c.map(p => p[1])) * img.h; const side = Math.max((x1 - x0) * 2, (y1 - y0) * 2, Math.min(512, Math.max(img.w, img.h))), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const fitAx = (c, n) => { const s = Math.min(side, n), a = clamp(c - s / 2, 0, n - s); return [a, s]; }; const [rx, rw] = fitAx(cx, img.w), [ry, rh] = fitAx(cy, img.h), k = Math.min(1, 1024 / Math.max(rw, rh)), w = Math.max(16, Math.round(rw * k)), h = Math.max(16, Math.round(rh * k)), reg = [rx / img.w, ry / img.h, rw / img.w, rh / img.h];
+    const a = G.tmp(w, h); G.draw(this.P('region'), a, { uSrc: img.tex, uRegion: reg }); const px = G.read(a).slice(), D = this.toDoc(l), A = M.mul(D, M.aff(reg[2], 0, 0, reg[3], reg[0], reg[1])); G.draw(this.P('warp'), a, { uSrc: wide, uA: A, uSize: [mw, mh] }); const mr = G.read(a), mk = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) mk[i] = mr[i * 4]; G.rel(a);
+    let r; try { r = await ai('inpaint', { px, mk, w, h }); } catch (e) { G.rel(wide); throw e; } if (this.layer !== l) { G.rel(wide); return false; } const T = G.tex(w, h, r.o), soft = this.blurTex(wide, Math.max(1, mw * .0012)); this.bake({ kind: 'patch', p: { h: T, hr: reg }, stroke: soft, noMask: true }, 'Eliminar objeto'); G.rel(soft, wide); G.del(T); return true;
+  }
+
+  // ---------- trazos ----------
+  beginStroke(b, x, y) { // b:{rad,hard,op?,mask?}
+    this.dropStroke(); const [w, h] = this.maskSize(), tex = this.gl.tmp(w, h); this.gl.clear(tex); this.stroke = { ...b, tex, x, y, x0: x, y0: y, x1: x, y1: y, lx: x, ly: y }; if (b.make) { this.op = { ...b.make(this.stroke), stroke: tex }; } this.strokeTo(x, y);
+  }
+  strokeTo(x, y) {
+    const s = this.stroke; if (!s) return; const k = s.tex.w / this.W, r = s.rad + 2 / k, X0 = Math.min(s.lx, x) - r, Y0 = Math.min(s.ly, y) - r, X1 = Math.max(s.lx, x) + r, Y1 = Math.max(s.ly, y) + r;
+    const sx = clamp(Math.floor(X0 * k), 0, s.tex.w), sy = clamp(Math.floor(Y0 * k), 0, s.tex.h), sw = clamp(Math.ceil(X1 * k), 0, s.tex.w) - sx, sh = clamp(Math.ceil(Y1 * k), 0, s.tex.h) - sy;
+    if (sw > 0 && sh > 0) this.gl.draw(this.P('stroke'), s.tex, { uDoc: [this.W, this.H], uP0: [s.lx, s.ly], uP1: [x, y], uRad: Math.max(s.rad, .7 / k), uHard: s.hard }, { scissor: [sx, sy, sw, sh], max: true });
+    s.lx = x; s.ly = y; s.x0 = Math.min(s.x0, x); s.y0 = Math.min(s.y0, y); s.x1 = Math.max(s.x1, x); s.y1 = Math.max(s.y1, y); this.paint();
+  }
+  dropStroke() { if (this.stroke) { this.gl.rel(this.stroke.tex); if (this.op && this.op.stroke) this.op = null; this.stroke = null; this.paint(); } }
+  endStroke(label) {
+    const s = this.stroke; if (!s) return; if (s.mask) { const m = this.mixMask(s.tex, s.mask > 0 ? 1 : 2); this.dropStroke(); return this.setMask(m); }
+    let op = this.op; if (s.heal) { op = this.healOp(s); if (!op) { this.dropStroke(); return; } op.stroke = s.tex; }
+    this.op = null; this.bake(op, label); this.dropStroke();
+  }
+  healOp(s) { // busca una zona parecida alrededor y funde sus bordes con la membrana de diferencias
+    const l = this.layer, img = l.img, G = this.gl, inv = M.inv(this.LM(l)); const pts = [[s.x0 - s.rad, s.y0 - s.rad], [s.x1 + s.rad, s.y0 - s.rad], [s.x0 - s.rad, s.y1 + s.rad], [s.x1 + s.rad, s.y1 + s.rad]].map(p => M.ap(inv, ...p));
+    const bx0 = Math.min(...pts.map(p => p[0])) * img.w, by0 = Math.min(...pts.map(p => p[1])) * img.h, bx1 = Math.max(...pts.map(p => p[0])) * img.w, by1 = Math.max(...pts.map(p => p[1])) * img.h;
+    const bw = bx1 - bx0, bh = by1 - by0, big = Math.max(bw, bh), mg = big * 1.6 + 8, rx = bx0 - mg, ry = by0 - mg, rw = bw + mg * 2, rh = bh + mg * 2, k = Math.min(1, 220 / Math.max(rw, rh)), w = Math.max(8, Math.round(rw * k)), h = Math.max(8, Math.round(rh * k));
+    const reg = [rx / img.w, ry / img.h, rw / img.w, rh / img.h], a = G.tmp(w, h); G.draw(this.P('region'), a, { uSrc: img.tex, uRegion: reg }); const P = G.read(a).slice();
+    const d0 = M.ap(this.toDoc(l), reg[0], reg[1]), d1 = M.ap(this.toDoc(l), reg[0] + reg[2], reg[1]), d2 = M.ap(this.toDoc(l), reg[0], reg[1] + reg[3]);
+    const A = [d1[0] - d0[0], d1[1] - d0[1], 0, d2[0] - d0[0], d2[1] - d0[1], 0, d0[0], d0[1], 1]; G.draw(this.P('warp'), a, { uSrc: s.tex, uA: A, uSize: [s.tex.w, s.tex.h] }); const Q = G.read(a); G.rel(a);
+    const mk = new Uint8Array(w * h), ring = []; for (let i = 0; i < w * h; i++) mk[i] = Q[i * 4] > 4 ? 1 : 0;
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if (mk[i]) continue; let n = 0; for (let dy = -2; dy <= 2 && !n; dy++) for (let dx = -2; dx <= 2; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < w && Y < h && mk[Y * w + X]) { n = 1; break; } } if (n) ring.push([x, y]); }
+    if (!ring.length) return null; const inside = []; for (let i = 0; i < w * h; i++) if (mk[i]) inside.push(i);
+    let best = null, bs = 1e18; const sw = bw * k, sh = bh * k, stp = Math.max(1, ring.length / 160 | 0), sti = Math.max(1, inside.length / 160 | 0);
+    for (let q = 0; q < 24; q++) for (const f of [1.08, 1.3, 1.55]) {
+      const an = q / 24 * Math.PI * 2, c = Math.cos(an), sn = Math.sin(an), m = Math.max(Math.abs(c), Math.abs(sn)); const dx = Math.round(c / m * (sw + 3) * f), dy = Math.round(sn / m * (sh + 3) * f); let e = 0, n = 0, bad = 0, v = 0, mu = 0, c2 = 0;
+      for (let i = 0; i < ring.length; i += stp) { const [x, y] = ring[i], X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= w || Y >= h || mk[Y * w + X] || P[(Y * w + X) * 4 + 3] < 250) { bad++; continue; } const a4 = (y * w + x) * 4, b4 = (Y * w + X) * 4; for (let z = 0; z < 3; z++) { const t = P[a4 + z] - P[b4 + z]; e += t * t; } n++; }
+      for (let i = 0; i < inside.length; i += sti) { const j = inside[i], X = j % w + dx, Y = (j / w | 0) + dy; if (X < 0 || Y < 0 || X >= w || Y >= h || mk[Y * w + X] || P[(Y * w + X) * 4 + 3] < 250) { bad++; continue; } const g = P[(Y * w + X) * 4 + 1]; mu += g; v += g * g; c2++; }
+      if (!n || bad > (n + c2) * .12) continue; e = e / n + (c2 ? (v / c2 - (mu / c2) ** 2) * .25 : 0); if (e < bs) { bs = e; best = [dx, dy]; }
+    }
+    if (!best) { this.emit('toast', 'No encontré una zona limpia cerca: probá con un pincel más chico'); return null; }
+    const [dx, dy] = best, D = new Float32Array(w * h * 3), fixed = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) { if (mk[i]) continue; const x = i % w, y = i / w | 0, X = clamp(x + dx, 0, w - 1), Y = clamp(y + dy, 0, h - 1), j = Y * w + X; for (let z = 0; z < 3; z++) D[i * 3 + z] = P[i * 4 + z] - P[j * 4 + z]; fixed[i] = 1; }
+    let av = [0, 0, 0]; for (const [x, y] of ring) for (let z = 0; z < 3; z++) av[z] += D[(y * w + x) * 3 + z] / ring.length; for (const i of inside) for (let z = 0; z < 3; z++) D[i * 3 + z] = av[z];
+    for (let it = 0; it < 180; it++) for (const i of inside) { const x = i % w, y = i / w | 0; if (!x || !y || x === w - 1 || y === h - 1) continue; for (let z = 0; z < 3; z++) { const v = (D[(i - 1) * 3 + z] + D[(i + 1) * 3 + z] + D[(i - w) * 3 + z] + D[(i + w) * 3 + z]) * .25; D[i * 3 + z] += (v - D[i * 3 + z]) * 1.6; } }
+    const T = new Uint8Array(w * h * 4); for (let i = 0; i < w * h; i++) { for (let z = 0; z < 3; z++) T[i * 4 + z] = clamp(Math.round(128 + D[i * 3 + z] / 2), 0, 255); T[i * 4 + 3] = 255; }
+    if (this.healT) G.del(this.healT); this.healT = G.tex(w, h, T); return { kind: 'clone', p: { off: [dx / k / img.w, dy / k / img.h], heal: true, hr: reg, h: this.healT } };
+  }
+  fill(x, y, tol, contig, color, amount) { const c = this.pick(x, y, true); if (!c) return; const t = this.colorMask({ pts: [{ x, y, c }], tol, soft: .4, contig }); this.bake({ kind: 'flat', p: { color }, amount, stroke: t }, 'Rellenar'); this.gl.rel(t); }
+  pick(x, y, layerOnly) { // color bajo un punto doc
+    if (x < 0 || y < 0 || x >= this.W || y >= this.H) return null; const st = layerOnly ? { ...this.state, layers: [this.layer] } : this.state, n = 3 / Math.max(1e-3, Math.min(1, this.view.s)); const s2d = M.aff(n / this.W, 0, 0, n / this.H, (x - n / 2) / this.W, (y - n / 2) / this.H);
+    const t = this.compose(st, 3, 3, s2d, false), d = this.gl.read(t); this.gl.rel(t); let r = [0, 0, 0], a = 0; for (let i = 0; i < 9; i++) { a += d[i * 4 + 3]; for (let k = 0; k < 3; k++) r[k] += d[i * 4 + k]; } return a > 20 ? r.map(v => v / a) : null;
+  }
+
+  // ---------- capas ----------
+  async addImage(blob, inMask) {
+    const b = await this.bitmap(blob, Math.min(this.maxSide, 3000)), t = this.gl.tex(b.width, b.height, b, true); b.close(); const img = this.mkRef(t), m = this.state.mask; let o = { x: this.W / 2, y: this.H / 2, scale: Math.min(this.W / t.w, this.H / t.h) * .7 };
+    if (inMask && m) { const q = this.maskBox(m); if (q) o = { x: q.x + q.w / 2, y: q.y + q.h / 2, scale: Math.max(q.w / t.w, q.h / t.h) * 1.02 }; o.clip = m; }
+    this.push(this.mkLayer(img, 'Imagen', o), inMask ? 'Imagen en máscara' : 'Insertar imagen', inMask ? null : m);
+  }
+  push(l, label, mask = this.state.mask) { const layers = this.state.layers.slice(); layers.splice(this.state.active + 1, 0, l); this.commit({ ...this.state, layers, mask, active: this.state.active + 1 }, label); }
+  addCanvas(cv, name, o, label) { return this.push(this.mkLayer(this.mkRef(this.gl.tex(cv.width, cv.height, cv, true)), name, o), label); }
+  cut(erase) { // copia lo seleccionado (o la capa entera) al portapapeles interno
+    const l = this.layer, m = this.maskUse ? this.state.mask : null, q = m ? this.maskBox(m) : { x: 0, y: 0, w: this.W, h: this.H }; if (!q) return false; const x = Math.floor(q.x), y = Math.floor(q.y), w = Math.ceil(q.w), h = Math.ceil(q.h);
+    const G = this.gl, s2d = M.aff(w / this.W, 0, 0, h / this.H, x / this.W, y / this.H); let mm = m;
+    if (m && this.maskUse === 2) { const t = G.tex(w, h); }
+    const st = { ...this.state, layers: [{ ...l, op: 1, blend: 0, vis: true }] }, c = this.compose(st, w, h, s2d, false); let r = c;
+    if (mm) { r = G.tex(w, h); const id = this.mkLayer({ tex: c, w, h }, '', { x: x + w / 2, y: y + h / 2, clip: mm }); const k = this.compose({ ...this.state, layers: [id] }, w, h, s2d, false); G.draw(this.P('copy'), r, { uSrc: k, uRegion: [0, 0, 1, 1] }); G.rel(c, k); } else { r = G.tex(w, h); G.draw(this.P('copy'), r, { uSrc: c, uRegion: [0, 0, 1, 1] }); G.rel(c); }
+    this.clip = { blob: new Blob([G.read(r)]), w, h, x: x + w / 2, y: y + h / 2 }; G.del(r); if (erase) this.bake({ kind: 'erase', p: {} }, 'Cortar'); return true;
+  }
+  async paste() { const c = this.clip; if (!c) return; const t = this.gl.tex(c.w, c.h, new Uint8Array(await c.blob.arrayBuffer()), true), k = Math.min(1, this.W / c.w, this.H / c.h); this.push(this.mkLayer(this.mkRef(t), 'Pegado', { x: k < 1 ? this.W / 2 : clamp(c.x, 0, this.W), y: k < 1 ? this.H / 2 : clamp(c.y, 0, this.H), scale: k }), 'Pegar', null); }
+  copyMask() { const m = this.state.mask; if (m) this.maskClip = { blob: new Blob([this.gl.read(m.tex)]), w: m.w, h: m.h }; return !!m; }
+  async pasteMask(mode) { const c = this.maskClip; if (!c) return; const t = this.gl.tex(c.w, c.h, new Uint8Array(await c.blob.arrayBuffer())); const r = this.mixMask(t, mode); this.gl.del(t); this.setMask(r, 'Pegar máscara'); }
+  setActive(i) { this.state = { ...this.state, active: i }; this.emit('change'); this.paint(); }
+  delLayer(i) { const layers = this.state.layers.filter((_, k) => k !== i); this.commit({ ...this.state, layers, active: clamp(this.state.active >= i ? this.state.active - 1 : this.state.active, 0, layers.length - 1) }, 'Eliminar capa'); }
+  moveLayer(i, d) { const j = i + d; if (i < 1 || j < 1 || j >= this.state.layers.length) return; const layers = this.state.layers.slice();[layers[i], layers[j]] = [layers[j], layers[i]]; this.commit({ ...this.state, layers, active: j }, 'Ordenar capas'); }
+  dupLayer(i) { const l = this.state.layers[i], layers = this.state.layers.slice(); layers.splice(i + 1, 0, { ...l, id: uid(), base: false, name: l.name + ' copia', x: l.x + (l.base ? 0 : this.W * .04), y: l.y + (l.base ? 0 : this.H * .04) }); this.commit({ ...this.state, layers, active: i + 1 }, 'Duplicar capa'); }
+  mergeAll() { const t = this.flatten(), o = this.gl.tex(this.W, this.H); this.gl.draw(this.P('copy'), o, { uSrc: t, uRegion: [0, 0, 1, 1] }); this.gl.rel(t); this.gl.mips(o); this.commit({ ...this.state, active: 0, layers: [this.mkLayer(this.mkRef(o), 'Foto', { x: this.W / 2, y: this.H / 2, base: true })] }, 'Combinar capas'); }
+
+  // ---------- encuadre ----------
+  // A: uv nuevo → uv viejo (3x3). bg: {mode 0 nada,1 color,2 desenfoque}
+  transform(W, H, A, label, bg = { mode: 0 }, cubic = false) {
+    W = Math.max(1, Math.round(W)); H = Math.max(1, Math.round(H)); const G = this.gl, s = this.state, proj = Math.abs(A[2]) + Math.abs(A[5]) > 1e-6; if (proj && s.layers.length > 1) { this.mergeAll(); this.undoS.pop(); return this.transform2(W, H, A, label, bg, cubic, s); } return this.transform2(W, H, A, label, bg, cubic, s);
+  }
+  transform2(W, H, A, label, bg, cubic, prev) {
+    const G = this.gl, s = this.state, warp = (ref, w, h, b, cu) => { const t = G.tex(w, h), src = ref.tex; G.draw(this.P('warp'), t, { uSrc: src, uA: A, uSize: [ref.w, ref.h], uCubic: cu ? 1 : 0, ...b }); return this.mkRef(G.mips(t)); };
+    let bu = {}; if (bg.mode) { bu = { uBgMode: bg.mode, uBgC: bg.color ? [...bg.color, 1] : [0, 0, 0, 0] }; if (bg.mode === 2) { bu.uBgT = this.blurTex(s.layers[0].img, Math.max(s.W, s.H) * .03); bu.uBgA = this.coverA(W, H, s.W, s.H); } }
+    const mk = Math.min(1, this.maskCap / Math.max(W, H)), mw = Math.round(W * mk), mh = Math.round(H * mk); const inv = M.chain(M.S(W, H), M.inv(A), M.S(1 / s.W, 1 / s.H)); // px viejo → px nuevo
+    const layers = s.layers.map((l, i) => { if (l.base) return { ...l, img: warp(l.img, W, H, bu, cubic), x: W / 2, y: H / 2 }; const c = M.ap(inv, l.x, l.y), m = M.chain(inv, M.T(l.x, l.y), M.R(l.rot), M.S(l.scale * l.fx, l.scale)); return { ...l, ...this.fromM(m), x: c[0], y: c[1], clip: l.clip ? warp(l.clip, mw, mh) : null }; });
+    this.state = prev; this.commit({ ...s, W, H, layers, mask: s.mask ? warp(s.mask, mw, mh) : null }, label); this.fit();
+  }
+  coverA(W, H, w, h) { const a = W / H, b = w / h, sx = a > b ? 1 : a / b, sy = a > b ? b / a : 1; return M.chain(M.T(.5, .5), M.S(sx, sy), M.T(-.5, -.5)); }
+  resizeTo(W, H) { this.transform(W, H, M.id(), 'Tamaño', undefined, W > this.W || H > this.H); }
+  quick(k) { const A = { cw: [0, -1, 0, 1, 0, 0, 0, 1, 1], ccw: [0, 1, 0, -1, 0, 0, 1, 0, 1], h: [-1, 0, 0, 0, 1, 0, 1, 0, 1], v: [1, 0, 0, 0, -1, 0, 0, 1, 1] }[k], r = k === 'cw' || k === 'ccw'; this.transform(r ? this.H : this.W, r ? this.W : this.H, A, r ? 'Girar' : 'Espejar'); }
+  // vista previa de recorte/encaje: {A(uv marco→uv doc), W,H del marco, bg}
+  setWarp(w) { if (w && !this.warpSrc) { const k = Math.min(1, 1800 / Math.max(this.W, this.H)), t = this.flatten(this.W * k, this.H * k), o = this.gl.tex(t.w, t.h); this.gl.draw(this.P('copy'), o, { uSrc: t, uRegion: [0, 0, 1, 1] }); this.gl.rel(t); this.warpSrc = this.gl.mips(o); } if (!w && this.warpSrc) { this.gl.del(this.warpSrc); this.warpSrc = null; } this.warp = w; this.paint(); }
+  renderWarp() {
+    const w = this.warp, G = this.gl, v = this.fitView(w.W, w.H); this.warpView = v; const t = G.tmp(this.c.width, this.c.height), s2f = M.chain(M.S(1 / w.W, 1 / w.H), M.S(1 / v.s, 1 / v.s), M.T(-v.x, -v.y), M.S(this.c.width, this.c.height)); const bg = w.bg || { mode: 0 };
+    G.draw(this.P('warp'), t, { uSrc: this.warpSrc, uA: M.mul(w.A, s2f), uSize: [this.warpSrc.w, this.warpSrc.h], uBgMode: bg.mode, uBgC: bg.color ? [...bg.color, 1] : [0, 0, 0, 0], uBgT: bg.mode === 2 ? this.blurTex(this.state.layers[0].img, Math.max(this.W, this.H) * .03) : null, uBgA: M.mul(this.coverA(w.W, w.H, this.W, this.H), s2f) });
+    G.draw(this.P('view'), null, { uSrc: t, uToDoc: s2f, uRes: [this.c.width, this.c.height], uBg: this.bg, uShow: 0, uDpr: this.dpr() }); G.rel(t); this.emit('painted');
+  }
+
+  // ---------- lectura ----------
+  stats() { // muestra chica para automático e histograma
+    const l = this.layer, k = Math.min(1, 200 / Math.max(l.img.w, l.img.h)), t = this.gl.tmp(l.img.w * k, l.img.h * k); this.gl.draw(this.P('copy'), t, { uSrc: l.img.tex, uRegion: [0, 0, 1, 1], uLod: Math.max(0, Math.log2(1 / k)) }); const d = this.gl.read(t); this.gl.rel(t);
+    const h = new Uint32Array(256), m = [0, 0, 0]; let n = 0, sat = 0; for (let i = 0; i < d.length; i += 4) { if (d[i + 3] < 200) continue; const r = d[i], g = d[i + 1], b = d[i + 2]; h[Math.round(.2126 * r + .7152 * g + .0722 * b)]++; m[0] += r; m[1] += g; m[2] += b; sat += (Math.max(r, g, b) - Math.min(r, g, b)) / 255; n++; }
+    const pc = q => { let a = 0; for (let i = 0; i < 256; i++) { a += h[i]; if (a >= n * q) return i / 255; } return 1; }; return { h, n, m: m.map(v => v / Math.max(1, n) / 255), sat: sat / Math.max(1, n), lo: pc(.01), hi: pc(.99), md: pc(.5) };
+  }
+  auto() { const s = this.stats(), p = {}; const c = (v, a) => Math.round(clamp(v, -a, a) * 100) / 100; p.exp = c((.46 - s.md) * .5, .3); p.con = c((.86 - (s.hi - s.lo)) * .6, .35); if (p.con < 0) p.con = 0; p.whi = c((.97 - s.hi) * 1.2, .5); p.bla = c((.03 - s.lo) * 2, .5); if (p.bla > 0) p.bla = 0; p.sha = c((.42 - s.md) * .9, .4); if (p.sha < 0) p.sha = 0; p.tem = c((s.m[2] - s.m[0]) * .45, .2); p.tin = c((s.m[1] - (s.m[0] + s.m[2]) / 2) * .6, .15); p.vib = c((.28 - s.sat) * .9, .3); if (p.vib < 0) p.vib = 0; p.cla = .08; return p; }
+  thumbs(list, size, cb) { // miniaturas de filtros sobre la capa activa
+    const l = this.layer, G = this.gl, m = Math.min(l.img.w, l.img.h), k = size * 1.0 / m, w = Math.round(l.img.w * k), h = Math.round(l.img.h * k), t = G.tex(w, h); G.draw(this.P('copy'), t, { uSrc: l.img.tex, uRegion: [0, 0, 1, 1], uLod: Math.max(0, Math.log2(1 / k)) }); G.mips(t);
+    const img = { id: uid(), tex: t, w, h }, fl = { ...l, img }, r = [(w - size) / 2 / w, (h - size) / 2 / h, size / w, size / h], o = G.tmp(size, size), buf = new Uint8Array(size * size * 4); let i = 0, stop = false;
+    const go = () => { if (stop || this.lost) { fin(); return; } const t0 = performance.now(); while (i < list.length && performance.now() - t0 < 12) { this.renderOp({ ...list[i], noMask: true, amount: 1 }, fl, o, r, false); G.read(o, 0, 0, size, size, buf); cb(i, new ImageData(new Uint8ClampedArray(buf), size, size)); i++; } i < list.length ? requestAnimationFrame(go) : fin(); };
+    const fin = () => { G.rel(o); G.del(t); for (const [k2, v] of this.cache) if (k2.startsWith(img.id + ':')) { G.del(v); this.cache.delete(k2); } this.paint(); }; go(); return () => { stop = true; };
+  }
+  async exportCanvas(W, H, white) {
+    await this.ensure(this.state); const G = this.gl; let t; if (W === this.W && H === this.H) t = this.flatten(); else { const f = this.flatten(), m = G.tex(this.W, this.H); G.draw(this.P('copy'), m, { uSrc: f, uRegion: [0, 0, 1, 1] }); G.rel(f); G.mips(m); t = G.tmp(W, H); G.draw(this.P('warp'), t, { uSrc: m, uA: M.id(), uSize: [this.W, this.H], uCubic: W > this.W ? 1 : 0 }); G.del(m); }
+    const u = G.tmp(W, H); if (white) G.draw(this.P('warp'), u, { uSrc: t, uA: M.id(), uSize: [W, H], uCubic: 0, uBgMode: 1, uBgC: [1, 1, 1, 1] }); else G.draw(this.P('copy'), u, { uSrc: t, uRegion: [0, 0, 1, 1], uUn: 1 }); G.rel(t);
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d', { willReadFrequently: true }), st = 512; for (let y = 0; y < H; y += st) { const h = Math.min(st, H - y), d = G.read(u, 0, y, W, h); x.putImageData(new ImageData(new Uint8ClampedArray(d.buffer), W, h), 0, y); } G.del(u); this.paint(); return cv;
+  }
+  // ---------- borrador automático ----------
+  snapshot() { if (!this.state || this.lost) return null; const s = this.state; for (const r of this.refsOf(s)) this.toBlob(r); if (this.orig) this.toBlob(this.orig); const rf = r => r && { id: r.id, w: r.w, h: r.h, blob: r.blob }; return { v: 1, W: s.W, H: s.H, active: s.active, mask: rf(s.mask), orig: rf(this.orig), layers: s.layers.map(l => ({ ...l, img: rf(l.img), clip: rf(l.clip) })) }; }
+  async revive(d) { this.close(); const mp = new Map(), rf = o => { if (!o) return null; if (mp.has(o.id)) return mp.get(o.id); const r = { id: uid(), w: o.w, h: o.h, blob: o.blob, tex: null }; this.refs.add(r); mp.set(o.id, r); return r; }; const st = { W: d.W, H: d.H, active: d.active, mask: rf(d.mask), layers: d.layers.map(l => ({ ...l, id: uid(), img: rf(l.img), clip: rf(l.clip) })) }; this.orig = rf(d.orig); await this.ensure(st); await this.load(this.orig); this.state = st; this.dirty = true; this.fit(); this.emit('change'); this.paint(); }
+}

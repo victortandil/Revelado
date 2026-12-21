@@ -1,0 +1,292 @@
+package com.victortandil.revelado;
+
+import android.app.Activity;
+import android.app.PendingIntent;
+import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.ContentValues;
+import android.content.Intent;
+import android.content.pm.PackageInstaller;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.ImageDecoder;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.provider.Settings;
+import android.util.Base64;
+import android.util.Log;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.webkit.ConsoleMessage;
+import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+
+import org.json.JSONObject;
+
+import java.io.ByteArrayInputStream;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+/** Contenedor nativo: sirve el editor desde los assets y le da galería, guardado, compartir y actualización. */
+public class MainActivity extends Activity {
+    static final String HOST = "appassets.androidplatform.net", BASE = "https://" + HOST + "/";
+    static final String RELEASES = "https://github.com/victortandil/revelado/releases/download/";
+    static final int PICK = 1, SAVE_AS = 2, SOURCES = 3, MAX_SIDE = 4096;
+    static volatile MainActivity current;
+
+    private WebView web;
+    private FrameLayout root;
+    private final Map<String, Uri> media = new ConcurrentHashMap<>();
+    private final ExecutorService io = Executors.newSingleThreadExecutor();
+    private volatile String pickId, pendingUrl, updateUrl;
+    private volatile Job job, asJob;
+    private boolean ready;
+
+    private static class Job { String id, name, mime, mode; File file; OutputStream out; }
+
+    @Override protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        current = this;
+        root = new FrameLayout(this);
+        root.setBackgroundColor(Color.rgb(0x17, 0x17, 0x17));
+        setContentView(root);
+        if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
+        else root.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        root.setOnApplyWindowInsetsListener((v, in) -> { insets(in); return in; });
+        WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);
+        if (Build.VERSION.SDK_INT >= 33) getOnBackInvokedDispatcher().registerOnBackInvokedCallback(0, this::back);
+        clearTemp();
+        take(getIntent());
+        createWeb();
+    }
+
+    private void createWeb() {
+        ready = false;
+        web = new WebView(this);
+        web.setBackgroundColor(Color.rgb(0x17, 0x17, 0x17));
+        web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(false); s.setAllowContentAccess(false); s.setTextZoom(100); s.setSupportZoom(false);
+        web.addJavascriptInterface(new Bridge(), "Nativo");
+        web.setWebViewClient(new Client());
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override public boolean onConsoleMessage(ConsoleMessage m) { Log.i("Revelado", m.messageLevel() + " " + m.message() + " @" + m.sourceId() + ":" + m.lineNumber()); return true; }
+        });
+        root.addView(web, new FrameLayout.LayoutParams(-1, -1));
+        web.loadUrl(BASE + "index.html");
+    }
+
+    private void insets(WindowInsets in) {
+        int top, bot, ime = 0, l, r;
+        if (Build.VERSION.SDK_INT >= 30) {
+            android.graphics.Insets a = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+            top = a.top; bot = a.bottom; l = a.left; r = a.right; ime = in.getInsets(WindowInsets.Type.ime()).bottom;
+        } else { top = in.getSystemWindowInsetTop(); bot = in.getSystemWindowInsetBottom(); l = in.getSystemWindowInsetLeft(); r = in.getSystemWindowInsetRight(); if (bot > 200 * getResources().getDisplayMetrics().density) { ime = bot; bot = 0; } }
+        root.setPadding(l, 0, r, ime);
+        if (!ready) return;
+        float d = getResources().getDisplayMetrics().density;
+        web.evaluateJavascript("document.documentElement.style.setProperty('--st','" + (top / d) + "px');document.documentElement.style.setProperty('--sb','" + (ime > 0 ? 0 : bot / d) + "px');dispatchEvent(new Event('resize'))", null);
+    }
+
+    private void take(Intent i) {
+        if (i == null || i.getAction() == null) return;
+        Uri u = null;
+        if (Intent.ACTION_SEND.equals(i.getAction())) u = i.getParcelableExtra(Intent.EXTRA_STREAM);
+        else if (Intent.ACTION_VIEW.equals(i.getAction()) || Intent.ACTION_EDIT.equals(i.getAction())) u = i.getData();
+        if (u != null && "content".equals(u.getScheme())) pendingUrl = expose(u);
+    }
+
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); take(i); if (ready && pendingUrl != null) { String p = pendingUrl; pendingUrl = null; js("in", p, null); } }
+
+    private String expose(Uri u) { String k = UUID.randomUUID().toString(); media.put(k, u); return BASE + "media/" + k; }
+
+    void js(String kind, String a, String b) {
+        String c = "window.__nat&&__nat(" + JSONObject.quote(kind) + "," + JSONObject.quote(a) + "," + (b == null ? "null" : JSONObject.quote(b)) + ")";
+        runOnUiThread(() -> { if (web != null) web.evaluateJavascript(c, null); });
+    }
+
+    private void back() { if (!ready) { moveTaskToBack(true); return; } web.evaluateJavascript("window.__back?__back():false", r -> { if (!"true".equals(r)) moveTaskToBack(true); }); }
+    @Override public void onBackPressed() { back(); }
+    @Override protected void onPause() { super.onPause(); if (web != null) web.onPause(); }
+    @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
+    @Override protected void onDestroy() { if (current == this) current = null; if (web != null) { root.removeAllViews(); web.destroy(); web = null; } io.shutdown(); super.onDestroy(); }
+
+    // ---------- archivos del editor ----------
+    private class Client extends WebViewClient {
+        @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return !HOST.equals(r.getUrl().getHost()); }
+        @Override public void onPageFinished(WebView v, String url) { ready = true; root.requestApplyInsets(); }
+        @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { // Android mató el motor: se recarga y el borrador queda para seguir
+            root.removeAllViews(); v.destroy(); createWeb(); return true;
+        }
+        @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+            Uri u = r.getUrl();
+            if (!HOST.equals(u.getHost())) return null;
+            String p = u.getPath() == null ? "" : u.getPath().substring(1);
+            Map<String, String> h = new HashMap<>();
+            h.put("Cache-Control", "no-store");
+            try {
+                if (p.startsWith("media/")) { Uri m = media.get(p.substring(6)); if (m == null) throw new IOException("sin permiso"); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, photo(m)); }
+                if (p.contains("..")) throw new IOException(p);
+                return new WebResourceResponse(mime(p), p.matches(".*\\.(html|js|mjs|css)") ? "utf-8" : null, 200, "OK", h, getAssets().open("www/" + p));
+            } catch (Exception e) {
+                Log.w("Revelado", "404 " + p, e);
+                return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", h, new ByteArrayInputStream(new byte[0]));
+            }
+        }
+    }
+
+    private static String mime(String p) {
+        switch (p.substring(p.lastIndexOf('.') + 1)) {
+            case "html": return "text/html"; case "js": case "mjs": return "text/javascript"; case "css": return "text/css"; case "wasm": return "application/wasm";
+            case "woff2": return "font/woff2"; case "jpg": return "image/jpeg"; case "png": return "image/png"; default: return "application/octet-stream";
+        }
+    }
+
+    /** Formatos comunes pasan tal cual; HEIC, RAW y fotos enormes se convierten acá para no agotar la memoria. */
+    private InputStream photo(Uri u) throws IOException {
+        String t = getContentResolver().getType(u);
+        final int[] sz = new int[2]; final boolean[] big = {false};
+        ImageDecoder.Source src = ImageDecoder.createSource(getContentResolver(), u);
+        boolean web = t != null && t.matches("image/(jpeg|jpg|png|webp|gif|bmp|avif)");
+        if (web) {
+            android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options(); o.inJustDecodeBounds = true;
+            try (InputStream i = getContentResolver().openInputStream(u)) { android.graphics.BitmapFactory.decodeStream(i, null, o); }
+            if (o.outWidth <= MAX_SIDE * 1.3 && o.outHeight <= MAX_SIDE * 1.3) return getContentResolver().openInputStream(u);
+        }
+        Bitmap bm = ImageDecoder.decodeBitmap(src, (d, info, s) -> {
+            d.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
+            int w = info.getSize().getWidth(), h = info.getSize().getHeight(); float k = Math.min(1f, (float) MAX_SIDE / Math.max(w, h));
+            if (k < 1) d.setTargetSize(Math.max(1, Math.round(w * k)), Math.max(1, Math.round(h * k)));
+        });
+        File f = File.createTempFile("abrir", ".img", getCacheDir());
+        try (OutputStream o = new FileOutputStream(f)) { bm.compress(bm.hasAlpha() ? Bitmap.CompressFormat.PNG : Bitmap.CompressFormat.JPEG, 97, o); }
+        bm.recycle();
+        InputStream in = new FileInputStream(f); f.delete(); return in;
+    }
+
+    private void clearTemp() { File[] l = getCacheDir().listFiles((d, n) -> n.startsWith("abrir") || n.startsWith("salida") || n.endsWith(".apk")); if (l != null) for (File f : l) f.delete(); }
+
+    // ---------- puente ----------
+    private class Bridge {
+        @JavascriptInterface public String version() { return BuildConfig.VERSION_NAME; }
+        @JavascriptInterface public String pending() { String p = pendingUrl; pendingUrl = null; return p; }
+        @JavascriptInterface public void exit() { runOnUiThread(() -> moveTaskToBack(true)); }
+        @JavascriptInterface public void bars(boolean dark) {
+            runOnUiThread(() -> {
+                root.setBackgroundColor(dark ? Color.rgb(0x17, 0x17, 0x17) : Color.rgb(0xe4, 0xe4, 0xe4));
+                if (Build.VERSION.SDK_INT >= 30) { WindowInsetsController c = getWindow().getInsetsController(); int m = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS; if (c != null) c.setSystemBarsAppearance(dark ? 0 : m, m); }
+            });
+        }
+        @JavascriptInterface public void pick(String id) {
+            pickId = id;
+            runOnUiThread(() -> { Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE); try { startActivityForResult(i, PICK); } catch (ActivityNotFoundException e) { js("r", id, null); } });
+        }
+        @JavascriptInterface public boolean begin(String id, String name, String mime, String mode) {
+            try { Job j = new Job(); j.id = id; j.name = name.replaceAll("[^\\w.\\-]", "_"); j.mime = mime; j.mode = mode; File dir = new File(getCacheDir(), "salida_" + System.nanoTime()); dir.mkdirs(); j.file = new File(dir, j.name); j.out = new FileOutputStream(j.file); job = j; return true; }
+            catch (IOException e) { Log.e("Revelado", "begin", e); return false; }
+        }
+        @JavascriptInterface public boolean chunk(String b64) { try { job.out.write(Base64.decode(b64, Base64.DEFAULT)); return true; } catch (Exception e) { Log.e("Revelado", "chunk", e); return false; } }
+        @JavascriptInterface public void end() {
+            final Job j = job; job = null;
+            io.execute(() -> {
+                try {
+                    j.out.close();
+                    if (j.mode.equals("as")) { asJob = j; runOnUiThread(() -> { try { startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType(j.mime).putExtra(Intent.EXTRA_TITLE, j.name), SAVE_AS); } catch (ActivityNotFoundException e) { js("r", j.id, "error"); } }); return; }
+                    Uri u = store(j);
+                    drop(j);
+                    if (j.mode.equals("share")) { Intent s = new Intent(Intent.ACTION_SEND).setType(j.mime).putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); s.setClipData(ClipData.newRawUri(j.name, u)); runOnUiThread(() -> startActivity(Intent.createChooser(s, "Compartir"))); }
+                    js("r", j.id, "ok");
+                } catch (Exception e) { Log.e("Revelado", "guardar", e); drop(j); js("r", j.id, "error"); }
+            });
+        }
+        @JavascriptInterface public void install(String url) {
+            if (!url.toLowerCase().startsWith(RELEASES)) { js("upd", "error", "Dirección no válida"); return; }
+            if (!getPackageManager().canRequestPackageInstalls()) {
+                updateUrl = url;
+                runOnUiThread(() -> startActivityForResult(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName())), SOURCES));
+                return;
+            }
+            io.execute(() -> update(url));
+        }
+    }
+
+    private void drop(Job j) { j.file.delete(); File p = j.file.getParentFile(); if (p != null) p.delete(); }
+
+    private Uri store(Job j) throws IOException {
+        boolean img = j.mime.matches("image/(jpeg|png|webp)");
+        ContentValues v = new ContentValues();
+        v.put(MediaStore.MediaColumns.DISPLAY_NAME, j.name); v.put(MediaStore.MediaColumns.MIME_TYPE, j.mime);
+        v.put(MediaStore.MediaColumns.RELATIVE_PATH, (img ? Environment.DIRECTORY_PICTURES : Environment.DIRECTORY_DOWNLOADS) + "/Revelado"); v.put(MediaStore.MediaColumns.IS_PENDING, 1);
+        Uri u = getContentResolver().insert(img ? MediaStore.Images.Media.EXTERNAL_CONTENT_URI : MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+        if (u == null) throw new IOException("MediaStore");
+        try { copy(j.file, u); } catch (IOException e) { getContentResolver().delete(u, null, null); throw e; }
+        v.clear(); v.put(MediaStore.MediaColumns.IS_PENDING, 0); getContentResolver().update(u, v, null, null);
+        return u;
+    }
+
+    private void copy(File f, Uri u) throws IOException {
+        try (InputStream in = new FileInputStream(f); OutputStream o = getContentResolver().openOutputStream(u, "w")) { if (o == null) throw new IOException("destino"); pipe(in, o, null); }
+    }
+
+    private interface Progress { void at(long n); }
+    private static void pipe(InputStream in, OutputStream o, Progress p) throws IOException { byte[] b = new byte[1 << 16]; int n; long t = 0; while ((n = in.read(b)) > 0) { o.write(b, 0, n); t += n; if (p != null) p.at(t); } }
+
+    // ---------- actualización ----------
+    private void update(String url) {
+        PackageInstaller pi = getPackageManager().getPackageInstaller(); int sid = -1;
+        try {
+            HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+            c.setConnectTimeout(15000); c.setReadTimeout(30000); c.setInstanceFollowRedirects(true);
+            if (c.getResponseCode() != 200) throw new IOException("respuesta " + c.getResponseCode());
+            long total = c.getContentLengthLong();
+            PackageInstaller.SessionParams sp = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+            sp.setAppPackageName(getPackageName());
+            if (Build.VERSION.SDK_INT >= 31) sp.setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED);
+            sid = pi.createSession(sp);
+            try (PackageInstaller.Session s = pi.openSession(sid)) {
+                try (InputStream in = c.getInputStream(); OutputStream o = s.openWrite("revelado", 0, total > 0 ? total : -1)) {
+                    final int[] last = {-1};
+                    pipe(in, o, n -> { int q = total > 0 ? (int) (n * 100 / total) : 0; if (q != last[0]) { last[0] = q; js("upd", "pct", String.valueOf(q)); } });
+                    s.fsync(o);
+                }
+                js("upd", "inst", null);
+                PendingIntent p = PendingIntent.getBroadcast(this, sid, new Intent(this, InstallReceiver.class), PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= 31 ? PendingIntent.FLAG_MUTABLE : 0));
+                s.commit(p.getIntentSender());
+            }
+        } catch (Exception e) {
+            Log.e("Revelado", "actualizar", e);
+            if (sid >= 0) try { pi.abandonSession(sid); } catch (Exception ignored) { }
+            js("upd", "error", "Falló la descarga. Revisá la conexión");
+        }
+    }
+
+    @Override protected void onActivityResult(int q, int r, Intent d) {
+        super.onActivityResult(q, r, d);
+        if (q == PICK) { String id = pickId; pickId = null; if (id != null) js("r", id, r == RESULT_OK && d != null && d.getData() != null ? expose(d.getData()) : null); }
+        else if (q == SOURCES) { String u = updateUrl; updateUrl = null; if (u == null) return; if (getPackageManager().canRequestPackageInstalls()) io.execute(() -> update(u)); else js("upd", "error", "Para actualizar hay que permitir la instalación"); }
+        else if (q == SAVE_AS) { final Job j = asJob; asJob = null; if (j == null) return; if (r != RESULT_OK || d == null || d.getData() == null) { drop(j); js("r", j.id, "cancel"); return; } io.execute(() -> { try { copy(j.file, d.getData()); js("r", j.id, "ok"); } catch (IOException e) { js("r", j.id, "error"); } drop(j); }); }
+    }
+}

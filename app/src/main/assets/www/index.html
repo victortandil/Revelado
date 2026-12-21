@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Revelado</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="home">
+  <header><h1><img id="logo" src="icono.png" alt="">Revelado</h1><button class="ib" id="hset" aria-label="Opciones"></button></header>
+  <div class="hero"><button id="hopen"><span id="hic"></span><b>Abrir una foto</b></button></div>
+  <footer><button id="hcont" class="row" hidden></button><button id="hblank" class="row"></button></footer>
+</main>
+<section id="ed" hidden>
+  <canvas id="gl"></canvas><canvas id="ov"></canvas>
+  <div id="top"><button class="ib" id="bback" aria-label="Volver al inicio"></button><span class="sp"></span><button class="ib" id="bundo" aria-label="Deshacer"></button><button class="ib" id="bredo" aria-label="Rehacer"></button><button class="ib" id="blay" aria-label="Capas"></button><button id="bexp">Guardar</button></div>
+  <button id="mchip" hidden></button>
+  <button class="ib" id="bcmp" aria-label="Mantener para ver el antes"></button>
+  <div id="hint" hidden></div>
+  <div id="dock"><div id="panel"></div><div id="tools"></div><nav id="nav"></nav></div>
+</section>
+<div id="scrim" hidden></div><div id="sheet" hidden role="dialog"></div>
+<div id="upd" hidden></div><div id="toast" role="status"></div><div id="busy" hidden><i></i></div>
+<script type="module" src="js/ui.js"></script>
+</body></html>

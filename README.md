@@ -1,1 +1,29 @@
 # Revelado
+
+Editor de fotos para Android, minimalista. Todo se procesa en el teléfono: las fotos no se suben a ningún servidor.
+
+**[Descargar el APK](https://github.com/victortandil/revelado/releases/latest)** (Android 10 o posterior). La app avisa cuando hay una versión nueva y la instala desde ahí.
+
+## Publicar una versión
+
+1. Subir `name` y `code` en `version.properties` y escribir `NOVEDADES.md`.
+2. Hacer push a `main`. GitHub Actions compila, prueba en un emulador y publica el APK.
+
+La firma sale de dos secretos del repositorio: `ANDROID_KEYSTORE_BASE64` y `ANDROID_KEYSTORE_PASSWORD`. Sin ellos se compila y se prueba, pero no se publica. **Si se pierde la clave, los teléfonos no podrán actualizar la app sin desinstalarla.**
+
+## Estructura
+
+- `app/src/main/assets/www`: el editor (WebGL2, sin dependencias de compilación)
+- `app/src/main/java`: galería, guardado, compartir y actualización
+- `pruebas`: prueba automática en emulador; los resultados quedan en la rama `capturas`
+
+## Componentes de terceros
+
+| Componente | Uso | Licencia |
+|---|---|---|
+| ONNX Runtime Web | ejecutar los modelos | MIT |
+| miniSAM (destilado de Segment Anything), cuantizado a 8 bits | varita mágica | MIT |
+| MI-GAN (Picsart AI Research) | eliminar objetos | MIT |
+| U²-Netp | sujeto y quitar fondo | Apache 2.0 |
+| Lucide | íconos | ISC |
+| Instrument Sans, Playfair Display, Bebas Neue, Abril Fatface, Caveat, Pacifico, Space Mono | tipografías | OFL |

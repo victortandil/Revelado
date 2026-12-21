@@ -1,0 +1,50 @@
+// Puente con Android; en un navegador común usa alternativas web (sirve para desarrollo).
+const N = window.Nativo; export const REPO = 'victortandil/revelado';
+export const version = N ? N.version() : '0.0.0'; export const isApp = !!N;
+const wait = {}; let seq = 1; let updCb = null, inCb = null;
+window.__nat = (k, a, b) => { if (k === 'upd') updCb && updCb(a, b); else if (k === 'in') inCb && inCb(a); else if (wait[a]) { const f = wait[a]; delete wait[a]; f(b); } };
+export const onIncoming = f => { inCb = f; const p = N && N.pending(); if (p) f(p); };
+const call = fn => new Promise(r => { const id = String(seq++); wait[id] = r; fn(id); });
+export async function pickImage() {
+  if (N) { const u = await call(id => N.pick(id)); return u ? loadUrl(u) : null; }
+  return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); });
+}
+export async function loadUrl(u) { const r = await fetch(u); if (!r.ok) throw new Error('lectura'); return r.blob(); }
+export async function save(blob, name, mode) { // mode: gallery | share | as
+  if (!N) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); return 'ok'; }
+  return call(async id => {
+    if (!N.begin(id, name, blob.type, mode)) return window.__nat('r', id, 'error');
+    const st = 768 * 1024; for (let i = 0; i < blob.size; i += st) {
+      const b = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result.slice(f.result.indexOf(',') + 1)); f.readAsDataURL(blob.slice(i, i + st)); });
+      if (!N.chunk(b)) return window.__nat('r', id, 'error');
+    } N.end();
+  });
+}
+export const newer = (a, b) => { const x = a.replace(/^v/, '').split('.').map(Number), y = b.replace(/^v/, '').split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
+export async function checkUpdate() {
+  const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' }); if (!r.ok) throw new Error(r.status);
+  const j = await r.json(), a = (j.assets || []).find(x => x.name.endsWith('.apk')); return a && newer(j.tag_name, version) ? { v: j.tag_name.replace(/^v/, ''), url: a.browser_download_url, size: a.size, notes: j.body || '' } : null;
+}
+export function install(url, cb) { updCb = cb; N ? N.install(url) : cb('error', 'Solo disponible en la app'); }
+export const setBars = dark => N && N.bars(dark); export const exit = () => N && N.exit();
+
+const toB = (cv, t, q) => new Promise((r, x) => cv.toBlob(b => b ? r(b) : x(new Error('codificación')), t, q));
+export const FORMATS = { jpg: ['JPG', 'image/jpeg', true, true], png: ['PNG', 'image/png'], webp: ['WebP', 'image/webp', true], pdf: ['PDF', 'application/pdf', true, true], tiff: ['TIFF', 'image/tiff', false, true] }; // nombre, mime, calidad, fondo blanco
+export async function encode(cv, fmt, q, page) {
+  if (fmt === 'jpg' || fmt === 'webp') return toB(cv, FORMATS[fmt][1], q); if (fmt === 'png') return toB(cv, 'image/png');
+  const W = cv.width, H = cv.height;
+  if (fmt === 'tiff') {
+    const x = cv.getContext('2d'), n = 11, hd = 8 + 2 + n * 12 + 4 + 6 + 16, b = new Uint8Array(hd + W * H * 3), v = new DataView(b.buffer); v.setUint32(0, 0x002a4949, true); v.setUint32(4, 8, true); v.setUint16(8, n, true); let o = 10; const bx = 8 + 2 + n * 12 + 4;
+    for (const [t, ty, c, val] of [[256, 4, 1, W], [257, 4, 1, H], [258, 3, 3, bx], [259, 3, 1, 1], [262, 3, 1, 2], [273, 4, 1, hd], [277, 3, 1, 3], [278, 4, 1, H], [279, 4, 1, W * H * 3], [282, 5, 1, bx + 6], [283, 5, 1, bx + 6]]) { v.setUint16(o, t, true); v.setUint16(o + 2, ty, true); v.setUint32(o + 4, c, true); v.setUint32(o + 8, val, true); o += 12; }
+    for (let i = 0; i < 3; i++) v.setUint16(bx + i * 2, 8, true); v.setUint32(bx + 6, 300, true); v.setUint32(bx + 10, 1, true);
+    let p = hd; for (let y = 0; y < H; y += 256) { const h = Math.min(256, H - y), d = x.getImageData(0, y, W, h).data; for (let i = 0; i < d.length; i += 4) { b[p++] = d[i]; b[p++] = d[i + 1]; b[p++] = d[i + 2]; } } return new Blob([b], { type: 'image/tiff' });
+  }
+  const jpg = await toB(cv, 'image/jpeg', q); let pw = W * .24, ph = H * .24, x = 0, y = 0, w = pw, h = ph; if (page === 'a4') { [pw, ph] = W > H ? [841.89, 595.28] : [595.28, 841.89]; const k = Math.min((pw - 56) / W, (ph - 56) / H); w = W * k; h = H * k; x = (pw - w) / 2; y = (ph - h) / 2; }
+  const f = n => n.toFixed(2), ct = `q ${f(w)} 0 0 ${f(h)} ${f(x)} ${f(y)} cm /I Do Q`, parts = ['%PDF-1.4\n'], off = []; let len = parts[0].length; const add = s => { parts.push(s); len += s.size ?? s.length; }; const obj = (i, s) => { off[i] = len; add(`${i} 0 obj\n${s}`); };
+  obj(1, '<</Type/Catalog/Pages 2 0 R>>\nendobj\n'); obj(2, '<</Type/Pages/Kids[3 0 R]/Count 1>>\nendobj\n'); obj(3, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${f(pw)} ${f(ph)}]/Resources<</XObject<</I 5 0 R>>>>/Contents 4 0 R>>\nendobj\n`); obj(4, `<</Length ${ct.length}>>stream\n${ct}\nendstream\nendobj\n`);
+  obj(5, `<</Type/XObject/Subtype/Image/Width ${W}/Height ${H}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.size}>>stream\n`); add(jpg); add('\nendstream\nendobj\n'); const xr = len; add(`xref\n0 6\n0000000000 65535 f \n${off.slice(1).map(o => String(o).padStart(10, '0') + ' 00000 n \n').join('')}trailer<</Size 6/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
+  return new Blob(parts, { type: 'application/pdf' });
+}
+// borrador automático en IndexedDB
+const db = () => new Promise((r, x) => { const q = indexedDB.open('revelado', 1); q.onupgradeneeded = () => q.result.createObjectStore('k'); q.onsuccess = () => r(q.result); q.onerror = () => x(q.error); });
+export async function kv(op, k, v) { const d = await db(); return new Promise((r, x) => { const t = d.transaction('k', op === 'get' ? 'readonly' : 'readwrite'), s = t.objectStore('k'), q = op === 'get' ? s.get(k) : op === 'del' ? s.delete(k) : s.put(v, k); t.oncomplete = () => { r(q.result); d.close(); }; t.onerror = t.onabort = () => { x(t.error); d.close(); }; }); }

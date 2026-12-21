@@ -1,0 +1,3 @@
+let W = null, n = 0, tm = 0; const Q = new Map();
+export function ai(t, a) { clearTimeout(tm); if (!W) { W = new Worker(new URL('ai-worker.js', import.meta.url), { type: 'module' }); const die = m => { for (const q of Q.values()) q[1](new Error(m)); Q.clear(); W && W.terminate(); W = null; }; W.onmessage = e => { const q = Q.get(e.data.id); Q.delete(e.data.id); if (q) e.data.e ? q[1](new Error(e.data.e)) : q[0](e.data.r); }; W.onerror = e => die(e.message || 'no se pudo iniciar la IA'); } return new Promise((r, x) => { Q.set(++n, [r, x]); W.postMessage({ id: n, t, a }); }); }
+export function rest() { clearTimeout(tm); tm = setTimeout(() => { if (!Q.size && W) { W.terminate(); W = null; } }, 25000); } // libera memoria tras un rato sin uso
