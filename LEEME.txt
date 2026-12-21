@@ -1,0 +1,2 @@
+SCUNet color real PSNR (Kai Zhang y otros, Apache 2.0) -> limpiar.onnx, media precisión.
+Detector de rayas de Bringing Old Photos Back to Life (Microsoft, MIT) -> rayas.onnx, cuantizado a 8 bits.
