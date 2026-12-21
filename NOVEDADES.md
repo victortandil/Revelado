@@ -1,7 +1,8 @@
 **Nuevo grupo «En la nube»** (llevan el distintivo 🌐: la foto sale del teléfono)
 - Editar con palabras: escribís qué cambiar y lo hace FLUX.2 con tu cuenta de Cloudflare
+- Rellenar con palabras: marcás una zona con Máscara y decís qué poner; el resto queda igual
 - Probador de ropa: la foto abierta es la persona; elegís la prenda o la foto de otra persona
-- AI Horde, gratis y sin cuenta: rellenar lo marcado, arreglar caras y ampliar × 4 (hay que esperar turno)
+- Rellenar gratis con AI Horde, sin cuenta (la espera puede ser larga)
 - La cuenta de Cloudflare se carga en Opciones y queda guardada solo en el teléfono
 
 **Nuevas herramientas con IA** (llevan el distintivo IA)

@@ -100,8 +100,7 @@ def app():
     log('red no permitida (tiene que frenar)', w.js('const n=await import("/js/native.js");try{await n.net("GET","https://example.com/");return "no frenó"}catch(e){return e.message}'))
     try:
         log('horde modelos', w.js('const x=await import("/js/nube.js");const t=performance.now();const m=await x.hordeModel(/inpaint/i);return [m,Math.round(performance.now()-t)]'))
-        log('horde caras de verdad (hasta 8 min)', w.js('const x=await import("/js/nube.js");const a=__E.layerPx(512),[tw,th]=x.dims(a.w,a.h,512,64),src=await x.toBlob(a.px,a.w,a.h,{w:tw,h:th});const sig={aborted:false},t=performance.now(),L=[];setTimeout(()=>sig.aborted=true,480000);const o=await x.horde({prompt:"high quality photo",src,w:tw,h:th,proc:"img2img",denoise:.05,steps:20,post:["CodeFormers"],ff:1},s=>{if(L[L.length-1]!==s)L.push(s)},sig);const r=await x.toPx(o);return [Math.round(performance.now()-t),r.w,r.h,o.size,L.slice(-4).join(" / ")]'))
-    except Exception as e: log('horde: no terminó (red de voluntarios, no es falla de la app)', str(e)[:400])
+    except Exception as e: log('horde: sin respuesta (red de voluntarios, no es falla de la app)', str(e)[:400])
     w.js('__ui.openTool("perspectiva")'); time.sleep(2); w.js('[...document.querySelectorAll("#panel .cp")].find(b=>b.textContent=="Pared izquierda").click()'); time.sleep(2); shot('6i_perspectiva'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(3); log('perspectiva', w.js('const r=[__E.W,__E.H,__E.state.label];await __E.undo();return r'))
     w.js('__E.setMask(await __E.wand([[__E.W*.52,__E.H*.52,1]]))'); time.sleep(3); log('línea en la pantalla principal (0 = oculta)', w.js('return __E.showMask')); shot('6j_mascara'); w.js('document.querySelector("[aria-label=\\"Invertir máscara\\"]").click()'); time.sleep(1); shot('6k_invertida'); w.js('await __E.undo();await __E.undo()')
     from PIL import Image

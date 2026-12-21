@@ -67,3 +67,5 @@ export const TRYON = {
   persona: 'Replace the clothes of the person in image 1 with the outfit worn by the person in image 2. Keep the face, identity, hair, skin tone, body shape, pose, hands and background of image 1 exactly the same. Copy only the clothing from image 2 faithfully (color, fabric, pattern, cut), adapted to the body and pose of image 1 with realistic folds, shadows and lighting. Photorealistic.',
 };
 export const EDIT_PRE = 'Edit image 1 as requested, keeping everything else (people, faces, composition, colors and details) the same. Request: ';
+export const FILL_PRE = 'Image 1 has an area painted solid magenta. Replace only the magenta area with: ';
+export const FILL_POST = '. Blend it seamlessly with the surrounding lighting, perspective, grain and texture. Keep everything outside the magenta area exactly the same. No magenta may remain.';

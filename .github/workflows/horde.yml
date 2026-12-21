@@ -1,7 +1,5 @@
 name: Probar AI Horde
 on:
-  push:
-    paths: ['pruebas/horde.py', '.github/workflows/horde.yml']
   workflow_dispatch:
 permissions:
   contents: write
