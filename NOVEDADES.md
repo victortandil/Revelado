@@ -1,3 +1,7 @@
+**Estilos con IA: bocetos y pinturas** (sin internet)
+- Boceto de retrato (tinta), Dibujo de líneas y Boceto suelto (lápiz)
+- Pinturas: Caramelo, Vitral, Puntillismo, Lluvia de colores y Cubista
+
 **Estilos con IA** (antes Anime con IA, sin internet): suma Retrato anime, Ojos grandes, Caricatura y Pintura, pensados para caras
 
 **Muchos más estilos**

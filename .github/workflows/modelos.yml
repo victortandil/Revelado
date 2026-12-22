@@ -1,7 +1,5 @@
 name: Modelos de estilo
 on:
-  push:
-    paths: ['pruebas/modelos_estilo.py', '.github/workflows/modelos.yml']
   workflow_dispatch:
 permissions:
   contents: write
