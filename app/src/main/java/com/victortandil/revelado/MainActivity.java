@@ -236,6 +236,8 @@ public class MainActivity extends Activity {
                 } catch (Exception e) { Log.e("Revelado", "red", e); js("r", cb, "error:" + (e instanceof java.net.UnknownHostException ? "Sin conexión a internet" : e instanceof java.net.SocketTimeoutException ? "El servidor tardó demasiado" : String.valueOf(e.getMessage()))); }
             });
         }
+        /** Respaldo si la API de GitHub no responde (límite de pedidos): la página de la última versión redirige a su etiqueta. */
+        @JavascriptInterface public String latestTag() { try { HttpURLConnection c = (HttpURLConnection) new URL("https://github.com/victortandil/Revelado/releases/latest").openConnection(); c.setInstanceFollowRedirects(false); c.setConnectTimeout(10000); c.setReadTimeout(10000); c.setRequestMethod("HEAD"); c.getResponseCode(); String l = c.getHeaderField("Location"); c.disconnect(); if (l == null) return ""; int i = l.indexOf("/tag/"); return i < 0 ? "" : l.substring(i + 5); } catch (Exception e) { Log.w("Revelado", "etiqueta", e); return ""; } }
         @JavascriptInterface public void aiFree() { aiThread.execute(ai::free); }
         @JavascriptInterface public boolean hasModel(String n) { return n.equals("lama") && Ai.modelFile(MainActivity.this, n).exists(); }
         @JavascriptInterface public void dropModel(String n) { if (n.equals("lama")) aiThread.execute(() -> { ai.free(); Ai.modelFile(MainActivity.this, n).delete(); }); }

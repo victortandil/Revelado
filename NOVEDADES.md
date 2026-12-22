@@ -1,3 +1,9 @@
+**Muchos más estilos**
+- Anime con IA (Efectos, sin internet): convierte la foto en una escena de película animada, en estilo Clásico o Luminoso
+- 15 estilos artísticos nuevos: Dibujo animado, Anime plano, Lápices de colores, Carbonilla, Tiza en pizarrón, Puntillismo, Mosaico, Pixel art, Arte pop, Grabado, Plano técnico, Crayón, Papel madera, Punto cruz y Tinta oriental
+- Editar con palabras suma ideas de estilo: anime de película, animación 3D, historieta, plastilina, óleo, pixel art, crochet y acuarela
+- La búsqueda de actualizaciones tiene un respaldo si GitHub limita las consultas
+
 **Cambiar cara, más natural**
 - La cara nueva conserva sus proporciones (ojos, nariz y boca no se estiran); solo el contorno toma la forma de la otra
 - Nuevo control «Copiar expresión»: cuánto se adapta la boca y las cejas al gesto de la foto de destino

@@ -24,7 +24,8 @@ export async function save(blob, name, mode) { // mode: gallery | share | as
 }
 export const newer = (a, b) => { const x = a.replace(/^v/, '').split('.').map(Number), y = b.replace(/^v/, '').split('.').map(Number); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); return false; };
 export async function checkUpdate() {
-  const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' }); if (!r.ok) throw new Error(r.status);
+  let r; try { r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' }); } catch (e) { r = { ok: false, status: 'red' }; }
+  if (!r.ok) { const t = N && N.latestTag ? await new Promise(ok => setTimeout(() => ok(N.latestTag()))) : ''; if (!t) throw new Error(r.status); return newer(t, version) ? { v: t.replace(/^v/, ''), url: `https://github.com/${REPO}/releases/download/${t}/Revelado.apk`, size: 0, notes: '' } : null; }
   const j = await r.json(), a = (j.assets || []).find(x => x.name.endsWith('.apk')); return a && newer(j.tag_name, version) ? { v: j.tag_name.replace(/^v/, ''), url: a.browser_download_url, size: a.size, notes: j.body || '' } : null;
 }
 export function install(url, cb) { updCb = cb; N ? N.install(url) : cb('error', 'Solo disponible en la app'); }
