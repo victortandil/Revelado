@@ -79,6 +79,11 @@ def app():
         time.sleep(3); act = sh('dumpsys activity activities | grep -E "ResumedActivity"')
         if re.search('hooser|esolver|ntentresolver', act): break
     log('compartir', act.strip()[:300]); shot('7_compartir'); sh('input keyevent 4'); time.sleep(2)
+    w.js('window.Nativo.shareApp("apk");return 1'); act = ''
+    for i in range(8):
+        time.sleep(3); act = sh('dumpsys activity activities | grep -E "ResumedActivity"')
+        if re.search('hooser|esolver|ntentresolver', act): break
+    log('compartir app', act.strip()[:200], sh('logcat -d -s Revelado:E | grep -i "compartir app" | tail -2').strip()[:300]); shot('7b_compartir_app'); sh('input keyevent 4'); time.sleep(2)
     log('buscar', w.js('const n=await import("/js/native.js");try{const u=await n.checkUpdate();return u||"al día"}catch(e){return "error "+e}'))
     sh('input keyevent 3'); time.sleep(4); sh(f'am start -n {PKG}/.MainActivity'); time.sleep(3); log('vuelve', w.js('return [__E.W,!!(await (await import("/js/native.js")).kv("get","draft"))]')); shot('8_vuelve')
     log('luces', w.js('const t=performance.now();__ui.openTool("luces");while(!(__E.op&&__E.op.kind=="relight")){if(performance.now()-t>120000)throw new Error("no terminó");await new Promise(r=>setTimeout(r,200))}return [Math.round(performance.now()-t),__E.rel.w,__E.rel.h]')); time.sleep(3); shot('6g_reflector')

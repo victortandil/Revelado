@@ -1,3 +1,6 @@
+**Novedades 1.12.1**
+- **Compartir la app** (Opciones): un código QR para escanear con otro teléfono y bajar la última versión, «Mandar el enlace» (liviano, para WhatsApp o mail) y «Mandar la app», que envía el instalador entero sin internet (Quick Share o Bluetooth). Necesita Android 10 o más nuevo
+
 **Novedades 1.12.0**
 - **Licuar** (Retoque): con el dedo empujás, agrandás, achicás o devolvés partes de la foto (cara, cuerpo, pelo). Tiene Deshacer trazo y Empezar de nuevo
 - **Sombra** para objetos pegados, stickers y textos (Stickers › Sombra, o desde la capa): «Detrás» o «En el piso», con sombra de contacto para que no parezca flotar. Ajustás opacidad, desenfoque, distancia y dirección de la luz

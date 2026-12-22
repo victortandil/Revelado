@@ -45,6 +45,7 @@ export async function net(method, url, { headers = {}, body = null } = {}) { // 
   const u = await call(c => N.netRun(c, id, method, url, JSON.stringify(headers))); if (!u || u.startsWith('error:')) throw new Error(u ? u.slice(6) : 'sin respuesta'); const sp = u.indexOf(' '); return { status: +u.slice(0, sp), blob: await loadUrl(u.slice(sp + 1)) };
 }
 // stickers de WhatsApp: los guarda la app y WhatsApp los lee directamente
+export const APK_URL = 'https://github.com/victortandil/Revelado/releases/latest/download/Revelado.apk'; export const shareApp = w => { if (N && N.shareApp) { N.shareApp(w); return true; } if (navigator.share && w !== 'apk') { navigator.share({ title: 'Revelado', url: APK_URL }).catch(() => { }); return true; } return false; };
 export const hasWA = !!(N && N.waAdd); export const waApp = () => N && N.waApp ? N.waApp() : '';
 export async function waAdd(blob, emoji) { const r = N.waAdd(await b64(blob), emoji); if (r.startsWith('error:')) throw new Error(r.slice(6)); return JSON.parse(r); }
 export const waPacks = () => { try { return JSON.parse(N.waPacks()); } catch (_) { return []; } }; export const waRemove = (id, f) => N.waRemove(id, f);
