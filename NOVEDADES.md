@@ -1,3 +1,7 @@
+**Novedades 1.12.4**
+- **Collage**: doble toque sobre una foto la vuelve a acomodar sola (centrada, llenando el recuadro, sin zoom ni giro)
+- **Collage**: arrastrá una foto hasta otro recuadro y se intercambian. Mientras el dedo queda dentro del mismo recuadro, la foto se mueve como antes
+
 **Novedades 1.12.3**
 - **Collage desde la galería**: elegí varias fotos, tocá Compartir y «Collage en Revelado». Se abre el collage con esas fotos (hasta el máximo de la plantilla)
 - Una sola foto sigue entrando con «Editar en Revelado» y ahora se abre bien aunque el collage estuviera abierto
