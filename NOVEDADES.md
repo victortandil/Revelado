@@ -1,3 +1,6 @@
+**Máscara › Crear objeto**: lo marcado pasa a ser un objeto (capa) en el mismo lugar, para moverlo o editarlo aparte
+**Máscara › Máscara del objeto**: tocá un objeto, sticker o capa pegada y la máscara toma su forma
+
 **Stickers de WhatsApp**: Guardar › Sticker de WhatsApp arma el sticker (con borde blanco opcional) y lo suma a un paquete que WhatsApp muestra directo en su lista de stickers
 **Lo más usado primero**: los grupos, las herramientas, los filtros («Más usados») y los estilos artísticos se acomodan según lo que más usás; se apaga en Opciones
 **Animar la foto**: nuevo control de Intensidad, con movimiento bastante más marcado

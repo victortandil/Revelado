@@ -380,6 +380,11 @@ export class Engine {
     if (mm) { r = G.tex(w, h); const id = this.mkLayer({ tex: c, w, h }, '', { x: x + w / 2, y: y + h / 2, clip: mm }); const k = this.compose({ ...this.state, layers: [id] }, w, h, s2d, false); G.draw(this.P('copy'), r, { uSrc: k, uRegion: [0, 0, 1, 1] }); G.rel(c, k); } else { r = G.tex(w, h); G.draw(this.P('copy'), r, { uSrc: c, uRegion: [0, 0, 1, 1] }); G.rel(c); }
     this.clip = { blob: new Blob([G.read(r)]), w, h, x: x + w / 2, y: y + h / 2 }; G.del(r); if (erase) this.bake({ kind: 'erase', p: {} }, 'Cortar'); return true;
   }
+  async maskToObject() { // lo marcado pasa a ser una capa nueva en el mismo lugar, sin tocar el portapapeles
+    const keep = this.clip, mu = this.maskUse; if (!mu) this.maskUse = 1; let ok = false; try { ok = this.cut(false); if (ok) { await this.paste(); const L = this.state.layers, i = L.length - 1; this.patchLayer({ name: 'Objeto' }, 'Crear objeto', i); } } finally { this.clip = keep; this.maskUse = mu; } return ok; }
+  objectToMask() { // la silueta de la capa activa (lo que no es transparente) pasa a ser la máscara
+    const l = this.layer; if (!l || l.base) return false; const [w, h] = this.maskSize(), G = this.gl, c = this.compose({ ...this.state, layers: [{ ...l, op: 1, blend: 0, vis: true, clip: l.clip }] }, w, h, M.id(), false), px = G.read(c); G.rel(c);
+    const d = new Uint8Array(w * h * 4); let any = 0; for (let i = 0; i < w * h; i++) { const a = px[i * 4 + 3]; d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = a; d[i * 4 + 3] = 255; any |= a > 8; } if (!any) return false; this.setMask(G.tex(w, h, d), 'Máscara desde objeto'); return true; }
   async paste() { const c = this.clip; if (!c) return; const t = this.gl.tex(c.w, c.h, new Uint8Array(await c.blob.arrayBuffer()), true), k = Math.min(1, this.W / c.w, this.H / c.h); this.push(this.mkLayer(this.mkRef(t), 'Pegado', { x: k < 1 ? this.W / 2 : clamp(c.x, 0, this.W), y: k < 1 ? this.H / 2 : clamp(c.y, 0, this.H), scale: k }), 'Pegar', null); }
   copyMask() { const m = this.state.mask; if (m) this.maskClip = { blob: new Blob([this.gl.read(m.tex)]), w: m.w, h: m.h }; return !!m; }
   async pasteMask(mode) { const c = this.maskClip; if (!c) return; const t = this.gl.tex(c.w, c.h, new Uint8Array(await c.blob.arrayBuffer())); const r = this.mixMask(t, mode); this.gl.del(t); this.setMask(r, 'Pegar máscara'); }
