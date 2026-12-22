@@ -1,3 +1,5 @@
+**Estilos con IA** (antes Anime con IA, sin internet): suma Retrato anime, Ojos grandes, Caricatura y Pintura, pensados para caras
+
 **Muchos más estilos**
 - Anime con IA (Efectos, sin internet): convierte la foto en una escena de película animada, en estilo Clásico o Luminoso
 - 15 estilos artísticos nuevos: Dibujo animado, Anime plano, Lápices de colores, Carbonilla, Tiza en pizarrón, Puntillismo, Mosaico, Pixel art, Arte pop, Grabado, Plano técnico, Crayón, Papel madera, Punto cruz y Tinta oriental

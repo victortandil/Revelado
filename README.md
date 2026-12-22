@@ -33,6 +33,7 @@ La firma sale de dos secretos del repositorio: `ANDROID_KEYSTORE_BASE64` y `ANDR
 | Detector de rayas de Bringing Old Photos Back to Life (Microsoft), 8 bits | rayas en fotos viejas | MIT |
 | MediaPipe Face Mesh (Google), conversión ONNX de keijiro | puntos de la cara | Apache 2.0 |
 | AnimeGANv3 (Xin Chen y otros), estilos Hayao y Shinkai | anime con IA | solo uso no comercial |
+| AnimeGANv2 en PyTorch (Bryan Lee): face_paint v1 y v2, celeba_distill, paprika | retrato anime, ojos grandes, caricatura y pintura | MIT |
 | Cloudflare Workers AI, FLUX.2 [klein] (Black Forest Labs), por internet y con la cuenta del usuario | editar y rellenar con palabras, probador de ropa | según las condiciones de Cloudflare |
 | AI Horde (red de voluntarios), por internet | rellenar lo marcado | servicio gratuito y comunitario |
 | U²-Netp | sujeto y quitar fondo | Apache 2.0 |
