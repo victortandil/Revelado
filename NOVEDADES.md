@@ -1,3 +1,7 @@
+**Novedades 1.12.3**
+- **Collage desde la galería**: elegí varias fotos, tocá Compartir y «Collage en Revelado». Se abre el collage con esas fotos (hasta el máximo de la plantilla)
+- Una sola foto sigue entrando con «Editar en Revelado» y ahora se abre bien aunque el collage estuviera abierto
+
 **Arreglos 1.12.2**
 - El ícono de «Compartir la app» en Opciones no cargaba (error en el registro)
 - Quitar fondo y la varita: si la IA del teléfono pierde el análisis de la foto, ahora pide volver a tocar en vez de dar un error raro

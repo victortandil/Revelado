@@ -131,6 +131,13 @@ public class MainActivity extends Activity {
         if (Intent.ACTION_SEND.equals(i.getAction())) u = i.getParcelableExtra(Intent.EXTRA_STREAM);
         else if (Intent.ACTION_VIEW.equals(i.getAction()) || Intent.ACTION_EDIT.equals(i.getAction())) u = i.getData();
         if (u != null && "content".equals(u.getScheme())) pendingUrl = expose(u);
+        if (Intent.ACTION_SEND_MULTIPLE.equals(i.getAction())) { // varias fotos compartidas desde la galería: van al collage
+            java.util.ArrayList<Uri> L = new java.util.ArrayList<>();
+            try { java.util.ArrayList<Uri> x = android.os.Build.VERSION.SDK_INT >= 33 ? i.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri.class) : i.getParcelableArrayListExtra(Intent.EXTRA_STREAM); if (x != null) L.addAll(x); } catch (Exception e) { Log.e("Revelado", "compartidas", e); }
+            if (L.isEmpty() && i.getClipData() != null) { ClipData c = i.getClipData(); for (int k = 0; k < c.getItemCount(); k++) if (c.getItemAt(k).getUri() != null) L.add(c.getItemAt(k).getUri()); }
+            StringBuilder b = new StringBuilder(); for (Uri q : L) if (q != null && "content".equals(q.getScheme())) b.append(b.length() > 0 ? "\n" : "").append(expose(q));
+            if (b.length() > 0) pendingUrl = b.toString();
+        }
     }
 
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); take(i); if (ready && pendingUrl != null) { String p = pendingUrl; pendingUrl = null; js("in", p, null); } }
