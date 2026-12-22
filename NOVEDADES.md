@@ -1,3 +1,6 @@
+**Novedades 1.12.5**
+- **Collage**: doble toque sobre una foto la muestra entera dentro del recuadro, sin deformarla (los costados que sobran quedan del color de fondo). Otro doble toque la devuelve a como estaba
+
 **Novedades 1.12.4**
 - **Collage**: doble toque sobre una foto la vuelve a acomodar sola (centrada, llenando el recuadro, sin zoom ni giro)
 - **Collage**: arrastrá una foto hasta otro recuadro y se intercambian. Mientras el dedo queda dentro del mismo recuadro, la foto se mueve como antes
