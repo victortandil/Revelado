@@ -1,3 +1,5 @@
+**Luces**: ahora suman luz sobre la foto original sin oscurecerla ni dejarla «arrugada» (la luz cae suave, sin marcar las texturas). «Oscurecer el resto» queda en 0 y se puede subir si querés un efecto más dramático
+
 **Máscara › Lazo ajustable**: dibujás suelto alrededor de un objeto y el lazo se cierra solo sobre su borde, descartando el fondo (con Tolerancia para ajustar)
 
 **Máscara › Crear objeto**: lo marcado pasa a ser un objeto (capa) en el mismo lugar, para moverlo o editarlo aparte

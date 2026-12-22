@@ -204,9 +204,9 @@ vec4 effect(vec4 s,vec2 uv,vec2 d){vec2 p=uv*uSize;for(int i=0;i<8;i++){if(i>=uN
   relight: () => fx(`uniform sampler2D uRel;uniform vec2 uSc;uniform int uN,uSteps;uniform vec4 uA[4],uC[4],uT[4];uniform float uG[6];uniform vec3 uTint;
 float H(vec2 p){return texture(uRel,p/uSc).r*uG[4]*.42;}
 vec4 effect(vec4 s,vec2 uv,vec2 d){if(s.a<.004)return s;
- vec2 p=uv*uSc;vec4 R=texture(uRel,uv);float hz=R.r*uG[4]*.42;vec3 n=normalize(vec3(R.gb/max(sqrt(max(1.-dot(R.gb,R.gb),0.)),.15)*(.25+uG[4]*.75),1.));
- float dx=1./float(textureSize(uSrc,0).x),dy=1./float(textureSize(uSrc,0).y),lf=max(0.,log2(1./(dx*1400.)));vec2 e=vec2(max(dx,1./1400.),max(dy,1./1400.));float tx=luma(SL(uv+vec2(e.x,0),lf).rgb)-luma(SL(uv-vec2(e.x,0),lf).rgb),ty=luma(SL(uv+vec2(0,e.y),lf).rgb)-luma(SL(uv-vec2(0,e.y),lf).rgb);n=normalize(n-vec3(clamp(vec2(tx,ty)*.8,-.3,.3),0.)*uG[4]);
- vec3 I=toLin(s.rgb);float bl=luma(toLin(B(uB1,uv)));vec3 alb=I/(.42+.58*sqrt(bl+.02));float gl=smoothstep(.0,.35,R.r),far=mix(1.,gl,1.-uG[5])*(.35+.65*R.a);
+ vec2 p=uv*uSc;vec4 R=texture(uRel,uv);float hz=R.r*uG[4]*.42;vec2 ng=vec2(0);for(int a=-1;a<=1;a++)for(int b=-1;b<=1;b++)ng+=texture(uRel,uv+vec2(a,b)*.012).gb;ng/=9.;vec3 n=normalize(vec3(ng/max(sqrt(max(1.-dot(ng,ng),0.)),.15)*(.2+uG[4]*.5),1.));
+ float dx=1./float(textureSize(uSrc,0).x),dy=1./float(textureSize(uSrc,0).y),lf=max(0.,log2(1./(dx*1400.)));vec2 e=vec2(max(dx,1./1400.),max(dy,1./1400.));float tx=luma(SL(uv+vec2(e.x,0),lf).rgb)-luma(SL(uv-vec2(e.x,0),lf).rgb),ty=luma(SL(uv+vec2(0,e.y),lf).rgb)-luma(SL(uv-vec2(0,e.y),lf).rgb);
+ vec3 I=toLin(s.rgb);float bl=luma(toLin(B(uB1,uv)));vec3 alb=I*1.35+.03;float gl=smoothstep(.0,.35,R.r),far=mix(1.,gl,1.-uG[5])*(.35+.65*R.a);
  vec3 add=vec3(0),hz3=vec3(0);float lit=0.,dark=0.;float j=fract(52.9829189*fract(dot(floor(uv/vec2(dx,dy)),vec2(.06711056,.00583715))));
  for(int i=0;i<4;i++){if(i>=uN)break;vec4 A=uA[i],C=uC[i],T=uT[i];int ty0=int(A.w);vec3 P=vec3(p,hz),L=vec3(A.xy,A.z),V;float at=1.,D;
   if(ty0==2){vec2 v=A.xy-T.xy;V=normalize(vec3(v,max(length(v)*.12,A.z*.8)));D=.9;}
@@ -218,7 +218,7 @@ vec4 effect(vec4 s,vec2 uv,vec2 d){if(s.a<.004)return s;
   vec3 hv=normalize(V+vec3(0,0,1));float sp=pow(max(dot(n,hv),0.),26.)*uG[2]*(.25+.75*smoothstep(.02,.5,bl));add+=C.rgb*sp*k*vis*.55;
   if(uG[3]>0.&&ty0!=2){float r2=length(p-A.xy),oc=smoothstep(-.09,.05,A.z-hz);float g=exp(-r2*r2/(T.z*T.z*.02+1e-4))*.9+exp(-r2/(T.z*.38+1e-3))*.28;if(ty0==1){vec2 ax=T.xy-A.xy;float la=max(length(ax),.02);vec2 u=ax/la,w=p-A.xy;float al=dot(w,u),pe=abs(dot(w,vec2(-u.y,u.x))),wd=.012+max(al,0.)*T.z*.55/la;g=g*.6+smoothstep(wd*1.15,wd*.2,pe)*smoothstep(0.,.02,al)*exp(-al/(la*1.1))*.42*(.8+.2*vn(p*9.));}hz3+=C.rgb*g*uG[3]*oc*min(1.6,C.w)*.55;}
  }
- float sh=1.-uG[1]*.7*min(1.,dark)*(1.-lit);vec3 b=I*uTint*(1.-uG[0])*sh;vec3 c=b+(1.-min(b,1.))*(1.-exp(-(add+hz3)*1.15));
+ vec3 b=I*mix(vec3(1),uTint,uG[0])*(1.-uG[0]);vec3 c=b+(1.-min(b,1.))*(1.-exp(-(add+hz3)*1.15));
  return vec4(toS(c),s.a);}`),
   blur: () => fx(`uniform int uType;uniform float uR,uAng;uniform vec2 uCen;
 vec4 effect(vec4 s,vec2 uv,vec2 d){float k=clamp(gCov,0.,1.);
