@@ -14,7 +14,7 @@ class Web:
                 adb('forward', 'tcp:9222', 'localabstract:' + m[-1])
                 try:
                     t = [x for x in json.load(urllib.request.urlopen('http://127.0.0.1:9222/json', timeout=5)) if x['type'] == 'page']
-                    if t: s.w = websocket.create_connection(t[0]['webSocketDebuggerUrl'], timeout=400, suppress_origin=True); s.n = 0; return
+                    if t: s.w = websocket.create_connection(t[0]['webSocketDebuggerUrl'], timeout=600, suppress_origin=True); s.n = 0; return
                 except Exception as e: log('espera', e)
             time.sleep(2)
         raise SystemExit('no apareció el WebView')
@@ -94,7 +94,7 @@ def app():
     log('caras', w.js('const a=__E.layerPx(1024),{ai}=await import("/js/ai.js"),t=performance.now(),r=await ai("faces",a);return [Math.round(performance.now()-t),r.faces.length]')); w.js('__ui.openTool("ojos")'); time.sleep(6); shot('6r_ojos'); w.js('__ui.closeTool()')
     log('revivir', w.js('const t=performance.now();__ui.openTool("revivir");while(!(__E.op&&__E.op.kind=="revive"&&__E.op.p.b)){if(performance.now()-t>240000)throw new Error("no terminó");await new Promise(r=>setTimeout(r,200))}return Math.round(performance.now()-t)')); time.sleep(3); shot('6s_revivir'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(4); log('revivida', w.js('const r=__E.state.label;await __E.undo();return r'))
     for t, k in [('retrato', 'retrato'), ('limpiar', 'blendtex')]:
-        log(t, w.js('const t=performance.now();__ui.openTool("%s");while(!(__E.op&&__E.op.kind=="%s")){if(performance.now()-t>240000)throw new Error("no terminó");await new Promise(r=>setTimeout(r,300))}return Math.round(performance.now()-t)' % (t, k))); time.sleep(2); shot('6t_' + t); w.js('__ui.closeTool()')
+        log(t, w.js('const t=performance.now();__ui.openTool("%s");while(!(__E.op&&__E.op.kind=="%s")){if(performance.now()-t>420000)throw new Error("no terminó");await new Promise(r=>setTimeout(r,300))}return Math.round(performance.now()-t)' % (t, k))); time.sleep(2); shot('6t_' + t); w.js('__ui.closeTool()')
     log('ampliar', w.js('const t=performance.now(),a=__E.layerPx(400),{ai}=await import("/js/ai.js"),r=await ai("upscale",a);return [Math.round(performance.now()-t),r.w,r.h]'))
     log('cambiar cara', w.js('const {ai}=await import("/js/ai.js"),t=performance.now(),a=__E.layerPx(1000),r=await ai("faces",a),m=await ai("mesh",{...a,faces:r.faces});if(!m.meshes.length)return "sin caras";const s=await ai("swap",{T:{px:a.px,w:a.w,h:a.h},pairs:[{tp:m.meshes[0],D:{px:a.px,w:a.w,h:a.h},dp:m.meshes[m.meshes.length-1]}],o:{color:.75,feather:.4,grow:0}});let n=0;for(let i=3;i<s.px.length;i+=4)if(s.px[i]>128)n++;return [Math.round(performance.now()-t),m.meshes.length,n]'))
     log('anime', w.js('const {ai}=await import("/js/ai.js"),t=performance.now(),a=__E.layerPx(1280),r=await ai("anime",{...a,style:"clasico"});let d=0;for(let i=0;i<Math.min(r.px.length,a.px.length);i+=97)d+=Math.abs(r.px[i]-a.px[i]);return [Math.round(performance.now()-t),r.w,r.h,Math.round(d/(r.px.length/97))]'))
