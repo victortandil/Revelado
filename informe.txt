@@ -1,0 +1,3 @@
+informativedrawings ['model.pth', 'model2.pth']
+idr_model ok 17217760 [[1, 3, 'h', 'w']] [[1, 1, 'h', 'w']]
+idr_model2 ok 17217760 [[1, 3, 'h', 'w']] [[1, 1, 'h', 'w']]
