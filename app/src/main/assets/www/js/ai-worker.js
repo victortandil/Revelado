@@ -121,6 +121,17 @@ const R = {
     const S = new Float32Array(301); for (let i = 0; i < 301; i++) { let s = 0; for (let k = -6; k <= 6; k++) s += Hh[Math.min(300, Math.max(0, i + k))] * (7 - Math.abs(k)); S[i] = s / 49; }
     let bi = 150; for (let i = 0; i < 301; i++) if (S[i] > S[bi]) bi = i; return { angle: (bi - 150) / 10, conf: S[bi] * 301 / Math.max(1, tot) };
   },
+  fuse({ lay, bg, w, h, feather, width, fuse, light }) { // borde fundido y fusión de color y luz con el fondo donde se pegó
+    const n = w * h, a0 = new Float32Array(n); for (let i = 0; i < n; i++) a0[i] = lay[i * 4 + 3] / 255;
+    const blur = (src, r) => { const a = Float32Array.from(src); if (r < 1) return a; r = Math.round(r); const t = new Float32Array(Math.max(w, h)); for (let p = 0; p < 3; p++) { for (let y = 0; y < h; y++) { const o = y * w; let s = 0; for (let x = -r; x <= r; x++) s += a[o + Math.min(w - 1, Math.max(0, x))]; for (let x = 0; x < w; x++) { t[x] = s / (2 * r + 1); s += a[o + Math.min(w - 1, x + r + 1)] - a[o + Math.max(0, x - r)]; } a.set(t.subarray(0, w), o); } for (let x = 0; x < w; x++) { let s = 0; for (let y = -r; y <= r; y++) s += a[Math.min(h - 1, Math.max(0, y)) * w + x]; for (let y = 0; y < h; y++) { t[y] = s / (2 * r + 1); s += a[Math.min(h - 1, y + r + 1) * w + x] - a[Math.max(0, y - r) * w + x]; } for (let y = 0; y < h; y++) a[y * w + x] = t[y]; } } return a; };
+    const hard = a0.map(v => v > .5 ? 1 : 0), ss = (e0, e1, x) => { const t = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+    const W = Math.max(1, width), d = blur(hard, W / 1.7), out = new Uint8Array(lay);
+    for (let i = 0; i < n; i++) out[i * 4 + 3] = Math.round(255 * a0[i] * (1 - feather + feather * ss(.5, .97, d[i])));
+    if (fuse > 0 || light > 0) { // tono de lo que rodea al recorte (afuera) contra el tono del recorte (adentro), solo cerca del borde
+      const R = Math.max(4, Math.round(Math.max(w, h) * .05)), band = blur(hard, Math.max(W, R * .6)), wo = a0.map(v => 1 - v), wi = a0, nwo = blur(wo, R), nwi = blur(wi, R), ch = k => { const o = new Float32Array(n), q = new Float32Array(n); for (let i = 0; i < n; i++) { o[i] = bg[i * 4 + k] * wo[i]; q[i] = lay[i * 4 + k] * wi[i]; } return [blur(o, R), blur(q, R)]; };
+      for (let k = 0; k < 3; k++) { const [bo, li] = ch(k); for (let i = 0; i < n; i++) { if (!a0[i]) continue; const e = 1 - ss(.5, 1, band[i]), go = bo[i] / Math.max(nwo[i], 1e-3), gi = li[i] / Math.max(nwi[i], 1e-3); let c = lay[i * 4 + k]; if (nwo[i] > .02) { c += fuse * e * (go - gi) * .7; c = c * (1 - light * e * .45) + go * light * e * .45; } out[i * 4 + k] = Math.max(0, Math.min(255, c + .5)); } }
+    }
+    return { px: out, w, h }; },
   async anime({ px, w, h, style }) { // AnimeGANv3: entra y sale en -1..1, NHWC, lados múltiplos de 8
     const W = Math.max(64, Math.floor(w / 8) * 8), H = Math.max(64, Math.floor(h / 8) * 8), s = W !== w || H !== h ? shrink(px, w, h, W, H, 4) : px, d = new Float32Array(W * H * 3); for (let i = 0; i < W * H; i++) for (let c = 0; c < 3; c++) d[i * 3 + c] = s[i * 4 + c] / 127.5 - 1;
     const [r] = await run(style === 'luminoso' ? 'estilo-luminoso' : 'estilo-clasico', { '#0': { t: 'f', d, dims: [1, H, W, 3] } }, [{ n: 0, t: 'f' }], ['objeto-a', 'objeto-b', 'rellenar', 'lama', 'profundidad', 'persona', 'limpiar', 'nitidez']);

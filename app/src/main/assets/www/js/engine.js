@@ -416,6 +416,10 @@ export class Engine {
 
   layerCanvas(l = this.layer, max = 1400) { const G = this.gl, k = Math.min(1, max / Math.max(l.img.w, l.img.h)), w = Math.max(1, Math.round(l.img.w * k)), h = Math.max(1, Math.round(l.img.h * k)), t = G.tmp(w, h); G.draw(this.P('copy'), t, { uSrc: l.img.tex, uRegion: [0, 0, 1, 1], uLod: Math.max(0, Math.log2(1 / k)), uUn: 1 }); const d = new Uint8ClampedArray(G.read(t).buffer); G.rel(t); const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d', { willReadFrequently: true }).putImageData(new ImageData(d, w, h), 0, 0); c.k = k; return c; }
   eraseLayerMask(m, w, h, label) { const t = this.grayTex(m, w, h); this.bake({ kind: 'erase', p: {}, stroke: t, strokeUv: 1, noMask: true }, label); this.gl.del(t); }
+  layerBg(max = 2048) { // la capa activa y lo que queda debajo de ella, los dos en el espacio de la capa
+    const G = this.gl, i = this.state.active, l = this.layer, img = l.img, k = Math.min(1, max / Math.max(img.w, img.h)), w = Math.max(8, Math.round(img.w * k)), h = Math.max(8, Math.round(img.h * k)), t = G.tmp(w, h);
+    G.draw(this.P('copy'), t, { uSrc: img.tex, uRegion: [0, 0, 1, 1], uLod: Math.max(0, Math.log2(1 / k)), uUn: 1 }); const lay = G.read(t).slice(); G.rel(t);
+    const c = this.compose({ ...this.state, layers: this.state.layers.slice(0, i) }, w, h, this.toDoc(l), false), bg = G.read(c).slice(); G.rel(c); return { lay, bg, w, h, k }; }
   swapLayer(cv, dx, dy, label, i = this.state.active) { // cambia la imagen manteniendo su lugar; dx,dy: corrimiento del centro en px de la imagen vieja
     const l = this.state.layers[i], c = Math.cos(l.rot), s = Math.sin(l.rot), X = dx * l.scale * l.fx, Y = dy * l.scale; this.patchLayer({ img: this.mkRef(this.gl.tex(cv.width, cv.height, cv, true)), x: l.x + X * c - Y * s, y: l.y + X * s + Y * c, text: null, shp: null }, label, i); }
 

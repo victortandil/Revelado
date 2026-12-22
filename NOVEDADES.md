@@ -1,3 +1,7 @@
+**Pegar mejor**
+- Máscara › Cortar: corta lo marcado para pegarlo en otra foto
+- Fundir borde (al tocar una capa pegada): Fundido y Ancho del borde, Fusionar color y Luz del fondo para que el recorte se integre con la foto donde se pega
+
 **Funciones nuevas**
 - Arreglar caras (Retoque, IA sin internet): reconstruye caras borrosas, movidas o de fotos viejas
 - Los estilos de caras de Estilos con IA ahora funcionan en fotos de cuerpo entero: cada cara se procesa aparte con más detalle
