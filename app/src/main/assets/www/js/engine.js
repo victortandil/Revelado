@@ -73,10 +73,14 @@ export class Engine {
     this.evict();
   }
   toBlob(r) { if (!r.blob && r.tex) r.blob = new Blob([this.gl.read(r.tex)]); return r.blob; }
-  evict() {
-    const cur = new Set(this.refsOf(this.state)); let b = 0; for (const r of this.refs) if (r.tex) b += r.w * r.h * 5.3;
-    const old = [...this.undoS.flatMap(s => this.refsOf(s)), this.orig, ...this.redoS.slice().reverse().flatMap(s => this.refsOf(s))].filter(Boolean);
-    for (const r of old) { if (b <= this.gpuBudget) break; if (cur.has(r) || r === this.pin || !r.tex) continue; this.toBlob(r); this.gl.del(r.tex); r.tex = null; b -= r.w * r.h * 5.3; }
+  evict() { clearTimeout(this.evT); this.evT = setTimeout(() => this.evictNow(), 500); } // después de mostrar el cambio, no en el medio
+  async evictNow() {
+    if (this.evRun || this.lost) return; this.evRun = true;
+    try {
+      const busy = () => { const cur = new Set(this.refsOf(this.state)); let b = 0; for (const r of this.refs) if (r.tex) b += r.w * r.h * 5.3; return [cur, b]; };
+      const old = [...this.undoS.flatMap(s => this.refsOf(s)), this.orig, ...this.redoS.slice().reverse().flatMap(s => this.refsOf(s))].filter(Boolean);
+      for (const r of old) { const [cur, b] = busy(); if (b <= this.gpuBudget) break; if (cur.has(r) || r === this.pin || !r.tex) continue; if (!r.blob) { const t = r.tex, px = await this.gl.readAsync(t); if (this.lost || r.tex !== t) continue; r.blob = new Blob([px]); } if (!busy()[0].has(r) && r !== this.pin && r.tex) { this.gl.del(r.tex); r.tex = null; } }
+    } catch (e) { console.warn('memoria gráfica', e); } finally { this.evRun = false; }
     const blobs = () => { let n = 0; for (const r of this.refs) if (r.blob && !r.tex) n += r.w * r.h * 4; return n; };
     if (blobs() > this.blobBudget && this.undoS.length > 2) { this.undoS.shift(); this.gc(); }
   }

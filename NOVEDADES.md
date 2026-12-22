@@ -1,3 +1,10 @@
+**Arreglos**
+- Cualquier proceso largo se puede cancelar con el botón Atrás, o con «Cancelar» si tarda más de 6 segundos
+- La línea de la máscara se ve siempre que haya una máscara activa
+- Al invertir la máscara o comparar con el original en fotos grandes, la memoria gráfica se libera en segundo plano (antes podía quedar la pantalla negra unos segundos)
+- Ojos rojos automático ya no marca labios ni piel como si fueran ojos
+- Los nombres largos de las letras se achican para verse enteros
+
 **Estilos con IA: bocetos y pinturas** (sin internet)
 - Boceto de retrato (tinta), Dibujo de líneas y Boceto suelto (lápiz)
 - Pinturas: Caramelo, Vitral, Puntillismo, Lluvia de colores y Cubista

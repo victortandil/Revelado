@@ -89,5 +89,11 @@ export class GL {
     if (opt.max) g.disable(g.BLEND); if (opt.scissor) g.disable(g.SCISSOR_TEST);
     return target;
   }
+  async readAsync(o) { // lectura sin frenar la placa: el teléfono sigue dibujando mientras copia
+    const g = this.g, n = o.w * o.h * 4, pb = g.createBuffer(); this.bind(o); g.bindBuffer(g.PIXEL_PACK_BUFFER, pb); g.bufferData(g.PIXEL_PACK_BUFFER, n, g.STREAM_READ); g.readPixels(0, 0, o.w, o.h, g.RGBA, g.UNSIGNED_BYTE, 0); g.bindBuffer(g.PIXEL_PACK_BUFFER, null);
+    const f = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0); g.flush();
+    try { for (let i = 0; i < 400; i++) { const s = g.clientWaitSync(f, 0, 0); if (s === g.ALREADY_SIGNALED || s === g.CONDITION_SATISFIED) break; if (s === g.WAIT_FAILED) throw new Error('lectura'); await new Promise(r => setTimeout(r, 16)); }
+      const buf = new Uint8Array(n); g.bindBuffer(g.PIXEL_PACK_BUFFER, pb); g.getBufferSubData(g.PIXEL_PACK_BUFFER, 0, buf); g.bindBuffer(g.PIXEL_PACK_BUFFER, null); return buf; }
+    finally { g.deleteSync(f); g.deleteBuffer(pb); } }
   read(o, x = 0, y = 0, w = o.w, h = o.h, buf) { const g = this.g; this.bind(o); buf = buf || new Uint8Array(w * h * 4); g.readPixels(x, y, w, h, g.RGBA, g.UNSIGNED_BYTE, buf); return buf; }
 }
