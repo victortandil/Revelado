@@ -1,3 +1,6 @@
+**Prueba de todas las herramientas (1.11.5)**
+- HDR y paisaje: la piel ya no queda naranja ni rojiza en retratos y selfies, y el halo alrededor de la cabeza es más suave
+
 **Arreglos probados con fotos reales**
 - HDR y paisaje: sin el halo de luz alrededor de las personas ni el tono azulado
 - Luces: sin el contorno brillante alrededor de la persona cuando la luz no llega al fondo
