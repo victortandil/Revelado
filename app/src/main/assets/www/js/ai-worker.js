@@ -15,6 +15,15 @@ const planar = (px, w, h, W = w, H = h) => { const o = new Uint8Array(3 * W * H)
 const bil = (s, sw, sh, ch, x0, y0, rw, rh, W, H) => { const o = new Float32Array(W * H * ch), kx = rw / W, ky = rh / H; for (let y = 0; y < H; y++) { const Y = Math.min(sh - 1.001, Math.max(0, y0 + (y + .5) * ky - .5)), b = Y | 0, g = Y - b; for (let x = 0; x < W; x++) { const X = Math.min(sw - 1.001, Math.max(0, x0 + (x + .5) * kx - .5)), a = X | 0, f = X - a, i = (b * sw + a) * ch, k = (y * W + x) * ch; for (let c = 0; c < ch; c++) o[k + c] = (s[i + c] * (1 - f) + s[i + ch + c] * f) * (1 - g) + (s[i + sw * ch + c] * (1 - f) + s[i + sw * ch + ch + c] * f) * g; } } return o; };
 let pers = null;
 const R = {
+  async textos({ px, w, h }) { // PP-OCRv4 det (PaddleOCR, vía RapidOCR): mapa de probabilidad de texto; se arman rectángulos ampliados
+    const k = 960 / Math.max(w, h), W = Math.max(32, Math.round(w * k / 32) * 32), H = Math.max(32, Math.round(h * k / 32) * 32), s = shrink(px, w, h, W, H, 4);
+    const [p] = await run('textos', { '#0': { t: 'img', d: planar(s, W, H), dims: [1, 3, H, W], mean: [123.675, 116.28, 103.53], std: [58.395, 57.12, 57.375] } }, [{ n: 0, t: 'f' }], ['objeto-a', 'objeto-b', 'rellenar', 'lama', 'profundidad', 'persona', 'limpiar', 'nitidez']);
+    const lab = new Int32Array(W * H), out = [], st = []; let id = 0;
+    for (let i = 0; i < W * H; i++) { if (lab[i] || p[i] <= .3) continue; id++; let x0 = W, y0 = H, x1 = 0, y1 = 0, n = 0, sum = 0; st.length = 0; st.push(i); lab[i] = id;
+      while (st.length) { const j = st.pop(), x = j % W, y = (j / W) | 0; n++; sum += p[j]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; for (const q of [j - 1, j + 1, j - W, j + W]) { if (q < 0 || q >= W * H || lab[q] || p[q] <= .3) continue; if ((q === j - 1 && x === 0) || (q === j + 1 && x === W - 1)) continue; lab[q] = id; st.push(q); } }
+      if (n < 6 || sum / n < .55) continue; const bw = x1 - x0 + 1, bh = y1 - y0 + 1, d = n * 1.8 / (2 * (bw + bh)) + 1;
+      out.push([Math.max(0, (x0 - d) / W), Math.max(0, (y0 - d) / H), Math.min(1, (x1 + 1 + d) / W), Math.min(1, (y1 + 1 + d) / H)]); }
+    return { boxes: out }; },
   swap: a => swapFaces(a),
   async embed({ px, w, h, slot }) { const N = 1024, d = new Uint8Array(3 * N * N), mean = [123.675, 116.28, 103.53]; for (let c = 0; c < 3; c++) d.fill(Math.round(mean[c]), c * N * N, (c + 1) * N * N); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; for (let c = 0; c < 3; c++) d[c * N * N + y * N + x] = px[i + c]; } await run('objeto-a', { input: { t: 'img', d, dims: [1, 3, N, N], mean, std: [58.395, 57.12, 57.375] } }, [{ n: 0, keep: 'emb' + slot }], ['rellenar', 'sujeto', 'lama']); return { ok: 1 }; },
   async point({ slot, pts, bx, low, px, w, h, fine }) {

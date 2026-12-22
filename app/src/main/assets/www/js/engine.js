@@ -29,12 +29,12 @@ export class Engine {
     this.c = canvas; this.gl = new GL(canvas); this.state = null; this.undoS = []; this.redoS = []; this.refs = new Set();
     this.view = { s: 1, x: 0, y: 0 }; this.pad = { t: 60, b: 160 }; this.op = null; this.stroke = null; this.pendMask = null; this.showMask = 1; this.maskUse = 1;
     this.cache = new Map(); this.bg = [.09, .09, .09]; this.tint = [.95, .3, .25]; this.on = {}; this.dirty = false;
-    const mem = navigator.deviceMemory || 4; this.maxSide = Math.min(mem >= 4 ? 4096 : 3000, this.gl.maxTex); this.gpuBudget = Math.min((mem >= 6 ? 420 : 260) * 1e6, +(localStorage.getItem('gpub') || Infinity)); this.blobBudget = (mem >= 6 ? 700 : 400) * 1e6; this.maskCap = 2560;
+    const mem = navigator.deviceMemory || 4; this.maxSide = Math.min(mem >= 4 ? 4096 : 3000, this.gl.maxTex); this.gpuBudget = Math.min((mem >= 6 ? 420 : 260) * 1e6, +(localStorage.getItem('gpub') || Infinity)); this.blobBudget = (mem >= 6 ? 700 : 400) * 1e6; this.gl.poolPx = this.gpuBudget < 300e6 ? 6e6 : 14e6; this.maskCap = 2560;
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; this.gpuBudget = Math.max(120e6, this.gpuBudget * .6); try { localStorage.setItem('gpub', String(this.gpuBudget)); } catch (_) { } this.emit('lost'); });
     canvas.addEventListener('webglcontextrestored', () => this.restoreCtx());
   }
   async restoreCtx() {
-    this.gl.init(); this.cache.clear(); this.stroke = this.pendMask = null; this.op = null; this.thumbT = null;
+    this.gl.init(); this.cache.clear(); this.stroke = this.pendMask = null; this.op = null; this.thumbT = null; this.lut = this.lutId = this.healT = this.rel = null; this.loading = 0;
     for (const r of this.refs) r.tex = null;
     this.undoS = this.undoS.filter(s => this.refsOf(s).every(r => r.blob)); this.redoS = [];
     this.lost = false; if (this.state) { try { await this.ensure(this.state); } catch (e) { this.emit('fatal'); } } this.emit('change'); this.paint(); this.emit('restored');
@@ -61,7 +61,7 @@ export class Engine {
   close() { this.clearOp(); this.dropStroke(); this.setPendMask(null); for (const r of this.refs) this.gl.del(r.tex); this.refs.clear(); this.undoS = []; this.redoS = []; this.state = null; this.orig = null; this.cache.clear(); this.maskUse = 1; }
   refsOf(s) { const l = s.layers.flatMap(y => y.clip ? [y.img, y.clip] : [y.img]); if (s.mask) l.push(s.mask); return l; }
   commit(ns, label = '') {
-    this.undoS.push(this.state); this.state = { ...ns, label }; this.redoS = []; if (this.undoS.length > 40) this.undoS.shift();
+    this.undoS.push(this.state); this.state = { ...ns, label }; this.redoS = []; if (this.undoS.length > 40) this.undoS.shift(); this.chk = 1;
     this.dirty = true; this.gc(); this.emit('change'); this.paint();
   }
   patchLayer(p, label, i = this.state.active) { const layers = this.state.layers.slice(); layers[i] = { ...layers[i], ...p }; this.commit({ ...this.state, layers }, label); }
@@ -107,6 +107,17 @@ export class Engine {
   scr2doc(v = this.view, W = this.W, H = this.H) { return M.chain(M.S(1 / W, 1 / H), M.S(1 / v.s, 1 / v.s), M.T(-v.x, -v.y), M.S(this.c.width, this.c.height)); } // uv pantalla → uv doc
 
   // ---------- desenfoque base ----------
+  shPasses(l) { // sombra de una capa pegada: detrás (corrida) o en el piso (proyectada + contacto)
+    const s = l.sh, im = l.img, big = Math.max(im.w, im.h), L = this.LM(l), G = this.gl;
+    const mk = bl => { const k = Math.min(1, 384 / big), w = Math.round(im.w * k), h = Math.round(im.h * k), p = Math.ceil(bl * big * k * 2.6) + 2, key = `${im.id}:sh${bl.toFixed(3)}`; let t = this.cache.get(key);
+      if (!t) { const a = G.tmp(w + 2 * p, h + 2 * p); G.draw(this.P('region'), a, { uSrc: im.tex, uRegion: [-p / w, -p / h, (w + 2 * p) / w, (h + 2 * p) / h] }); const bt = this.blurTex(a, Math.max(.6, bl * big * k)); t = G.tex(a.w, a.h); G.draw(this.P('copy'), t, { uSrc: bt, uRegion: [0, 0, 1, 1] }); G.rel(a, bt); this.cache.set(key, t); }
+      return [t, M.chain(L, M.T(-p / w, -p / h), M.S(1 + 2 * p / w, 1 + 2 * p / h))]; };
+    const ang = (s.a || 0) * Math.PI / 180, bl = .004 + s.b * .07;
+    if (s.m === 1) { const [t, P] = mk(bl), sz = big * l.scale * s.d * .25; return [[M.mul(M.T(Math.sin(-ang) * sz, Math.cos(ang) * sz), P), t, s.o]]; }
+    const A = M.ap(L, .5, s.y ?? 1), y = A[1], k = Math.tan(ang), q = .12 + s.d * .9, [t, P] = mk(bl), [t2, P2] = mk(.014);
+    return [[M.mul(M.aff(1, 0, -k, q, k * y, y * (1 - q)), P), t, s.o * .8], [M.mul(M.aff(1, 0, 0, .045, 0, y * .955), P2), t2, s.o * .75]];
+  }
+  alphaBottom(l = this.layer) { const G = this.gl, im = l.img, k = Math.min(1, 160 / Math.max(im.w, im.h)), w = Math.max(1, Math.round(im.w * k)), h = Math.max(1, Math.round(im.h * k)), t = G.tmp(w, h); G.draw(this.P('copy'), t, { uSrc: im.tex, uRegion: [0, 0, 1, 1], uLod: im.tex.mip ? Math.log2(1 / k) : 0 }); const d = G.read(t); G.rel(t); for (let y = h - 1; y >= 0; y--) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 90) return (y + 1) / h; return 1; }
   blurTex(ref, sigma, cap = 1400) { // sigma en px de la imagen
     const t = ref.tex || ref, key = ref.id ? `${ref.id}:${sigma.toFixed(2)}:${cap}` : null; if (key && this.cache.has(key)) return this.cache.get(key);
     const f = Math.max(1, sigma / 5, Math.max(t.w, t.h) / cap), w = Math.max(2, Math.round(t.w / f)), h = Math.max(2, Math.round(t.h / f)), G = this.gl, sg = Math.max(.35, sigma * w / t.w);
@@ -143,6 +154,8 @@ export class Engine {
       case 'cutout': prog = this.P('cutout'); u = { uM: p.m, uB1: p.bg, uGhost: p.ghost || 0 }; break;
       case 'ojos': { const A = new Float32Array(96); p.e.slice(0, 24).forEach((q, i) => A.set([q.x * img.w, q.y * img.h, q.r * big, 0], i * 4)); prog = this.P('ojos'); u = { uP: A, uN: Math.min(24, p.e.length), uPet: p.pet ? 1 : 0, uK: p.k, uDk: p.dk }; break; }
       case 'revive': prog = this.P('revive'); u = { uA: p.a, uB: p.b, uO: p.o, uHasB: p.b ? 1 : 0, uB1: p.bl || this.blurTex(img, big * .03), uLo: p.lo, uHi: p.hi, uGam: p.gam, uV: p.v, uTone: p.tone, uShow: p.show ? 1 : 0 }; break;
+      case 'liq': prog = this.P('liq'); u = { uT: p.t }; break;
+      case 'deglare': prog = this.P('deglare'); u = { uK: p.k, uS: big * .15, uB1: this.blurTex(img, big * .008) }; break;
       case 'lente': prog = this.P('lente'); u = { uRot: p.rot, uK: p.k, uZ: p.z, uAsp: img.w / img.h }; break;
       case 'hdr': prog = this.P('hdr'); u = { uA: p.a, uC: p.c, uSh: p.sh, uHi: p.hi, uSat: p.sat, uB1: this.blurTex(img, big * .035), uB2: this.blurTex(img, big * .004) }; break;
       case 'privado': { const A = new Float32Array(64); p.r.slice(0, 16).forEach((q, i) => A.set([q.x * img.w, q.y * img.h, q.rx * img.w * (q.rect ? -1 : 1), q.ry * img.h], i * 4)); prog = this.P('privado'); u = { uR: A, uN: Math.min(16, p.r.length), uMode: p.mode, uPx: Math.max(4, big * p.px), uB1: this.blurTex(img, big * p.blur) }; break; }
@@ -192,7 +205,8 @@ export class Engine {
   compose(state, W, H, s2d, view) { // devuelve temporal WxH con todas las capas
     const G = this.gl; let a = G.tmp(W, H), b = G.tmp(W, H); G.clear(a);
     state.layers.forEach((l, i) => {
-      if (!l.vis || !l.img.tex) return; const inv = M.mul(M.inv(this.LM(l)), M.mul(M.S(state.W, state.H), s2d)); let lay = l.img.tex, reg = [0, 0, 1, 1], tmp = null;
+      if (!l.vis || !l.img.tex) return;
+      if (l.sh && l.sh.m && !l.base) for (const [Sm, tx, op] of this.shPasses(l)) { G.draw(this.P('comp'), b, { uDst: a, uLay: tx, uInv: M.mul(M.inv(Sm), M.mul(M.S(state.W, state.H), s2d)), uToDoc: s2d, uReg: [0, 0, 1, 1], uBlend: 0, uOp: op * l.op, uSh: [...(l.sh.c || [0, 0, 0]), 1] }); [a, b] = [b, a]; } const inv = M.mul(M.inv(this.LM(l)), M.mul(M.S(state.W, state.H), s2d)); let lay = l.img.tex, reg = [0, 0, 1, 1], tmp = null;
       const op = view && i === state.active ? this.op : null;
       if (op) {
         let x0 = 1, y0 = 1, x1 = 0, y1 = 0; // parte visible de la capa
@@ -212,6 +226,7 @@ export class Engine {
   }
   render() {
     if (!this.state || this.lost) return; this.resize(); const G = this.gl; if (!this.c.width) return;
+    if (!this.loading && this.refsOf(this.state).some(r => !r.tex)) { this.loading = 1; this.ensure(this.state).then(() => { this.loading = 0; this.paint(); }, () => { this.loading = 0; this.emit('fatal'); }); }
     if (this.warp) return this.renderWarp();
     let st = this.state, s2d = this.scr2doc(), show = this.pendMask || st.mask ? this.showMask : (this.stroke && this.stroke.mask ? 1 : 0);
     if (this.compare) {
@@ -222,7 +237,13 @@ export class Engine {
     const t = this.compose(st, this.c.width, this.c.height, s2d, !this.compare), sk = this.stroke && this.stroke.mask;
     const mk = this.pendMask || (this.state.mask && this.state.mask.tex) || G.black;
     G.draw(this.P('view'), null, { uSrc: t, uMask: mk, uStroke: this.stroke ? this.stroke.tex : null, uStrokeSign: sk || 0, uToDoc: s2d, uRes: [this.c.width, this.c.height], uDocPx: [this.W, this.H], uBg: this.bg, uTint: this.tint, uShow: show, uOver: .5, uDpr: this.dpr() });
-    G.rel(t); this.emit('painted');
+    G.rel(t); if (this.chk) { this.chk = 0; if (G.g.getError() === G.g.OUT_OF_MEMORY) return this.oom(); } this.emit('painted');
+  }
+  oom() { /* Android se quedó sin memoria gráfica sin avisar: se guarda lo actual y se reinicia la placa */
+    if (this.lost) return; console.warn('memoria gráfica llena: se reinicia la placa'); const G = this.gl; this.gpuBudget = Math.max(120e6, this.gpuBudget * .6); G.poolPx = 5e6; try { localStorage.setItem('gpub', String(this.gpuBudget)); } catch (_) { }
+    for (const o of G.pool.splice(0)) G.del(o); for (const [, v] of this.cache) G.del(v); this.cache.clear();
+    for (const r of this.refsOf(this.state)) { try { this.toBlob(r); } catch (_) { } } if (this.orig) { try { this.toBlob(this.orig); } catch (_) { } }
+    const x = G.g.getExtension('WEBGL_lose_context'); if (x) { x.loseContext(); setTimeout(() => x.restoreContext(), 400); } else this.emit('fatal');
   }
   flatten(W = this.W, H = this.H, state = this.state) { return this.compose(state, W, H, M.id(), false); }
 

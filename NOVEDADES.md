@@ -1,3 +1,11 @@
+**Novedades 1.12.0**
+- **Licuar** (Retoque): con el dedo empujás, agrandás, achicás o devolvés partes de la foto (cara, cuerpo, pelo). Tiene Deshacer trazo y Empezar de nuevo
+- **Sombra** para objetos pegados, stickers y textos (Stickers › Sombra, o desde la capa): «Detrás» o «En el piso», con sombra de contacto para que no parezca flotar. Ajustás opacidad, desenfoque, distancia y dirección de la luz
+- **Quitar reflejos** (Retoque): pincel que le saca el brillo blanco a anteojos y vidrios comparando con lo que rodea al trazo. Atenúa; si el reflejo es blanco puro conviene Eliminar objeto
+- **Borrar texto** (Retoque, IA sin internet): encuentra solo carteles, letras y patentes, y los borra reconstruyendo el fondo. Tocás un texto marcado para dejarlo
+- **Privacidad**: en Guardar se aclara que la foto sale sin ubicación ni datos de la cámara (Revelado nunca los copió)
+- **Pantalla negra al editar la máscara**: si Android se queda sin memoria gráfica sin avisar, Revelado ahora lo detecta, guarda la edición y la recupera sola; además usa menos memoria
+
 **Prueba de todas las herramientas (1.11.5)**
 - HDR y paisaje: la piel ya no queda naranja ni rojiza en retratos y selfies, y el halo alrededor de la cabeza es más suave
 
