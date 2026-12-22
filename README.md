@@ -36,6 +36,8 @@ La firma sale de dos secretos del repositorio: `ANDROID_KEYSTORE_BASE64` y `ANDR
 | AnimeGANv2 en PyTorch (Bryan Lee): face_paint v1 y v2, celeba_distill, paprika | retrato anime, ojos grandes, caricatura y pintura | MIT |
 | AnimeGANv3 Portrait Sketch (Xin Chen) | boceto de retrato | solo uso no comercial |
 | Informative Drawings (Caroline Chan y otros) | dibujo de líneas y boceto suelto | MIT |
+| GFPGAN v1.4 (Tencent ARC), media precisión | arreglar caras | Apache 2.0 |
+| mp4-muxer (Vanilagy) | videos MP4 | MIT |
 | Fast Neural Style del zoológico de modelos ONNX (candy, mosaic, pointilism, rain princess, udnie) | estilos de pintura | según el zoológico ONNX (código de PyTorch, BSD) |
 | Cloudflare Workers AI, FLUX.2 [klein] (Black Forest Labs), por internet y con la cuenta del usuario | editar y rellenar con palabras, probador de ropa | según las condiciones de Cloudflare |
 | AI Horde (red de voluntarios), por internet | rellenar lo marcado | servicio gratuito y comunitario |

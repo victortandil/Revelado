@@ -313,11 +313,11 @@ public class MainActivity extends Activity {
     private void drop(Job j) { j.file.delete(); File p = j.file.getParentFile(); if (p != null) p.delete(); }
 
     private Uri store(Job j) throws IOException {
-        boolean img = j.mime.matches("image/(jpeg|png|webp)");
+        boolean img = j.mime.matches("image/(jpeg|png|webp)"), vid = j.mime.startsWith("video/");
         ContentValues v = new ContentValues();
         v.put(MediaStore.MediaColumns.DISPLAY_NAME, j.name); v.put(MediaStore.MediaColumns.MIME_TYPE, j.mime);
-        v.put(MediaStore.MediaColumns.RELATIVE_PATH, (img ? Environment.DIRECTORY_PICTURES : Environment.DIRECTORY_DOWNLOADS) + "/Revelado"); v.put(MediaStore.MediaColumns.IS_PENDING, 1);
-        Uri u = getContentResolver().insert(img ? MediaStore.Images.Media.EXTERNAL_CONTENT_URI : MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+        v.put(MediaStore.MediaColumns.RELATIVE_PATH, (img ? Environment.DIRECTORY_PICTURES : vid ? Environment.DIRECTORY_MOVIES : Environment.DIRECTORY_DOWNLOADS) + "/Revelado"); v.put(MediaStore.MediaColumns.IS_PENDING, 1);
+        Uri u = getContentResolver().insert(img ? MediaStore.Images.Media.EXTERNAL_CONTENT_URI : vid ? MediaStore.Video.Media.EXTERNAL_CONTENT_URI : MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
         if (u == null) throw new IOException("MediaStore");
         try { copy(j.file, u); } catch (IOException e) { getContentResolver().delete(u, null, null); throw e; }
         v.clear(); v.put(MediaStore.MediaColumns.IS_PENDING, 0); getContentResolver().update(u, v, null, null);

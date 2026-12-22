@@ -171,6 +171,14 @@ vec4 effect(vec4 s,vec2 uv,vec2 d){vec3 c=s.rgb;vec2 p=uv*uSize;for(int i=0;i<24
   else{float red=(c.r-mx)/(c.r+.02);float g=smoothstep(.2,.42,red)*smoothstep(.08,.2,c.r);float l=min((c.g+c.b)*.5,c.r);vec3 t=vec3(l)*(1.15-uDk*.95);c=mix(c,t,f*g);}}
  return vec4(c,s.a);}`),
   patcha: () => fx(`uniform vec4 uHR;uniform sampler2D uH;uniform float uK;vec4 effect(vec4 s,vec2 uv,vec2 d){vec2 q=(uv-uHR.xy)/uHR.zw;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return s;vec4 t=texture(uH,q);return vec4(mix(s.rgb,t.rgb,t.a*uK),s.a);}`),
+  lente: () => fx(`uniform float uRot,uK,uZ,uAsp;vec4 effect(vec4 s,vec2 uv,vec2 d){vec2 p=(uv-.5)*vec2(uAsp,1.);float co=cos(uRot),si=sin(uRot);p=mat2(co,si,-si,co)*p/uZ;float r2=dot(p,p)/(.25*(uAsp*uAsp+1.));p*=1.+uK*r2;vec2 q=p/vec2(uAsp,1.)+.5;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return vec4(0.,0.,0.,s.a);return vec4(S(q).rgb,s.a);}`),
+  hdr: () => fx(`uniform float uA,uC,uSh,uHi,uSat;vec4 effect(vec4 s,vec2 uv,vec2 d){vec3 c=s.rgb;float l=luma(c),base=luma(B(uB1,uv)),det=l-luma(B(uB2,uv));float n=l+(.5-base)*uA*.7+det*uC*1.6+uSh*(1.-smoothstep(0.,.55,l))*.35-uHi*smoothstep(.45,1.,l)*.3;n=clamp(n,0.,1.);c*=n/max(l,.004);c=mix(vec3(luma(c)),c,1.+uSat);return vec4(clamp(c,0.,1.),s.a);}`),
+  privado: () => fx(`uniform vec4 uR[16];uniform int uN,uMode;uniform float uPx;vec4 effect(vec4 s,vec2 uv,vec2 d){vec2 pt=uv*uSize;float m=0.;for(int i=0;i<16;i++){if(i>=uN)break;vec4 r=uR[i];vec2 q=(pt-r.xy)/abs(r.zw);float e=r.z<0.?max(abs(q.x),abs(q.y)):length(q);m=max(m,1.-smoothstep(.9,1.,e));}if(m<=0.)return s;vec3 c;if(uMode==0)c=B(uB1,uv);else if(uMode==1){vec2 g=(floor(pt/uPx)+.5)*uPx/uSize;c=SL(g,log2(uPx)).rgb;}else c=vec3(0.);return vec4(mix(s.rgb,c,m),s.a);}`),
+  anima: () => fx(`uniform float uT,uAmt;uniform int uMode;uniform sampler2D uDep;vec4 effect(vec4 s,vec2 uv,vec2 d){float e=uT*uT*(3.-2.*uT);vec2 c=vec2(.5),q;
+    if(uMode==0){float z=1.+uAmt*.28*e;q=c+(uv-c)/z;}
+    else if(uMode==1){float z=1.12+uAmt*.06;q=c+(uv-c)/z+vec2((e-.5)*(1.-1./z)*1.8,0.);}
+    else{float z=1.07+uAmt*.05,a=6.2832*uT;vec2 o=vec2(cos(a),sin(a)*.6)*uAmt*.025;if(uMode==3){z=1.03+uAmt*.12*e;o=vec2(0.);}q=c+(uv-c)/z;float dp=texture(uDep,q).r;for(int i=0;i<3;i++){q=c+(uv-c)/(uMode==3?mix(1.,z,dp):z)+o*(dp-.5);dp=texture(uDep,q).r;}}
+    return vec4(S(clamp(q,0.,1.)).rgb,s.a);}`),
   blendtex: () => fx(`uniform sampler2D uT;uniform float uK;vec4 effect(vec4 s,vec2 uv,vec2 d){vec3 t=texture(uT,uv).rgb;return vec4(mix(s.rgb,t,uK),s.a);}`),
   premul: () => fx(`uniform sampler2D uPm;uniform int uHasP;vec4 effect(vec4 s,vec2 uv,vec2 d){float w=uHasP>0?1.-texture(uPm,uv).r:1.;w=max(w,.002);return vec4(s.rgb*w,w);}`),
   // modo retrato: cuánto se desenfoca cada punto depende de qué tan lejos está del plano en foco

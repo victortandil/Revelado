@@ -43,12 +43,16 @@ final class Ai {
             o.setCPUArenaAllocator(false);
             File f = modelFile(ctx, name);
             if (f.exists()) s = env.createSession(f.getPath(), o);
-            else try (InputStream in = ctx.getAssets().open("www/ai/" + name + ".onnx")) { s = env.createSession(readAll(in), o); }
+            else s = env.createSession(asset(ctx, name), o);
         }
         sessions.put(name, s);
         return s;
     }
 
+    /** Los modelos de más de 100 MB van partidos en .p0, .p1… (límite de GitHub) y se juntan al cargarlos. */
+    private static byte[] asset(Context ctx, String name) throws Exception {
+        try (InputStream in = ctx.getAssets().open("www/ai/" + name + ".onnx")) { return readAll(in); } catch (java.io.FileNotFoundException e) {
+            java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(); for (int i = 0; ; i++) { InputStream in; try { in = ctx.getAssets().open("www/ai/" + name + ".onnx.p" + i); } catch (java.io.FileNotFoundException f) { if (i == 0) throw e; break; } try (InputStream q = in) { o.write(readAll(q)); } } return o.toByteArray(); } }
     private static byte[] readAll(InputStream in) throws Exception {
         ByteArrayOutputStream o = new ByteArrayOutputStream(Math.max(1 << 16, in.available())); byte[] b = new byte[1 << 16]; int n;
         while ((n = in.read(b)) > 0) o.write(b, 0, n);

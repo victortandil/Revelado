@@ -143,6 +143,10 @@ export class Engine {
       case 'cutout': prog = this.P('cutout'); u = { uM: p.m, uB1: p.bg, uGhost: p.ghost || 0 }; break;
       case 'ojos': { const A = new Float32Array(96); p.e.slice(0, 24).forEach((q, i) => A.set([q.x * img.w, q.y * img.h, q.r * big, 0], i * 4)); prog = this.P('ojos'); u = { uP: A, uN: Math.min(24, p.e.length), uPet: p.pet ? 1 : 0, uK: p.k, uDk: p.dk }; break; }
       case 'revive': prog = this.P('revive'); u = { uA: p.a, uB: p.b, uO: p.o, uHasB: p.b ? 1 : 0, uB1: p.bl || this.blurTex(img, big * .03), uLo: p.lo, uHi: p.hi, uGam: p.gam, uV: p.v, uTone: p.tone, uShow: p.show ? 1 : 0 }; break;
+      case 'lente': prog = this.P('lente'); u = { uRot: p.rot, uK: p.k, uZ: p.z, uAsp: img.w / img.h }; break;
+      case 'hdr': prog = this.P('hdr'); u = { uA: p.a, uC: p.c, uSh: p.sh, uHi: p.hi, uSat: p.sat, uB1: this.blurTex(img, big * .035), uB2: this.blurTex(img, big * .004) }; break;
+      case 'privado': { const A = new Float32Array(64); p.r.slice(0, 16).forEach((q, i) => A.set([q.x * img.w, q.y * img.h, q.rx * img.w * (q.rect ? -1 : 1), q.ry * img.h], i * 4)); prog = this.P('privado'); u = { uR: A, uN: Math.min(16, p.r.length), uMode: p.mode, uPx: Math.max(4, big * p.px), uB1: this.blurTex(img, big * p.blur) }; break; }
+      case 'anima': prog = this.P('anima'); u = { uT: p.t, uAmt: p.amt, uMode: p.mode, uDep: p.dep || this.gl.black }; break;
       case 'blendtex': prog = this.P('blendtex'); u = { uT: p.t, uK: p.k }; break;
       case 'premul': prog = this.P('premul'); u = { uPm: p.pm, uHasP: p.pm ? 1 : 0 }; break;
       case 'retrato': prog = this.P('retrato'); u = { uRel: p.rel, uPm: p.pm, uHasP: p.pm ? 1 : 0, uP1: p.b1, uP2: p.b2, uF: p.f, uV: p.v }; break;

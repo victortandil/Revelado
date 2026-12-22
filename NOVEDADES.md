@@ -1,3 +1,15 @@
+**Funciones nuevas**
+- Arreglar caras (Retoque, IA sin internet): reconstruye caras borrosas, movidas o de fotos viejas
+- Los estilos de caras de Estilos con IA ahora funcionan en fotos de cuerpo entero: cada cara se procesa aparte con más detalle
+- Lente y horizonte (Ajustes › Encuadre): endereza solo y corrige la curva de los gran angulares
+- HDR y paisajes (Ajustes): saca detalle de sombras y cielos
+- Sugerir encuadre (Recortar): propone un recorte con la regla de tercios
+- Texto en arco, medio círculo o círculo con un toque (Texto › Curva y dirección)
+- Plantillas (Inicio › Lienzo): cumpleaños, invitación, historia, portada, gracias y oferta
+- Guardar para redes: historia, publicación, cuadrada, portada y perfil, con fondo desenfocado y marca de agua
+- Tapar caras y patentes (Retoque): las caras se buscan solas; las patentes se marcan arrastrando
+- Animar la foto (Efectos): acercar, paneo y movimiento 3D, guardado como video MP4
+
 **Arreglos**
 - Cualquier proceso largo se puede cancelar con el botón Atrás, o con «Cancelar» si tarda más de 6 segundos
 - La línea de la máscara se ve siempre que haya una máscara activa
