@@ -1,3 +1,7 @@
+**Arreglos 1.12.2**
+- El ícono de «Compartir la app» en Opciones no cargaba (error en el registro)
+- Quitar fondo y la varita: si la IA del teléfono pierde el análisis de la foto, ahora pide volver a tocar en vez de dar un error raro
+
 **Novedades 1.12.1**
 - **Compartir la app** (Opciones): un código QR para escanear con otro teléfono y bajar la última versión, «Mandar el enlace» (liviano, para WhatsApp o mail) y «Mandar la app», que envía el instalador entero sin internet (Quick Share o Bluetooth). Necesita Android 10 o más nuevo
 
