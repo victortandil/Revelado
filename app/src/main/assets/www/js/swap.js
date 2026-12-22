@@ -30,12 +30,21 @@ function poly(m, w, h, Q) { // relleno de polígono por filas
 }
 
 // T: {px,w,h} recorte de destino (RGBA) · pairs: [{tp: puntos en el recorte, D: {px,w,h}, dp: puntos en D}] · o: {color, feather, grow} de 0 a 1 (grow de -1 a 1)
+// semejanza (giro + escala + traslado) que mejor lleva los puntos A a los B, por mínimos cuadrados
+function similarity(A, B, idx) {
+  let ax = 0, ay = 0, bx = 0, by = 0; for (const i of idx) { ax += A[i][0]; ay += A[i][1]; bx += B[i][0]; by += B[i][1]; } const n = idx.length; ax /= n; ay /= n; bx /= n; by /= n;
+  let sa = 0, sb = 0, sxx = 0; for (const i of idx) { const x = A[i][0] - ax, y = A[i][1] - ay, u = B[i][0] - bx, v = B[i][1] - by; sa += x * u + y * v; sb += x * v - y * u; sxx += x * x + y * y; }
+  const a = sa / sxx, b = sb / sxx; return ([x, y]) => [a * (x - ax) - b * (y - ay) + bx, b * (x - ax) + a * (y - ay) + by];
+}
+const ANCHOR = [33, 133, 362, 263, 1, 4, 61, 291, 152, 10, 234, 454], ONOVAL = new Set(OVAL);
 export function swapFaces({ T, pairs, o }) {
   const { w, h } = T, out = new Uint8Array(T.px), A = new Float32Array(w * h);
   for (const { tp, D, dp } of pairs) {
-    const tri = delaunay(dp), W = new Float32Array(w * h * 3), cov = new Uint8Array(w * h), dw = D.w, dh = D.h, dpx = D.px;
+    // la cara nueva conserva sus rasgos (solo se gira y escala) y el contorno toma la forma de la de destino; «fit» acerca los rasgos a la expresión de destino
+    const Sm = similarity(dp, tp, ANCHOR), fit = o.fit ?? .35, q = dp.map((p, i) => { if (ONOVAL.has(i)) return tp[i]; const s2 = Sm(p); return [s2[0] + (tp[i][0] - s2[0]) * fit, s2[1] + (tp[i][1] - s2[1]) * fit]; });
+    const tri = delaunay(q), W = new Float32Array(w * h * 3), cov = new Uint8Array(w * h), dw = D.w, dh = D.h, dpx = D.px;
     for (const [a, b, c] of tri) { // deformación por triángulos: cada píxel de destino busca su lugar en la cara nueva
-      const [x0, y0] = tp[a], [x1, y1] = tp[b], [x2, y2] = tp[c], den = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2); if (Math.abs(den) < 1e-6) continue;
+      const [x0, y0] = q[a], [x1, y1] = q[b], [x2, y2] = q[c], den = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2); if (Math.abs(den) < 1e-6) continue;
       const X0 = Math.max(0, Math.floor(Math.min(x0, x1, x2))), X1 = Math.min(w - 1, Math.ceil(Math.max(x0, x1, x2))), Y0 = Math.max(0, Math.floor(Math.min(y0, y1, y2))), Y1 = Math.min(h - 1, Math.ceil(Math.max(y0, y1, y2)));
       for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) {
         const px = x + .5, py = y + .5, l0 = ((y1 - y2) * (px - x2) + (x2 - x1) * (py - y2)) / den, l1 = ((y2 - y0) * (px - x2) + (x0 - x2) * (py - y2)) / den, l2 = 1 - l0 - l1; if (l0 < -1e-3 || l1 < -1e-3 || l2 < -1e-3) continue;

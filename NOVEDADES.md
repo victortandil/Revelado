@@ -1,3 +1,8 @@
+**Cambiar cara, más natural**
+- La cara nueva conserva sus proporciones (ojos, nariz y boca no se estiran); solo el contorno toma la forma de la otra
+- Nuevo control «Copiar expresión»: cuánto se adapta la boca y las cejas al gesto de la foto de destino
+- Avisa si las caras miran hacia lados distintos o si la cara nueva está cortada
+
 **Cambiar cara** (Retoque, sin internet): elegís la foto con la cara nueva y se acomoda a la forma, el tamaño, la luz y el tono de la otra. Si hay varias caras, tocás cuál va con cuál
 - Máscara › Copiar ahora copia también lo marcado, para pegarlo en otra foto con Insertar › Pegar
 - Si Android libera la memoria gráfica, se ve un aviso mientras se recupera (antes quedaba la pantalla negra) y la app pasa a usar menos memoria
