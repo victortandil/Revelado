@@ -44,6 +44,11 @@ export async function net(method, url, { headers = {}, body = null } = {}) { // 
   const id = N.netBegin(); if (body) { const all = body instanceof Blob ? body : new Blob([body]), st = 3 * 262144; for (let i = 0; i < all.size; i += st) if (!N.aiChunk(id, await b64(all.slice(i, i + st)))) throw new Error('sin memoria'); }
   const u = await call(c => N.netRun(c, id, method, url, JSON.stringify(headers))); if (!u || u.startsWith('error:')) throw new Error(u ? u.slice(6) : 'sin respuesta'); const sp = u.indexOf(' '); return { status: +u.slice(0, sp), blob: await loadUrl(u.slice(sp + 1)) };
 }
+// stickers de WhatsApp: los guarda la app y WhatsApp los lee directamente
+export const hasWA = !!(N && N.waAdd); export const waApp = () => N && N.waApp ? N.waApp() : '';
+export async function waAdd(blob, emoji) { const r = N.waAdd(await b64(blob), emoji); if (r.startsWith('error:')) throw new Error(r.slice(6)); return JSON.parse(r); }
+export const waPacks = () => { try { return JSON.parse(N.waPacks()); } catch (_) { return []; } }; export const waRemove = (id, f) => N.waRemove(id, f);
+export const waEnable = (id, name) => call(c => N.waEnable(c, id, name));
 export const aiFree = () => { try { N && N.aiFree && N.aiFree(); } catch (_) { } };
 export const LAMA = { url: `https://github.com/victortandil/Revelado/releases/download/modelos/lama.onnx`, size: 107782990 };
 export const hasModel = () => N ? N.hasModel && N.hasModel('lama') : false; let dlCb = null;

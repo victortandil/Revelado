@@ -1,3 +1,7 @@
+**Stickers de WhatsApp**: Guardar › Sticker de WhatsApp arma el sticker (con borde blanco opcional) y lo suma a un paquete que WhatsApp muestra directo en su lista de stickers
+**Lo más usado primero**: los grupos, las herramientas, los filtros («Más usados») y los estilos artísticos se acomodan según lo que más usás; se apaga en Opciones
+**Animar la foto**: nuevo control de Intensidad, con movimiento bastante más marcado
+
 **Pegar mejor**
 - Máscara › Cortar: corta lo marcado para pegarlo en otra foto
 - Fundir borde (al tocar una capa pegada): Fundido y Ancho del borde, Fusionar color y Luz del fondo para que el recorte se integre con la foto donde se pega

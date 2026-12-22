@@ -54,7 +54,8 @@ import java.util.concurrent.Executors;
 public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net", BASE = "https://" + HOST + "/";
     static final String RELEASES = "https://github.com/victortandil/revelado/releases/download/";
-    static final int PICK_MANY = 4, PICK = 1, SAVE_AS = 2, SOURCES = 3, MAX_SIDE = 4096;
+    String waCb;
+    static final int PICK_MANY = 4, PICK = 1, SAVE_AS = 2, SOURCES = 3, WA = 200, MAX_SIDE = 4096;
     static volatile MainActivity current;
 
     private WebView web;
@@ -238,6 +239,12 @@ public class MainActivity extends Activity {
         }
         /** Respaldo si la API de GitHub no responde (límite de pedidos): la página de la última versión redirige a su etiqueta. */
         @JavascriptInterface public String latestTag() { try { HttpURLConnection c = (HttpURLConnection) new URL("https://github.com/victortandil/Revelado/releases/latest").openConnection(); c.setInstanceFollowRedirects(false); c.setConnectTimeout(10000); c.setReadTimeout(10000); c.setRequestMethod("HEAD"); c.getResponseCode(); String l = c.getHeaderField("Location"); c.disconnect(); if (l == null) return ""; int i = l.indexOf("/tag/"); return i < 0 ? "" : l.substring(i + 5); } catch (Exception e) { Log.w("Revelado", "etiqueta", e); return ""; } }
+        // ---------- stickers de WhatsApp ----------
+        @JavascriptInterface public String waAdd(String b64, String emoji) { try { return StickerProvider.add(MainActivity.this, android.util.Base64.decode(b64, android.util.Base64.DEFAULT), emoji).toString(); } catch (Exception e) { Log.e("Revelado", "sticker", e); return "error:" + e.getMessage(); } }
+        @JavascriptInterface public String waPacks() { try { org.json.JSONArray P = StickerProvider.packs(MainActivity.this), o = new org.json.JSONArray(); for (int i = 0; i < P.length(); i++) { org.json.JSONObject p = P.getJSONObject(i), q = new org.json.JSONObject().put("id", p.getString("id")).put("name", p.getString("name")); org.json.JSONArray f = p.getJSONArray("files"), th = new org.json.JSONArray(); java.io.File d = StickerProvider.dir(MainActivity.this, p.getString("id")); for (int k = 0; k < f.length(); k++) th.put(new org.json.JSONObject().put("file", f.getString(k)).put("src", "data:image/webp;base64," + android.util.Base64.encodeToString(java.nio.file.Files.readAllBytes(new java.io.File(d, f.getString(k)).toPath()), android.util.Base64.NO_WRAP))); o.put(q.put("stickers", th)); } return o.toString(); } catch (Exception e) { return "[]"; } }
+        @JavascriptInterface public void waRemove(String id, String file) { try { StickerProvider.remove(MainActivity.this, id, file); } catch (Exception e) { Log.e("Revelado", "sticker", e); } }
+        @JavascriptInterface public String waApp() { for (String p : new String[] { "com.whatsapp", "com.whatsapp.w4b" }) try { getPackageManager().getPackageInfo(p, 0); return p; } catch (Exception ignored) { } return ""; }
+        @JavascriptInterface public void waEnable(String cb, String id, String name) { runOnUiThread(() -> { String app = waApp(); if (app.isEmpty()) { js("r", cb, "error:WhatsApp no está instalado"); return; } waCb = cb; Intent i = new Intent("com.whatsapp.intent.action.ENABLE_STICKER_PACK").putExtra("sticker_pack_id", id).putExtra("sticker_pack_authority", StickerProvider.authority(MainActivity.this)).putExtra("sticker_pack_name", name).setPackage(app); try { startActivityForResult(i, WA); } catch (ActivityNotFoundException e) { waCb = null; js("r", cb, "error:Esta versión de WhatsApp no acepta stickers de otras apps"); } }); }
         @JavascriptInterface public void aiFree() { aiThread.execute(ai::free); }
         @JavascriptInterface public boolean hasModel(String n) { return n.equals("lama") && Ai.modelFile(MainActivity.this, n).exists(); }
         @JavascriptInterface public void dropModel(String n) { if (n.equals("lama")) aiThread.execute(() -> { ai.free(); Ai.modelFile(MainActivity.this, n).delete(); }); }
@@ -365,6 +372,7 @@ public class MainActivity extends Activity {
         if (q == PICK) { String id = pickId; pickId = null; if (id != null) js("r", id, r == RESULT_OK && d != null && d.getData() != null ? expose(d.getData()) : null); }
         else if (q == PICK_MANY) { String id = pickId; pickId = null; if (id == null) return; StringBuilder b = new StringBuilder(); if (r == RESULT_OK && d != null) { ClipData c = d.getClipData(); if (c != null) for (int i = 0; i < c.getItemCount(); i++) { Uri u = c.getItemAt(i).getUri(); if (u != null) b.append(b.length() > 0 ? "\n" : "").append(expose(u)); } else if (d.getData() != null) b.append(expose(d.getData())); } js("r", id, b.length() == 0 ? null : b.toString()); }
         else if (q == SOURCES) { String u = updateUrl; updateUrl = null; if (u == null) return; if (getPackageManager().canRequestPackageInstalls()) io.execute(() -> update(u)); else js("upd", "error", "Para actualizar hay que permitir la instalación"); }
+        else if (q == WA) { String cb = waCb; waCb = null; if (cb == null) return; String err = d != null ? d.getStringExtra("validation_error") : null; js("r", cb, r == RESULT_OK ? "ok" : err != null ? "error:" + err : "cancel"); }
         else if (q == SAVE_AS) { final Job j = asJob; asJob = null; if (j == null) return; if (r != RESULT_OK || d == null || d.getData() == null) { drop(j); js("r", j.id, "cancel"); return; } io.execute(() -> { try { copy(j.file, d.getData()); js("r", j.id, "ok"); } catch (IOException e) { js("r", j.id, "error"); } drop(j); }); }
     }
 }
