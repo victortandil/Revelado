@@ -28,11 +28,6 @@ def toimg(m):
 def export(net, path):
     net.eval(); torch.onnx.export(net, torch.randn(1, 3, 256, 256), path, input_names=['entrada'], output_names=['salida'], dynamic_axes={'entrada': {2: 'h', 3: 'w'}, 'salida': {2: 'h', 3: 'w'}}, opset_version=17, dynamo=False)
 
-# 1) Fast neural style (zoológico ONNX)
-for n in ['mosaic-9', 'candy-9', 'udnie-9', 'rain-princess-9', 'pointilism-9']:
-    try: p = get(f'https://media.githubusercontent.com/media/onnx/models/main/validated/vision/style_transfer/fast_neural_style/model/{n}.onnx', f'{OUT}/fns_{n}.onnx'); prueba('fns_' + n, p, lambda im: np.asarray(im.resize((224, 224)), np.float32).transpose(2, 0, 1)[None], toimg(255))
-    except Exception as e: log('fns', n, 'falló', str(e)[:200])
-
 # 2) Informative Drawings (Caroline Chan, MIT): dibujo de líneas
 try:
     subprocess.run(['git', 'clone', '-q', '--depth', '1', 'https://github.com/carolineec/informative-drawings', 'idr'], check=True); sys.path.insert(0, 'idr'); import model as idm
@@ -45,7 +40,7 @@ try:
 except Exception as e: log('idr falló', traceback.format_exc()[-500:])
 
 # 3) AnimeGANv3: archivos ONNX que su autor publica en Hugging Face (uso no comercial)
-for rid, t in [('TachibanaYoshino/AnimeGANv3', 'space'), ('TachibanaYoshino/AnimeGANv3_Portrait', 'space'), ('public-data/AnimeGANv3-portrait-sketch', 'model')]:
+for rid, t in []:
     try:
         fl = list_repo_files(rid, repo_type=t); on = [f for f in fl if f.endswith('.onnx')]; log(rid, on)
         for f in on:
