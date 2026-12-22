@@ -309,9 +309,11 @@ def('retrato', 'Retrato', 'aperture', _ => {
 // ---------- QUITAR RUIDO Y BLOQUES DE JPEG ----------
 def('anime', 'Estilos con IA', 'sparkles', _ => {
   const G = E.gl, v = { k: 100 }; let t = null, style = S.animest || 'clasico', side = S.animeside || 1280; const op = () => ({ kind: 'blendtex', p: { t, k: v.k / 100 } });
-  const run = () => busy(async () => { const a = E.layerPx(side), v3 = style === 'clasico' || style === 'luminoso', h2 = v3 ? 'anime' : /^(boceto|pint)-/.test(style) ? 'style2' : 'portrait', r = await ai(h2, { ...a, style });
-    if (/^(suave|ojos|caricatura|boceto-retrato)$/.test(style)) { // caras chicas: se procesan aparte a buena resolución y se pegan encima
-      const F = await facesOf(a.px, a.w, a.h).catch(() => []), sx = r.w / a.w, sy = r.h / a.h;
+  const run = () => busy(async () => { let a = E.layerPx(side), F = []; const v3 = style === 'clasico' || style === 'luminoso', h2 = v3 ? 'anime' : /^(boceto|pint)-/.test(style) ? 'style2' : 'portrait', fst = /^(suave|ojos|caricatura|boceto-retrato)$/.test(style);
+    if (fst) { F = await facesOf(a.px, a.w, a.h).catch(() => []); const big = F.reduce((m, f) => Math.max(m, f.box[2] - f.box[0]), 0); if (big > 420) { const k = Math.max(512, Math.round(Math.max(a.w, a.h) * 380 / big)) / Math.max(a.w, a.h); a = E.layerPx(Math.round(Math.max(a.w, a.h) * k)); const q = a.w / (big ? (F[0].box && 1) : 1); F = F.map(f => ({ ...f, box: f.box.map(x => x * k) })); } } // cara grande: se procesa al tamaño con que aprendió el modelo
+    const r = await ai(h2, { ...a, style });
+    if (fst) { // caras chicas: se procesan aparte a buena resolución y se pegan encima
+      const sx = r.w / a.w, sy = r.h / a.h;
       for (const f of F.slice(0, 6)) { const [p, q, rr, s] = f.box, fs = Math.max(rr - p, s - q); if (fs > Math.max(a.w, a.h) * .4) continue; const SZ = fs * 2.3, cx = (p + rr) / 2, cy = (q + s) / 2 - fs * .1, X0 = Math.max(0, cx - SZ / 2), Y0 = Math.max(0, cy - SZ / 2), X1 = Math.min(a.w, cx + SZ / 2), Y1 = Math.min(a.h, cy + SZ / 2);
         const C = E.regionPx([X0 / a.w, Y0 / a.h, (X1 - X0) / a.w, (Y1 - Y0) / a.h], 512), o = await ai(h2, { px: C.px, w: C.w, h: C.h, style }), ox = X0 * sx, oy = Y0 * sy, kw = (X1 - X0) * sx / o.w, kh = (Y1 - Y0) * sy / o.h, R0 = Math.min(o.w, o.h) / 2;
         for (let y = Math.max(0, Math.floor(oy)); y < Math.min(r.h, Math.ceil(oy + o.h * kh)); y++) for (let x = Math.max(0, Math.floor(ox)); x < Math.min(r.w, Math.ceil(ox + o.w * kw)); x++) { const u = Math.min(o.w - 1, Math.max(0, (x - ox) / kw)), v2 = Math.min(o.h - 1, Math.max(0, (y - oy) / kh)), dd = Math.hypot(u - o.w / 2, (v2 - o.h / 2) * o.w / o.h) / R0, m = Math.min(1, Math.max(0, (1 - dd) / .3)); if (m <= 0) continue; const i = (y * r.w + x) * 4, j = ((v2 | 0) * o.w + (u | 0)) * 4; for (let c = 0; c < 3; c++) r.px[i + c] = r.px[i + c] * (1 - m) + o.px[j + c] * m; } } }

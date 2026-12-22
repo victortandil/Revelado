@@ -1,3 +1,8 @@
+**Arreglos probados con fotos reales**
+- HDR y paisaje: sin el halo de luz alrededor de las personas ni el tono azulado
+- Luces: sin el contorno brillante alrededor de la persona cuando la luz no llega al fondo
+- Estilos de caras (Caricatura, Retrato anime, Boceto de retrato) en selfies: la cara se procesa al tamaño que mejor funciona
+
 **Luces**: ahora suman luz sobre la foto original sin oscurecerla ni dejarla «arrugada» (la luz cae suave, sin marcar las texturas). «Oscurecer el resto» queda en 0 y se puede subir si querés un efecto más dramático
 
 **Máscara › Lazo ajustable**: dibujás suelto alrededor de un objeto y el lazo se cierra solo sobre su borde, descartando el fondo (con Tolerancia para ajustar)
