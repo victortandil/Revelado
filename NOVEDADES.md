@@ -1,3 +1,5 @@
+**Máscara › Lazo ajustable**: dibujás suelto alrededor de un objeto y el lazo se cierra solo sobre su borde, descartando el fondo (con Tolerancia para ajustar)
+
 **Máscara › Crear objeto**: lo marcado pasa a ser un objeto (capa) en el mismo lugar, para moverlo o editarlo aparte
 **Máscara › Máscara del objeto**: tocá un objeto, sticker o capa pegada y la máscara toma su forma
 
