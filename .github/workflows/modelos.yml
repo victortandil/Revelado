@@ -1,0 +1,21 @@
+name: Modelos de estilo
+on:
+  push:
+    paths: ['pruebas/modelos_estilo.py', '.github/workflows/modelos.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  modelos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q onnx onnxruntime huggingface_hub pillow numpy
+      - run: python pruebas/modelos_estilo.py
+      - name: Subir resultados
+        if: always()
+        run: |
+          mkdir -p salida && cd salida && git init -q && git checkout -q -b modelos-estilo && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm "modelos $GITHUB_SHA" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" modelos-estilo
