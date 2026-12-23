@@ -1,3 +1,19 @@
+**Novedades 1.13.0: editor de video**
+- **Video** en el inicio: editar un video, armar uno con fotos, o usar **Plantillas** (Recuerdos, Ritmo rápido, Viaje, Cumpleaños, Amor, Antes y después, Cine, Fin de semana, Bebé, Mascota, Presentación, Retro, Naturaleza, Cuadrada) que se arman solas con música al ritmo, transiciones, títulos y color
+- **Capas**: cada cosa en su fila de la línea de tiempo (textos, stickers, efectos, zonas tapadas, música, voces, subtítulos). Tocá una barra para elegirla, arrastrala para moverla y estirá sus puntas para cambiar cuándo empieza y termina. Subir y Bajar cambian el orden: lo de arriba se ve encima y un efecto cambia todo lo que tiene debajo
+- **Cortar y unir**: recortar inicio y fin, dividir, duplicar, mover y borrar clips, sumar videos y fotos
+- **32 transiciones** con vista previa en miniatura usando tus propios clips: fundido, a negro o blanco, deslizar, empujar, barridos, círculo, acercar y alejar, desenfoque, pixelado, giro, persianas, damero, corazón, destello, falla, onda, puertas, remolino, cubo, luz cálida y más
+- **Velocidad** (¼× a 4×), **reversa**, fundidos al principio y al final
+- **Textos animados** con 16 estilos, color, tamaño y lugar; entradas (fundido, sube, rebota, máquina de escribir…), salidas y movimiento (late, flota, tiembla). Stickers, formas y marcos desde el editor de fotos, también animados
+- **Subtítulos automáticos** sin internet (Whisper): se escribe solo lo que se dice, con el tiempo de cada palabra; modos línea, de a 3 palabras y karaoke, con los mismos estilos de texto y todo editable
+- **Voz en off** a partir de un texto, con la voz del teléfono (la música baja sola mientras habla)
+- **Música libre**: 33 canciones de dominio público (Alegre, Tranquila, Movida, Relajada, Emotiva, Suave) o una tuya
+- **Ajustes, filtros y efectos** del editor de fotos aplicados al video, con tiempo e intensidad
+- **Encuadre** para redes (9:16, 1:1, 4:5, 16:9), zoom, girar y espejar
+- **Tapar caras** que se siguen solas a lo largo del video, o una zona fija (patentes)
+- **Guardar** en MP4 (hasta 1080p, 720p o liviano para WhatsApp), **GIF animado** y **cuadro como foto**. Los videos compartidos desde la galería abren el editor
+- **Estilos nuevos** también para fotos (Efectos › Artístico): Tele vieja, Foto antigua, Foto instantánea y Cine mudo. En video, el grano, los rayones y el parpadeo se mueven
+
 **Novedades 1.12.5**
 - **Collage**: doble toque sobre una foto la muestra entera dentro del recuadro, sin deformarla (los costados que sobran quedan del color de fondo). Otro doble toque la devuelve a como estaba
 

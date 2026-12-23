@@ -8,6 +8,10 @@ const call = fn => new Promise(r => { const id = String(seq++); wait[id] = r; fn
 export async function pickFile(mime, accept) { if (N) { const u = await call(id => N.pickType(id, mime)); return u ? loadUrl(u + '?raw') : null; } return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); }); }
 export async function loadMany(u, max) { const L = u.split('\n'), R = await Promise.all(L.slice(0, max).map(q => loadUrl(q).catch(() => null))), o = R.filter(Boolean); o.bad = R.length - o.length; o.more = Math.max(0, L.length - max); return o; }
 export async function pickImages(max) { if (N && N.pickMany) { const u = await call(id => N.pickMany(id)); if (!u) return []; return loadMany(u, max); } return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.multiple = max > 1; i.onchange = () => r([...i.files].slice(0, max)); i.oncancel = () => r([]); i.click(); }); }
+export const hasTTS = !!(N && N.ttsSay);
+export const ttsVoices = async () => { if (!hasTTS) return []; const r = await call(id => N.ttsVoices(id)); try { return JSON.parse(r || '[]'); } catch (_) { return []; } };
+export const ttsSay = (text, voice, rate, pitch) => hasTTS ? call(id => N.ttsSay(id, text, voice, rate, pitch)) : Promise.resolve(null);
+export async function pickVideo() { if (N) { const u = await call(id => N.pickType(id, 'video/*')); return u ? { url: u } : null; } return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'video/*'; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); }); }
 export async function pickImage() {
   if (N) { const u = await call(id => N.pick(id)); return u ? loadUrl(u) : null; }
   return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); });

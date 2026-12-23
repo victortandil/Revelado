@@ -144,7 +144,7 @@ export class Engine {
         }
         if (p.hsl) { u.uHasHsl = 1; u.uHsl = new Float32Array(p.hsl.flat()); } break;
       }
-      case 'art': prog = this.P(p.id); u = { uA: p.a, uC: p.c, uK1: p.k1 || [0, 0, 0], uK2: p.k2 || [1, 1, 1], uB1: this.blurTex(img, p.id === 'lapiz' ? big * (.002 + p.a * .008) : p.id === 'tinta' ? big * .003 : p.id === 'neon' ? big * .004 : big * .006) }; break;
+      case 'art': prog = this.P(p.id); u = { uT: p.t || 0, uA: p.a, uC: p.c, uK1: p.k1 || [0, 0, 0], uK2: p.k2 || [1, 1, 1], uB1: this.blurTex(img, p.id === 'lapiz' ? big * (.002 + p.a * .008) : p.id === 'tinta' ? big * .003 : p.id === 'neon' ? big * .004 : big * .006) }; break;
       case 'flat': prog = this.P('flat'); u = { uColor: p.color }; break;
       case 'erase': prog = this.P('erase'); break;
       case 'clone': prog = this.P('clone'); u = { uOff: p.off, uHeal: p.heal ? 1 : 0, uHR: p.hr, uH: p.h }; break;
@@ -195,6 +195,7 @@ export class Engine {
   setOp(op) { this.op = op; this.paint(); }
   clearOp() { this.op = null; this.paint(); }
   bake(op, label) { // aplica a resolución completa y deja un paso en el historial
+    if (this.onBake) this.onBake(op, label);
     const l = this.layer, t = this.gl.tex(l.img.w, l.img.h); this.renderOp(op, l, t, [0, 0, 1, 1], true); this.gl.mips(t);
     const p = { img: this.mkRef(t) }; if (l.text) p.text = null; if (l.shp) p.shp = null; this.patchLayer(p, label);
   }

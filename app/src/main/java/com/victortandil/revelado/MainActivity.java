@@ -36,6 +36,9 @@ import org.json.JSONObject;
 
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import android.speech.tts.Voice;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -130,18 +133,19 @@ public class MainActivity extends Activity {
         Uri u = null;
         if (Intent.ACTION_SEND.equals(i.getAction())) u = i.getParcelableExtra(Intent.EXTRA_STREAM);
         else if (Intent.ACTION_VIEW.equals(i.getAction()) || Intent.ACTION_EDIT.equals(i.getAction())) u = i.getData();
-        if (u != null && "content".equals(u.getScheme())) pendingUrl = expose(u);
+        if (u != null && "content".equals(u.getScheme())) pendingUrl = tag(u);
         if (Intent.ACTION_SEND_MULTIPLE.equals(i.getAction())) { // varias fotos compartidas desde la galería: van al collage
             java.util.ArrayList<Uri> L = new java.util.ArrayList<>();
             try { java.util.ArrayList<Uri> x = android.os.Build.VERSION.SDK_INT >= 33 ? i.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri.class) : i.getParcelableArrayListExtra(Intent.EXTRA_STREAM); if (x != null) L.addAll(x); } catch (Exception e) { Log.e("Revelado", "compartidas", e); }
             if (L.isEmpty() && i.getClipData() != null) { ClipData c = i.getClipData(); for (int k = 0; k < c.getItemCount(); k++) if (c.getItemAt(k).getUri() != null) L.add(c.getItemAt(k).getUri()); }
-            StringBuilder b = new StringBuilder(); for (Uri q : L) if (q != null && "content".equals(q.getScheme())) b.append(b.length() > 0 ? "\n" : "").append(expose(q));
+            StringBuilder b = new StringBuilder(); for (Uri q : L) if (q != null && "content".equals(q.getScheme())) b.append(b.length() > 0 ? "\n" : "").append(tag(q));
             if (b.length() > 0) pendingUrl = b.toString();
         }
     }
 
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); take(i); if (ready && pendingUrl != null) { String p = pendingUrl; pendingUrl = null; js("in", p, null); } }
 
+    private String tag(Uri u) { String t = null; try { t = getContentResolver().getType(u); } catch (Exception ignored) { } return expose(u) + (t != null && t.startsWith("video/") ? "#video" : ""); } // los videos van al editor de video
     private String expose(Uri u) { String k = UUID.randomUUID().toString(); media.put(k, u); return BASE + "media/" + k; }
 
     void js(String kind, String a, String b) {
@@ -171,7 +175,10 @@ public class MainActivity extends Activity {
             h.put("Cache-Control", "no-store");
             try {
                 if (p.startsWith("aiout/")) { byte[] b = blobs.remove(p.substring(6)); if (b == null) throw new IOException("sin datos"); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, new ByteArrayInputStream(b)); }
-                if (p.startsWith("media/")) { Uri m = media.get(p.substring(6)); if (m == null) throw new IOException("sin permiso"); if ("raw".equals(u.getQuery())) return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, getContentResolver().openInputStream(m)); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, photo(m)); }
+                if (p.startsWith("tts/")) { File f = ttsFiles.get(p.substring(4)); if (f == null || !f.exists()) throw new IOException("sin voz"); return new WebResourceResponse("audio/wav", null, 200, "OK", h, new java.io.FileInputStream(f)); }
+                if (p.startsWith("media/")) { Uri m = media.get(p.substring(6)); if (m == null) throw new IOException("sin permiso"); if ("size".equals(u.getQuery())) { long n = -1; try (android.content.res.AssetFileDescriptor fd = getContentResolver().openAssetFileDescriptor(m, "r")) { if (fd != null) n = fd.getLength(); } return new WebResourceResponse("text/plain", "utf-8", 200, "OK", h, new ByteArrayInputStream(String.valueOf(n).getBytes())); }
+                    if ("vid".equals(u.getQuery()) || r.getRequestHeaders().containsKey("Range") || r.getRequestHeaders().containsKey("range")) return ranged(m, r, h);
+                    if ("raw".equals(u.getQuery())) return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, getContentResolver().openInputStream(m)); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, photo(m)); }
                 if (p.matches("(e|s|fonts)/.*")) h.put("Cache-Control", "max-age=604800");
                 if (p.contains("..")) throw new IOException(p);
                 return new WebResourceResponse(mime(p), p.matches(".*\\.(html|js|mjs|css)") ? "utf-8" : null, 200, "OK", h, getAssets().open("www/" + p));
@@ -185,7 +192,7 @@ public class MainActivity extends Activity {
     private static String mime(String p) {
         switch (p.substring(p.lastIndexOf('.') + 1)) {
             case "html": return "text/html"; case "js": case "mjs": return "text/javascript"; case "css": return "text/css"; case "wasm": return "application/wasm";
-            case "woff2": return "font/woff2"; case "jpg": return "image/jpeg"; case "png": return "image/png"; default: return "application/octet-stream";
+            case "woff2": return "font/woff2"; case "jpg": return "image/jpeg"; case "png": return "image/png"; case "webp": return "image/webp"; case "json": return "application/json"; case "m4a": return "audio/mp4"; case "mp4": return "video/mp4"; default: return "application/octet-stream";
         }
     }
 
@@ -250,6 +257,9 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String waAdd(String b64, String emoji) { try { return StickerProvider.add(MainActivity.this, android.util.Base64.decode(b64, android.util.Base64.DEFAULT), emoji).toString(); } catch (Exception e) { Log.e("Revelado", "sticker", e); return "error:" + e.getMessage(); } }
         @JavascriptInterface public String waPacks() { try { org.json.JSONArray P = StickerProvider.packs(MainActivity.this), o = new org.json.JSONArray(); for (int i = 0; i < P.length(); i++) { org.json.JSONObject p = P.getJSONObject(i), q = new org.json.JSONObject().put("id", p.getString("id")).put("name", p.getString("name")); org.json.JSONArray f = p.getJSONArray("files"), th = new org.json.JSONArray(); java.io.File d = StickerProvider.dir(MainActivity.this, p.getString("id")); for (int k = 0; k < f.length(); k++) th.put(new org.json.JSONObject().put("file", f.getString(k)).put("src", "data:image/webp;base64," + android.util.Base64.encodeToString(java.nio.file.Files.readAllBytes(new java.io.File(d, f.getString(k)).toPath()), android.util.Base64.NO_WRAP))); o.put(q.put("stickers", th)); } return o.toString(); } catch (Exception e) { return "[]"; } }
         @JavascriptInterface public void waRemove(String id, String file) { try { StickerProvider.remove(MainActivity.this, id, file); } catch (Exception e) { Log.e("Revelado", "sticker", e); } }
+        // Voz en off: la voz del teléfono escribe un WAV que la página lee como sonido
+        @JavascriptInterface public void ttsVoices(String id) { runOnUiThread(() -> ttsInit(() -> { org.json.JSONArray a = new org.json.JSONArray(); try { if (ttsOk && tts.getVoices() != null) { int k = 0; for (Voice v : tts.getVoices()) { if (v.getFeatures() != null && v.getFeatures().contains("notInstalled")) continue; org.json.JSONObject o = new org.json.JSONObject(); o.put("n", v.getName()); o.put("l", v.getLocale().toLanguageTag()); o.put("d", v.getLocale().getDisplayName(new java.util.Locale("es")) + " " + (++k) + (v.isNetworkConnectionRequired() ? " (internet)" : "")); a.put(o); } } } catch (Exception e) { Log.e("Revelado", "voces", e); } js("r", id, a.toString()); })); }
+        @JavascriptInterface public void ttsSay(String id, String text, String voice, double rate, double pitch) { runOnUiThread(() -> ttsInit(() -> { if (!ttsOk) { js("r", id, null); return; } try { boolean set = false; if (voice != null && !voice.isEmpty() && tts.getVoices() != null) for (Voice v : tts.getVoices()) if (v.getName().equals(voice)) { tts.setVoice(v); set = true; break; } if (!set) tts.setLanguage(new java.util.Locale("es", "AR")); tts.setSpeechRate((float) rate); tts.setPitch((float) pitch); String u = "v" + System.nanoTime(); File f = new File(getCacheDir(), u + ".wav"); ttsFiles.put(u, f); ttsCb.put(u, id); if (tts.synthesizeToFile(text, null, f, u) != TextToSpeech.SUCCESS) { ttsCb.remove(u); js("r", id, null); } } catch (Exception e) { Log.e("Revelado", "voz", e); js("r", id, null); } })); }
         @JavascriptInterface public void shareApp(String what) { runOnUiThread(() -> { try { Intent s;
             if ("apk".equals(what)) { Uri u = Uri.parse("content://" + getPackageName() + ".apk/Revelado-" + BuildConfig.VERSION_NAME + ".apk"); s = new Intent(Intent.ACTION_SEND).setType("application/vnd.android.package-archive").putExtra(Intent.EXTRA_STREAM, u).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION); s.setClipData(ClipData.newRawUri("Revelado", u)); }
             else s = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, "Revelado, editor de fotos (Android 10 o más nuevo). Bajalo e instalalo desde acá: https://github.com/victortandil/Revelado/releases/latest/download/Revelado.apk");
@@ -330,6 +340,31 @@ public class MainActivity extends Activity {
 
     private void drop(Job j) { j.file.delete(); File p = j.file.getParentFile(); if (p != null) p.delete(); }
 
+    // Video por partes: el reproductor y el lector de MP4 piden rangos de bytes (no se carga el archivo entero).
+    private WebResourceResponse ranged(Uri m, WebResourceRequest r, Map<String, String> h) throws IOException {
+        String rg = r.getRequestHeaders().get("Range"); if (rg == null) rg = r.getRequestHeaders().get("range");
+        final android.os.ParcelFileDescriptor pfd = getContentResolver().openFileDescriptor(m, "r"); if (pfd == null) throw new IOException("sin archivo");
+        long len = pfd.getStatSize(); long a = 0, b = len - 1;
+        if (rg != null && rg.startsWith("bytes=")) { String[] q = rg.substring(6).split("-", 2); try { if (!q[0].isEmpty()) a = Long.parseLong(q[0].trim()); if (q.length > 1 && !q[1].trim().isEmpty()) b = Math.min(len - 1, Long.parseLong(q[1].trim())); } catch (NumberFormatException e) { a = 0; b = len - 1; } }
+        if (a > b || a >= len) { pfd.close(); h.put("Content-Range", "bytes */" + len); return new WebResourceResponse("text/plain", null, 416, "Range Not Satisfiable", h, new ByteArrayInputStream(new byte[0])); }
+        java.io.FileInputStream fin = new java.io.FileInputStream(pfd.getFileDescriptor()); fin.getChannel().position(a); final long n = b - a + 1;
+        InputStream in = new java.io.FilterInputStream(fin) { long left = n;
+            @Override public int read() throws IOException { if (left <= 0) return -1; int c = super.read(); if (c >= 0) left--; return c; }
+            @Override public int read(byte[] x, int o, int l) throws IOException { if (left <= 0) return -1; int c = super.read(x, o, (int) Math.min(l, left)); if (c > 0) left -= c; return c; }
+            @Override public void close() throws IOException { try { super.close(); } finally { pfd.close(); } } };
+        String mt = getContentResolver().getType(m); if (mt == null) mt = "video/mp4";
+        h.put("Accept-Ranges", "bytes"); h.put("Content-Length", String.valueOf(n));
+        if (rg == null) return new WebResourceResponse(mt, null, 200, "OK", h, in);
+        h.put("Content-Range", "bytes " + a + "-" + b + "/" + len); return new WebResourceResponse(mt, null, 206, "Partial Content", h, in);
+    }
+    private TextToSpeech tts; private boolean ttsOk, ttsReady; private final java.util.List<Runnable> ttsWait = new java.util.ArrayList<>(); private final Map<String, String> ttsCb = new java.util.concurrent.ConcurrentHashMap<>(); private final Map<String, File> ttsFiles = new java.util.concurrent.ConcurrentHashMap<>();
+    private void ttsInit(Runnable then) {
+        if (tts != null) { if (ttsReady) then.run(); else ttsWait.add(then); return; }
+        ttsWait.add(then); tts = new TextToSpeech(this, st -> { ttsOk = st == TextToSpeech.SUCCESS; ttsReady = true; if (ttsOk) tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+            @Override public void onStart(String u) { }
+            @Override public void onDone(String u) { String cb = ttsCb.remove(u); File f = ttsFiles.get(u); if (cb != null) js("r", cb, f != null && f.length() > 44 ? BASE + "tts/" + u : null); }
+            @Override public void onError(String u) { String cb = ttsCb.remove(u); if (cb != null) js("r", cb, null); } }); runOnUiThread(() -> { for (Runnable q : new java.util.ArrayList<>(ttsWait)) q.run(); ttsWait.clear(); }); });
+    }
     private Uri store(Job j) throws IOException {
         boolean img = j.mime.matches("image/(jpeg|png|webp)"), vid = j.mime.startsWith("video/");
         ContentValues v = new ContentValues();
