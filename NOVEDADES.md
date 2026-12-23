@@ -1,3 +1,6 @@
+**Novedades 1.14.4**
+- Videos: se encontró la causa de los errores de lectura (el teléfono avisaba mal qué pedazo del archivo mandaba). Ahora se lee bien de entrada, sin leer el video entero
+
 **Novedades 1.14.3**
 - Videos: se leen desde una copia en el teléfono, saltando a la parte justa (más rápido y sin errores de lectura)
 - Conversión de videos HDR: si un método no anda en el teléfono, prueba con otro
