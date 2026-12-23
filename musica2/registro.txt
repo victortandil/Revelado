@@ -1,0 +1,32 @@
+== police siren → Sirenas y bocinas
+Commons police siren 'query'
+== siren → Sirenas y bocinas
+Commons siren 'query'
+== siren → Sirenas y bocinas
+  + Sirenas y bocinas | Storm & Siren | TinyWorlds | CC0 | 25.0
+  + Sirenas y bocinas | Sirens and Alarm Noise | aquinn | CC0 | 25.0
+== ambulance → Sirenas y bocinas
+Commons ambulance 'query'
+== car horn → Sirenas y bocinas
+Commons car horn 'query'
+== applause → Público
+Commons applause 'query'
+== applause → Público
+  + Público | Applause in a large hall or church | eXpl0it3r | CC0 | 25.0
+  + Público | Fireworks With Applause Happy People | Almitory | CC0 | 25.0
+== cheering → Público
+Commons cheering 'query'
+== crowd cheer → Público
+== laughter → Risas
+Commons laughter 'query'
+== laughing → Risas
+Commons laughing 'query'
+== laugh → Risas
+  + Risas | Evil Laugh | AntumDeluge | CC0 | 2.5
+  + Risas | Sinister Laugh | WeaponGuy | CC0 | 2.2
+  + Risas | Do you remember laughter? | Supergeek | CC0 | 25.0
+  + Risas | Evil Cyber Laugh | AppPro | CC0 | 2.8
+  + Risas | Ghostly Cackle Laugh 1 | Nocturnal_Vanguard | CC0 | 3.8
+  + Risas | Evil Cackle Laugh 2 | Nocturnal_Vanguard | CC0 | 2.6
+  + Risas | Evil Cackle Laugh 1 | Nocturnal_Vanguard | CC0 | 9.1
+total 11 {"Sirenas y bocinas": 2, "Público": 2, "Risas": 7}
