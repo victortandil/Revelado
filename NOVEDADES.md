@@ -1,3 +1,6 @@
+**Novedades 1.14.7**
+- Videos: cada pedazo que pide el reproductor llega con el largo justo
+
 **Novedades 1.14.6**
 - Videos en negro: encontrada la causa. El WebView salteaba dos veces hasta la parte pedida del archivo y llegaban datos equivocados. Ahora la vista previa recibe los datos correctos
 - 21 canciones cantadas más: 17 infantiles tradicionales en castellano (Estaba el señor don gato, Que llueva, Quisiera ser tan alto, Mi abuelo tenía un huerto y otras), dos de rock en castellano, un Cumpleaños feliz y una en inglés
