@@ -94,6 +94,27 @@ La firma sale de dos secretos del repositorio: `ANDROID_KEYSTORE_BASE64` y `ANDR
 | Música: «Retro Tunes» de TheFrenchDodo ([fuente](https://opengameart.org/content/retro-tunes)) | biblioteca de música del editor de video | CC0 |
 | Música: «Starfield Romance – Cc0 Ambient / Emotional » de Yoiyami ([fuente](https://opengameart.org/content/starfield-romance-%E2%80%93-cc0-ambient-emotional-space-theme-yoiyami-blue-series-%E2%80%93-no3)) | biblioteca de música del editor de video | CC0 |
 | Música: «The Field Of Dreams» de pauliuw ([fuente](https://opengameart.org/content/the-field-of-dreams)) | biblioteca de música del editor de video | CC0 |
+| Música: «Un soldado me dio un ramo» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «La chata Beringüela» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «La cena de la novia» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «Una tarde fresquita de mayo» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «¿Dónde vas, Alfonso XII?» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «Durme durme mi angelico» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «A mi niño tierno» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «Antón Pirulero / Arroyo claro» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «El borrego» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «En la calle del Turco» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «Estaba el señor don gato» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «Estaba una pastora» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «Me casó mi madre / Dónde vas cojita» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «Mi abuelo tenía un huerto / Tengo una muñeca» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «Que llueva, que llueva» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «Quisiera ser tan alto» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «Yo me quería casar» de Joaquín Díaz ([fuente](https://archive.org/details/CancionesInfantiles-joaquinDiaz)) | biblioteca de música del editor de video | Dominio público |
+| Música: «Cumpleaños feliz (Capitán Troner)» de Capitán Troner ([fuente](https://archive.org/details/jamendo-161627)) | biblioteca de música del editor de video | CC BY-SA |
+| Música: «Goddess Reprisal» de Le Colibri Necrophile ([fuente](https://archive.org/details/Necktar2017Volume7)) | biblioteca de música del editor de video | CC BY-NC-SA |
+| Música: «Villa Urquiza» de Mister (Ramiro García Morete) ([fuente](https://archive.org/details/ElOlorDeLaSangre)) | biblioteca de música del editor de video | CC BY-NC-SA |
+| Música: «Alaska» de Mister (Ramiro García Morete) ([fuente](https://archive.org/details/ElOlorDeLaSangre)) | biblioteca de música del editor de video | CC BY-NC-SA |
 | Fast Neural Style del zoológico de modelos ONNX (candy, mosaic, pointilism, rain princess, udnie) | estilos de pintura | según el zoológico ONNX (código de PyTorch, BSD) |
 | Cloudflare Workers AI, FLUX.2 [klein] (Black Forest Labs), por internet y con la cuenta del usuario | editar y rellenar con palabras, probador de ropa | según las condiciones de Cloudflare |
 | AI Horde (red de voluntarios), por internet | rellenar lo marcado | servicio gratuito y comunitario |

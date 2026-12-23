@@ -387,8 +387,8 @@ public class MainActivity extends Activity {
         long len = vf.length(); long a = 0, b = len - 1;
         if (rg != null && rg.startsWith("bytes=")) { String[] q = rg.substring(6).split("-", 2); try { if (!q[0].isEmpty()) a = Long.parseLong(q[0].trim()); if (q.length > 1 && !q[1].trim().isEmpty()) b = Math.min(len - 1, Long.parseLong(q[1].trim())); } catch (NumberFormatException e) { a = 0; b = len - 1; } }
         if (a > b || a >= len) { pfd.close(); h.put("Content-Range", "bytes */" + len); return new WebResourceResponse("text/plain", null, 416, "Range Not Satisfiable", h, new ByteArrayInputStream(new byte[0])); }
-        java.io.FileInputStream fin = new java.io.FileInputStream(pfd.getFileDescriptor()); fin.getChannel().position(a); final long n = b - a + 1;
-        InputStream in = new java.io.FilterInputStream(fin) { long left = n;
+        /* el WebView saltea él mismo hasta el byte pedido: se entrega desde el principio y se corta en b (si saltáramos acá, se saltaría dos veces) */ java.io.FileInputStream fin = new java.io.FileInputStream(pfd.getFileDescriptor()); final long n = b - a + 1;
+        final long total = b + 1; InputStream in = new java.io.FilterInputStream(fin) { long left = total;
             @Override public int read() throws IOException { if (left <= 0) return -1; int c = super.read(); if (c >= 0) left--; return c; }
             @Override public int read(byte[] x, int o, int l) throws IOException { if (left <= 0) return -1; int c = super.read(x, o, (int) Math.min(l, left)); if (c > 0) left -= c; return c; }
             @Override public void close() throws IOException { try { super.close(); } finally { pfd.close(); } } };
