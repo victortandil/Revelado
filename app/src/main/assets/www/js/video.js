@@ -72,7 +72,7 @@ const decodeFile = async ab => { const ctx = new OfflineAudioContext(2, 1, SR); 
 
 export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, home, nat, editFrame, openPhoto, bitmap, mark, markInput, S, keep, cancelled
   const root = $('#vid'), cv = $('#vcv'), dock = $('#vdock'), tl = $('#vtl'), track = $('#vtrack'), tlab = $('#vtime'), playB = $('#vplay');
-  const VE = new Engine(cv), G = VE.gl, g = G.g; let n = 0; const ups = [null, null], ovT = new WeakMap(), txC = new Map();
+  let VE = null, G = null, g = null, n = 0; const boot = () => { if (VE) return; VE = new Engine(cv); G = VE.gl; g = G.g; }; // el motor del video se crea recién al abrirlo (ahorra memoria gráfica) const ups = [null, null], ovT = new WeakMap(), txC = new Map();
   let lsel = null, P = null, hist = [], sel = 0, tab = 'Cortar', t = 0, playing = false, raf = 0, pmode = null, drag = null, lastNow = 0, music = null, scrollLock = 0, rid = 0, actx = null, vsrc = [], lib = null;
   const fresh = () => ({ clips: [], fmt: 'orig', z: 1, cx: .5, cy: .5, rot: 0, flip: false, kb: true, layers: [], subs: [], sub: { mode: 'linea', st: 'clasico', y: .84, size: .055 }, voices: [], fi: 0, fo: 0, music: null });
   const copy = p => ({ ...p, clips: p.clips.map(c => ({ ...c, tr: c.tr && { ...c.tr } })), layers: p.layers.map(l => ({ ...l })), subs: p.subs.map(x => ({ ...x })), sub: { ...p.sub }, voices: p.voices.map(v => ({ ...v })), music: p.music && { ...p.music } });
@@ -451,7 +451,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   }
   async function useTpl(T, given) {
     const L = given || await D.nat.pickImages(T.max || 20); if (!L.length) return; if (T.min && L.length < T.min) return D.toast(`Esta plantilla usa ${T.min} fotos`);
-    let ok = false;
+    let ok = false; boot();
     await D.busy(async () => {
       P = fresh(); hist = []; sel = 0; t = 0; tab = 'Texto'; if (music) { music.pause(); music = null; } const out = await addItems(L.map(x => ({ video: false, x })), 0, true); if (!out) throw new Error('no se pudieron leer las fotos');
       P.fmt = T.fmt; let beat = .5;
@@ -482,15 +482,15 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   }
 
   // ---------- pantalla ----------
-  function show() { root.hidden = false; $('#home').hidden = true; $('#ed').hidden = true; if (P && P.clips.length) { ui(); requestAnimationFrame(() => seek(t)); } }
+  function show() { boot(); root.hidden = false; $('#home').hidden = true; $('#ed').hidden = true; if (P && P.clips.length) { ui(); requestAnimationFrame(() => seek(t)); } }
   function hide() { if (playing) pause(); root.hidden = true; }
-  async function start(items) { P = fresh(); hist = []; sel = 0; t = 0; tab = 'Cortar'; $('#vundo').disabled = true; if (music) { music.pause(); music = null; } root.hidden = false; $('#home').hidden = true; dock.replaceChildren(); track.replaceChildren(); const ok = await addItems(items, 0); hist = []; $('#vundo').disabled = true; if (!ok) { root.hidden = true; D.home(); return; } show(); seek(0); }
+  async function start(items) { boot(); P = fresh(); hist = []; sel = 0; t = 0; tab = 'Cortar'; $('#vundo').disabled = true; if (music) { music.pause(); music = null; } root.hidden = false; $('#home').hidden = true; dock.replaceChildren(); track.replaceChildren(); const ok = await addItems(items, 0); hist = []; $('#vundo').disabled = true; if (!ok) { root.hidden = true; D.home(); return; } show(); seek(0); }
   async function begin() {
     const go = async kind => { D.closeSheet(); if (kind === 'v') { const x = await D.nat.pickVideo(); if (x) start([{ video: true, x }]); } else { const L = await D.nat.pickImages(30); if (L.length) start(L.map(x => ({ video: false, x }))); } };
     D.sheet('Video', h('div', {}, P && P.clips.length ? D.row('🎞️', 'Seguir con el anterior', `${P.clips.length} clips · ${fmtT(total())}`, () => { D.closeSheet(); show(); }) : null, D.row('✨', 'Plantillas', 'Elegís fotos y se arma solo, con música', () => { D.closeSheet(); tplSheet(); }), D.row('🎬', 'Editar un video', 'Cortar, unir, transiciones, textos, música', () => go('v')), D.row('🖼️', 'Video con fotos', 'Elegís fotos y lo armás a tu gusto', () => go('p'))));
   }
   $('#vback').innerHTML = icon('arrow-left'); $('#vback').onclick = () => api.back(); $('#vundo').innerHTML = icon('undo-2'); $('#vundo').onclick = () => { if (!hist.length) return; P = hist.pop(); $('#vundo').disabled = !hist.length; sel = clamp(sel, 0, P.clips.length - 1); ui(); seek(Math.min(t, total())); }; $('#vok').onclick = saveSheet; playB.innerHTML = icon('play');
   addEventListener('resize', () => { if (!root.hidden) draw(); });
-  const api = { open: begin, openWith: lines => start(lines.map(u => ({ video: u.includes('#video'), x: u.includes('#video') ? { url: u } : null, url: u }))).catch(e => D.toast(e.message)), start, show, hide, get shown() { return !root.hidden; }, back() { if (pmode === 'zone') { pmode = null; ui(); return; } hide(); D.home(); }, get P() { return P; }, seek, get t() { return t; }, draw, encode: q => encodeVideo(q), frameCanvas, track: trackFaces, walk, pause, play, useTpl, autoSubs, mix: mixAudio, get tab() { return tab; }, set tab(x) { tab = x; ui(); }, VE };
+  const api = { open: begin, openWith: lines => start(lines.map(u => ({ video: u.includes('#video'), x: u.includes('#video') ? { url: u } : null, url: u }))).catch(e => D.toast(e.message)), start, show, hide, get shown() { return !root.hidden; }, back() { if (pmode === 'zone') { pmode = null; ui(); return; } hide(); D.home(); }, get P() { return P; }, seek, get t() { return t; }, draw, encode: q => encodeVideo(q), frameCanvas, track: trackFaces, walk, pause, play, useTpl, autoSubs, mix: mixAudio, get tab() { return tab; }, set tab(x) { tab = x; ui(); }, get VE() { return VE; } };
   return api;
 }
