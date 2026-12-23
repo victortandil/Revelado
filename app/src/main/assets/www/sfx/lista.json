@@ -484,5 +484,95 @@
 "l": "CC0",
 "u": "https://opengameart.org/content/interface-sounds",
 "d": 0.61
+},
+{
+"f": "sirenas-y-bocinas-storm-siren.m4a",
+"n": "Tormenta con sirena",
+"c": "Sirenas y bocinas",
+"a": "TinyWorlds",
+"l": "CC0",
+"u": "https://opengameart.org/content/storm-siren",
+"d": 25.0
+},
+{
+"f": "sirenas-y-bocinas-sirens-and-alarm-noise.m4a",
+"n": "Sirenas y alarma",
+"c": "Sirenas y bocinas",
+"a": "aquinn",
+"l": "CC0",
+"u": "https://opengameart.org/content/sirens-and-alarm-noise",
+"d": 25.0
+},
+{
+"f": "publico-applause-in-a-large-hall-or-church.m4a",
+"n": "Aplausos en un salón",
+"c": "Público",
+"a": "eXpl0it3r",
+"l": "CC0",
+"u": "https://opengameart.org/content/applause-in-a-large-hall-or-church",
+"d": 25.0
+},
+{
+"f": "publico-fireworks-with-applause-happy-people.m4a",
+"n": "Fuegos artificiales y aplausos",
+"c": "Público",
+"a": "Almitory",
+"l": "CC0",
+"u": "https://opengameart.org/content/fireworks-with-applause-happy-people",
+"d": 25.0
+},
+{
+"f": "risas-evil-laugh.m4a",
+"n": "Risa malvada",
+"c": "Risas",
+"a": "AntumDeluge",
+"l": "CC0",
+"u": "https://opengameart.org/content/evil-laugh",
+"d": 2.54
+},
+{
+"f": "risas-sinister-laugh.m4a",
+"n": "Risa siniestra",
+"c": "Risas",
+"a": "WeaponGuy",
+"l": "CC0",
+"u": "https://opengameart.org/content/sinister-laugh",
+"d": 2.18
+},
+{
+"f": "risas-evil-cyber-laugh.m4a",
+"n": "Risa de robot malvado",
+"c": "Risas",
+"a": "AppPro",
+"l": "CC0",
+"u": "https://opengameart.org/content/evil-cyber-laugh",
+"d": 2.77
+},
+{
+"f": "risas-ghostly-cackle-laugh-1.m4a",
+"n": "Carcajada de fantasma",
+"c": "Risas",
+"a": "Nocturnal_Vanguard",
+"l": "CC0",
+"u": "https://opengameart.org/content/ghostly-cackle-laugh-1",
+"d": 3.8
+},
+{
+"f": "risas-evil-cackle-laugh-2.m4a",
+"n": "Carcajada malvada 2",
+"c": "Risas",
+"a": "Nocturnal_Vanguard",
+"l": "CC0",
+"u": "https://opengameart.org/content/evil-cackle-laugh-2",
+"d": 2.63
+},
+{
+"f": "risas-evil-cackle-laugh-1.m4a",
+"n": "Carcajada malvada",
+"c": "Risas",
+"a": "Nocturnal_Vanguard",
+"l": "CC0",
+"u": "https://opengameart.org/content/evil-cackle-laugh-1",
+"d": 9.1
 }
 ]

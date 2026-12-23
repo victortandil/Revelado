@@ -147,6 +147,16 @@ La firma sale de dos secretos del repositorio: `ANDROID_KEYSTORE_BASE64` y `ANDR
 | Sonido: «Error suave 2» de Kenney ([fuente](https://opengameart.org/content/interface-sounds)) | efectos de sonido del editor de video | CC0 |
 | Sonido: «Interruptor» de Kenney ([fuente](https://opengameart.org/content/interface-sounds)) | efectos de sonido del editor de video | CC0 |
 | Sonido: «Interruptor 2» de Kenney ([fuente](https://opengameart.org/content/interface-sounds)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Tormenta con sirena» de TinyWorlds ([fuente](https://opengameart.org/content/storm-siren)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Sirenas y alarma» de aquinn ([fuente](https://opengameart.org/content/sirens-and-alarm-noise)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Aplausos en un salón» de eXpl0it3r ([fuente](https://opengameart.org/content/applause-in-a-large-hall-or-church)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Fuegos artificiales y aplausos» de Almitory ([fuente](https://opengameart.org/content/fireworks-with-applause-happy-people)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Risa malvada» de AntumDeluge ([fuente](https://opengameart.org/content/evil-laugh)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Risa siniestra» de WeaponGuy ([fuente](https://opengameart.org/content/sinister-laugh)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Risa de robot malvado» de AppPro ([fuente](https://opengameart.org/content/evil-cyber-laugh)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Carcajada de fantasma» de Nocturnal_Vanguard ([fuente](https://opengameart.org/content/ghostly-cackle-laugh-1)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Carcajada malvada 2» de Nocturnal_Vanguard ([fuente](https://opengameart.org/content/evil-cackle-laugh-2)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Carcajada malvada» de Nocturnal_Vanguard ([fuente](https://opengameart.org/content/evil-cackle-laugh-1)) | efectos de sonido del editor de video | CC0 |
 | Sonidos de juego (moneda, salto, poder, boing, láser…) | generados por código para Revelado | propios |
 | Fast Neural Style del zoológico de modelos ONNX (candy, mosaic, pointilism, rain princess, udnie) | estilos de pintura | según el zoológico ONNX (código de PyTorch, BSD) |
 | Cloudflare Workers AI, FLUX.2 [klein] (Black Forest Labs), por internet y con la cuenta del usuario | editar y rellenar con palabras, probador de ropa | según las condiciones de Cloudflare |

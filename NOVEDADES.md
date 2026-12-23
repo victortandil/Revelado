@@ -1,3 +1,10 @@
+**Novedades 1.16.0**
+- Video o foto encima: un video o una foto (un logo PNG queda sin fondo) arriba del video, con tamaño, lugar, giro, opacidad, entrada, salida y movimiento. Está en Texto › Video o foto encima
+- Collage de video: las formas se ven dibujadas, y con dos toques en un recuadro se ve entero o lo llena
+- Música, voces y sonidos: entran y se van de a poco (se ajusta en su capa o en Sonido)
+- Los efectos de sonido se suman a la música sin bajarla; cada uno con su volumen
+- 10 sonidos más: sirenas, aplausos y risas
+
 **Novedades 1.15.0**
 - Collage de video: recuadros con videos y fotos que se ven a la vez (10 formas, separación, esquinas redondeadas, fondo, zoom y encuadre por recuadro, elegir cuál suena). Se puede usar solo o como un clip más del video
 - Plantillas con fotos y videos, y eligiendo cuánto tiene que durar (15 s a 2 min, o lo que dura la canción)
