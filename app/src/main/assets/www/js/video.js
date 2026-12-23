@@ -150,7 +150,8 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
       if (sb) { const ws = wordTimes(sb); let it = sb, hl = -1, wi = ws.findIndex(w => tt < w.t1); if (wi < 0) wi = ws.length - 1; const g0 = Math.floor(wi / 3) * 3; if (P.sub.mode === 'karaoke') hl = wi; else if (P.sub.mode === 'palabras') it = { ...sb, s: ws.slice(g0, g0 + 3).map(w => w.s).join(' ') }; const x = txTex(it, W, H, hl, true), pop = P.sub.mode === 'palabras' ? 1 + .08 * Math.max(0, 1 - (tt - (ws[g0] || sb).t0) * 8) : 1; a = drawItem(a, W, H, x.tex, x.w, x.h, .5 * W, P.sub.y * H, x.w / 2, x.h / 2, { dx: 0, dy: 0, s: pop, r: 0, k: 1, rev: 1 }); }
       if (o.mark) a = pass(a, W, H, 'vover', { uO: ovTex(o.mark), uK: 1 });
     }
-    const k = o.fade === false ? 1 : fadeK(tt); if (k < 1) a = pass(a, W, H, 'vfade', { uK: k });
+    if (o.fade !== false) { const Lf = locate(tt); if (Lf) { const c = Lf.c, d = clen(c); let kc = 1; if (c.fi > 0) kc = Math.min(kc, Lf.lt / c.fi); if (c.fo > 0) kc = Math.min(kc, (d - Lf.lt) / c.fo); kc = clamp(kc, 0, 1); if (kc < 1) a = pass(a, W, H, 'vfade', { uK: kc, uC: c.fcol === 'w' ? [1, 1, 1] : [0, 0, 0] }); } }
+    const k = o.fade === false ? 1 : fadeK(tt); if (k < 1) a = pass(a, W, H, 'vfade', { uK: k, uC: P.fcol === 'w' ? [1, 1, 1] : [0, 0, 0] });
     return a;
   }
   const toCanvas = (a, W, H) => { if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; fitCv(); } G.draw(VE.P('copy'), null, { uSrc: a, uRegion: [0, 0, 1, 1] }); };
@@ -313,7 +314,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     const c = cur(), key = (c && c.th) || 'x'; if (moCache.key === key) return moCache.urls;
     const im = await new Promise(r => { if (!c || !c.th) return r(null); const q = new Image(); q.onload = () => r(q); q.onerror = () => r(null); q.src = c.th; }), w = 132, hh = 88;
     const cv0 = h('canvas', { width: w, height: hh }), x0 = cv0.getContext('2d'); x0.fillStyle = '#4f74d0'; x0.fillRect(0, 0, w, hh); if (im) { const k = Math.max(w / im.width, hh / im.height); x0.drawImage(im, (w - im.width * k) / 2, (hh - im.height * k) / 2, im.width * k, im.height * k); }
-    const ta = G.tex(w, hh, cv0), out = G.tmp(w, hh), cc = h('canvas', { width: w, height: hh }), cx = cc.getContext('2d'), urls = [], PK = [.05, .05, .5, .5, .1, .05, .9, .5, .5, .1, .17, .12, .5, .5, .1, .1, .5, .5];
+    const ta = G.tex(w, hh, cv0), out = G.tmp(w, hh), cc = h('canvas', { width: w, height: hh }), cx = cc.getContext('2d'), urls = [], PK = [.05, .05, .5, .5, .1, .05, .9, .5, .5, .1, .17, .12, .5, .5, .1, .1, .5, .5, .5, .5, .5, .5, .25, .5, .5, .5, .5];
     for (let k = 0; k < MOM.length; k++) { G.draw(VE.P('vmom'), out, { uSrc: ta, uE: k, uP: PK[k], uF: 1, uT: .4, uAsp: w / hh }); cx.putImageData(new ImageData(new Uint8ClampedArray(G.read(out).buffer), w, hh), 0, 0); urls.push(cc.toDataURL('image/jpeg', .82)); }
     G.del(ta); G.rel(out); moCache = { key, urls }; return urls;
   }
@@ -347,6 +348,11 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   };
   const TABS = {
     Collage: collageTab,
+    Fundidos: () => { const c = cur(); if (!c) return []; const D2 = Math.max(1, Math.round(clen(c) * 10)), v = { fi: Math.round((P.fi || 0) * 10), fo: Math.round((P.fo || 0) * 10), ci: Math.round((c.fi || 0) * 10), co: Math.round((c.fo || 0) * 10) }, i = P.clips.indexOf(c);
+      return [note('Todo el video: aparece desde un color y termina yéndose a ese color.'), params([['fi', 'Al empezar (décimas de s)', 0, 50, 0], ['fo', 'Al terminar (décimas de s)', 0, 50, 0]], v, (k, x) => { P[k] = x / 10; seek(k === 'fi' ? 0 : total() - .05); }, () => snap()),
+        chips([['A negro', 'b'], ['A blanco', 'w']], P.fcol || 'b', x => { snap(); P.fcol = x; draw(); }),
+        note(`Solo el clip ${i + 1}: aparece y se va de a poco, sin tocar a los demás.`), params([['ci', 'Al empezar el clip (décimas)', 0, D2, 0], ['co', 'Al terminar el clip (décimas)', 0, D2, 0]], v, (k, x) => { if (k === 'ci') { c.fi = x / 10; seek(startOf(i) + .01); } else { c.fo = x / 10; seek(startOf(i) + clen(c) - .05); } }, () => snap()),
+        chips([['A negro', 'b'], ['A blanco', 'w']], c.fcol || 'b', x => { snap(); c.fcol = x; draw(); }), note('Para pasar de un clip a otro de otras formas, usá Transición. Para un destello o fundido en un momento, Efectos › Efectos de momento.')]; },
     Capa: capa,
     Cortar: () => { const c = cur(); if (!c) return [note('Agregá un video o fotos')]; const i = P.clips.indexOf(c), dur = c.k === 'v' ? (c.src.meta.dur || c.src.el.duration) : 0;
       const box = c.k === 'v' ? params([['a', 'Empieza', 0, Math.round(dur * 10), 0], ['b', 'Termina', 0, Math.round(dur * 10), Math.round(dur * 10)]], { a: Math.round(c.a * 10), b: Math.round(c.b * 10) }, (k, v) => { if (k === 'a') c.a = Math.min(v / 10, c.b - .2); else c.b = Math.max(v / 10, c.a + .2); drawTrack(); showTime(); const s = startOf(i); seek(k === 'a' ? s + .001 : s + clen(c) - .02); }, () => snap()) : params([['d', 'Duración', 5, 150, 30]], { d: Math.round(c.d * 10) }, (k, v) => { c.d = v / 10; re(); }, () => snap());
@@ -394,7 +400,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   };
   function ui() {
     if (!P) return; if (tab === 'Capa' && !lsel) tab = 'Cortar'; if (tab !== 'Tapar' && pmode === 'zone') pmode = null; if (tab === 'Encuadre') pmode = 'pan'; else if (pmode === 'pan') pmode = null;
-    const tb = chips(Object.keys(TABS).filter(k => (k !== 'Capa' || lsel) && (k !== 'Collage' || (cur() && cur().k === 'g'))).map(k => [k, k]), tab, k => { tab = k; if (k !== 'Capa') lsel = null; ui(); });
+    const ORD = ['Capa', 'Collage', 'Cortar', 'Transición', 'Velocidad', 'Fundidos'], tkeys = [...ORD.filter(k => TABS[k]), ...Object.keys(TABS).filter(k => !ORD.includes(k))]; const tb = chips(tkeys.filter(k => (k !== 'Capa' || lsel) && (k !== 'Collage' || (cur() && cur().k === 'g'))).map(k => [k, k]), tab, k => { tab = k; if (k !== 'Capa') lsel = null; ui(); });
     dock.replaceChildren(h('div.tabs', {}, tb), h('div.cb', {}, ...TABS[tab]().filter(Boolean))); drawTrack(); showTime();
     const o = tb.querySelector('.on'); if (o) tb.scrollLeft = o.offsetLeft - tb.clientWidth / 2 + o.offsetWidth / 2;
   }

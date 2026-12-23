@@ -1,3 +1,8 @@
+**Novedades 1.17.0**
+- Nueva pestaña Fundidos: todo el video o un solo clip aparece y se va de a poco, a negro o a blanco
+- 10 transiciones nuevas (42 en total): reloj, rombo, abrir al medio, abrir de arriba, rayas diagonales, mosaico en escalera, por luces, destello blanco, deslizar en diagonal y latido
+- 9 efectos de momento nuevos (27 en total): fundido a negro, fundido a blanco, pixelar, barrido de movimiento, vuelta completa, caleidoscopio, espejo, arcoíris y luz que pasa
+
 **Novedades 1.16.0**
 - Video o foto encima: un video o una foto (un logo PNG queda sin fondo) arriba del video, con tamaño, lugar, giro, opacidad, entrada, salida y movimiento. Está en Texto › Video o foto encima
 - Collage de video: las formas se ven dibujadas, y con dos toques en un recuadro se ve entero o lo llena
