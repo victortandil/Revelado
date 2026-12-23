@@ -1,0 +1,488 @@
+[
+{
+"f": "gen-moneda.m4a",
+"n": "Moneda",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.42
+},
+{
+"f": "gen-salto.m4a",
+"n": "Salto",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.22
+},
+{
+"f": "gen-salto-musical.m4a",
+"n": "Salto musical",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.27
+},
+{
+"f": "gen-poder.m4a",
+"n": "Poder",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.36
+},
+{
+"f": "gen-vida-extra.m4a",
+"n": "Vida extra",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.72
+},
+{
+"f": "gen-golpe.m4a",
+"n": "Golpe",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.18
+},
+{
+"f": "gen-explosion-8-bits.m4a",
+"n": "Explosión 8 bits",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.9
+},
+{
+"f": "gen-laser.m4a",
+"n": "Láser",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.25
+},
+{
+"f": "gen-boing.m4a",
+"n": "Boing",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.8
+},
+{
+"f": "gen-pop.m4a",
+"n": "Pop",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.06
+},
+{
+"f": "gen-whoosh.m4a",
+"n": "Whoosh",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.55
+},
+{
+"f": "gen-ding.m4a",
+"n": "Ding",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 1.2
+},
+{
+"f": "gen-correcto.m4a",
+"n": "Correcto",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.55
+},
+{
+"f": "gen-error.m4a",
+"n": "Error",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.59
+},
+{
+"f": "gen-fanfarria.m4a",
+"n": "Fanfarria",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.94
+},
+{
+"f": "gen-perdiste.m4a",
+"n": "Perdiste",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 1.45
+},
+{
+"f": "gen-tic-tac.m4a",
+"n": "Tic tac",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 4.0
+},
+{
+"f": "gen-redoble-corto.m4a",
+"n": "Redoble corto",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 1.5
+},
+{
+"f": "gen-burbujas.m4a",
+"n": "Burbujas",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 1.0
+},
+{
+"f": "gen-campanita.m4a",
+"n": "Campanita",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 1.0
+},
+{
+"f": "gen-platillo.m4a",
+"n": "Platillo",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 1.4
+},
+{
+"f": "gen-bombo.m4a",
+"n": "Bombo",
+"c": "Juego (generados)",
+"a": "Revelado",
+"l": "Propio",
+"u": "",
+"d": 0.5
+},
+{
+"f": "juego-sfx-coin-cluster1.m4a",
+"n": "Monedas",
+"c": "Juego",
+"a": "Juhani Junkala",
+"l": "CC0",
+"u": "https://opengameart.org/content/512-sound-effects-8-bit-style",
+"d": 0.69
+},
+{
+"f": "juego-sfx-coin-cluster2.m4a",
+"n": "Monedas 2",
+"c": "Juego",
+"a": "Juhani Junkala",
+"l": "CC0",
+"u": "https://opengameart.org/content/512-sound-effects-8-bit-style",
+"d": 0.41
+},
+{
+"f": "juego-sfx-sounds-powerup1.m4a",
+"n": "Poder 8 bits",
+"c": "Juego",
+"a": "Juhani Junkala",
+"l": "CC0",
+"u": "https://opengameart.org/content/512-sound-effects-8-bit-style",
+"d": 0.84
+},
+{
+"f": "juego-sfx-sounds-powerup10.m4a",
+"n": "Poder corto",
+"c": "Juego",
+"a": "Juhani Junkala",
+"l": "CC0",
+"u": "https://opengameart.org/content/512-sound-effects-8-bit-style",
+"d": 0.25
+},
+{
+"f": "festejo-sfx-sounds-fanfare1.m4a",
+"n": "Fanfarria 8 bits",
+"c": "Festejo",
+"a": "Juhani Junkala",
+"l": "CC0",
+"u": "https://opengameart.org/content/512-sound-effects-8-bit-style",
+"d": 0.52
+},
+{
+"f": "festejo-sfx-sounds-fanfare2.m4a",
+"n": "Fanfarria corta",
+"c": "Festejo",
+"a": "Juhani Junkala",
+"l": "CC0",
+"u": "https://opengameart.org/content/512-sound-effects-8-bit-style",
+"d": 0.28
+},
+{
+"f": "festejo-drum-roll-intro.m4a",
+"n": "Redoble de tambor",
+"c": "Festejo",
+"a": "Iwan Sounds and DIY",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Drum_Roll_Intro.ogg",
+"d": 4.0
+},
+{
+"f": "golpes-y-explosiones-sfx-exp-cluster1.m4a",
+"n": "Explosión",
+"c": "Golpes y explosiones",
+"a": "Juhani Junkala",
+"l": "CC0",
+"u": "https://opengameart.org/content/512-sound-effects-8-bit-style",
+"d": 2.47
+},
+{
+"f": "golpes-y-explosiones-sfx-exp-cluster10.m4a",
+"n": "Explosión 2",
+"c": "Golpes y explosiones",
+"a": "Juhani Junkala",
+"l": "CC0",
+"u": "https://opengameart.org/content/512-sound-effects-8-bit-style",
+"d": 1.86
+},
+{
+"f": "golpes-y-explosiones-glass-breaking-gravity-sound.m4a",
+"n": "Vidrio que se rompe",
+"c": "Golpes y explosiones",
+"a": "Gravity Sound",
+"l": "CC BY",
+"u": "https://commons.wikimedia.org/wiki/File:Glass_breaking_(Gravity_Sound).wav",
+"d": 1.49
+},
+{
+"f": "sirenas-y-bocinas-218318-splicesound-referee-whistle-blow-.m4a",
+"n": "Silbato de árbitro",
+"c": "Sirenas y bocinas",
+"a": "SpliceSound",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:218318_splicesound_referee-whistle-blow-gymnasium.wav",
+"d": 3.3
+},
+{
+"f": "alarmas-sfx-alarm-loop1.m4a",
+"n": "Alarma",
+"c": "Alarmas",
+"a": "Juhani Junkala",
+"l": "CC0",
+"u": "https://opengameart.org/content/512-sound-effects-8-bit-style",
+"d": 0.79
+},
+{
+"f": "alarmas-sfx-alarm-loop2.m4a",
+"n": "Alarma 2",
+"c": "Alarmas",
+"a": "Juhani Junkala",
+"l": "CC0",
+"u": "https://opengameart.org/content/512-sound-effects-8-bit-style",
+"d": 0.81
+},
+{
+"f": "campanas-y-timbres-bicycle-bell-3.m4a",
+"n": "Timbre de bici",
+"c": "Campanas y timbres",
+"a": "Soundscape_Leuphana",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Bicycle-bell-3.wav",
+"d": 0.78
+},
+{
+"f": "campanas-y-timbres-bicycle-bell-2.m4a",
+"n": "Timbre de bici 2",
+"c": "Campanas y timbres",
+"a": "KeyKrusher",
+"l": "CC BY",
+"u": "https://commons.wikimedia.org/wiki/File:Bicycle-bell-2.wav",
+"d": 1.33
+},
+{
+"f": "campanas-y-timbres-bell-ring.m4a",
+"n": "Campana",
+"c": "Campanas y timbres",
+"a": "qubodup",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Bell-ring.flac",
+"d": 2.99
+},
+{
+"f": "campanas-y-timbres-bsumusictech-bike-bell.m4a",
+"n": "Timbre de bici 3",
+"c": "Campanas y timbres",
+"a": "bsumusictech",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Bsumusictech_bike-bell.wav",
+"d": 1.75
+},
+{
+"f": "animales-meow-of-a-pleading-cat.m4a",
+"n": "Gato que pide",
+"c": "Animales",
+"a": "Heismark",
+"l": "Dominio público",
+"u": "https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga",
+"d": 11.6
+},
+{
+"f": "animales-meow-of-a-siamese-cat-freemaster2.m4a",
+"n": "Maullido",
+"c": "Animales",
+"a": "freemaster2",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav",
+"d": 1.52
+},
+{
+"f": "animales-felis-silvestris-catus-meows.m4a",
+"n": "Gatos maullando",
+"c": "Animales",
+"a": "Tobias Puderer",
+"l": "CC BY-SA",
+"u": "https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus_meows.ogg",
+"d": 10.7
+},
+{
+"f": "animales-wiehern.m4a",
+"n": "Relincho",
+"c": "Animales",
+"a": "Hü.",
+"l": "Dominio público",
+"u": "https://commons.wikimedia.org/wiki/File:Wiehern.ogg",
+"d": 2.22
+},
+{
+"f": "animales-birds-singing-in-garden.m4a",
+"n": "Pájaros en el jardín",
+"c": "Animales",
+"a": "ezwa",
+"l": "Dominio público",
+"u": "https://commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg",
+"d": 25.0
+},
+{
+"f": "animales-bird-singing.m4a",
+"n": "Pájaro cantando",
+"c": "Animales",
+"a": "jc",
+"l": "Dominio público",
+"u": "https://commons.wikimedia.org/wiki/File:Bird_singing.ogg",
+"d": 25.0
+},
+{
+"f": "clima-y-ambiente-rain-and-thunder-1.m4a",
+"n": "Lluvia y truenos",
+"c": "Clima y ambiente",
+"a": "ezwa",
+"l": "Dominio público",
+"u": "https://commons.wikimedia.org/wiki/File:Rain_and_thunder_(1).ogg",
+"d": 25.0
+},
+{
+"f": "suspenso-heartbeat-speedsup.m4a",
+"n": "Latidos que se aceleran",
+"c": "Suspenso",
+"a": "Bob Smaude",
+"l": "CC BY",
+"u": "https://commons.wikimedia.org/wiki/File:Heartbeat_speedsup.wav",
+"d": 12.9
+},
+{
+"f": "suspenso-heartbeat-mitral-valve-150-bpm.m4a",
+"n": "Latidos rápidos",
+"c": "Suspenso",
+"a": "ezwa",
+"l": "Dominio público",
+"u": "https://commons.wikimedia.org/wiki/File:Heartbeat_mitral_valve_150_bpm.ogg",
+"d": 11.2
+},
+{
+"f": "interfaz-confirmation-001.m4a",
+"n": "Confirmar",
+"c": "Interfaz",
+"a": "Kenney",
+"l": "CC0",
+"u": "https://opengameart.org/content/interface-sounds",
+"d": 0.29
+},
+{
+"f": "interfaz-confirmation-002.m4a",
+"n": "Confirmar 2",
+"c": "Interfaz",
+"a": "Kenney",
+"l": "CC0",
+"u": "https://opengameart.org/content/interface-sounds",
+"d": 0.54
+},
+{
+"f": "interfaz-error-001.m4a",
+"n": "Error suave",
+"c": "Interfaz",
+"a": "Kenney",
+"l": "CC0",
+"u": "https://opengameart.org/content/interface-sounds",
+"d": 0.16
+},
+{
+"f": "interfaz-error-002.m4a",
+"n": "Error suave 2",
+"c": "Interfaz",
+"a": "Kenney",
+"l": "CC0",
+"u": "https://opengameart.org/content/interface-sounds",
+"d": 0.17
+},
+{
+"f": "interfaz-switch-001.m4a",
+"n": "Interruptor",
+"c": "Interfaz",
+"a": "Kenney",
+"l": "CC0",
+"u": "https://opengameart.org/content/interface-sounds",
+"d": 0.62
+},
+{
+"f": "interfaz-switch-002.m4a",
+"n": "Interruptor 2",
+"c": "Interfaz",
+"a": "Kenney",
+"l": "CC0",
+"u": "https://opengameart.org/content/interface-sounds",
+"d": 0.61
+}
+]

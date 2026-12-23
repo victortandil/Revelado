@@ -115,6 +115,39 @@ La firma sale de dos secretos del repositorio: `ANDROID_KEYSTORE_BASE64` y `ANDR
 | Música: «Goddess Reprisal» de Le Colibri Necrophile ([fuente](https://archive.org/details/Necktar2017Volume7)) | biblioteca de música del editor de video | CC BY-NC-SA |
 | Música: «Villa Urquiza» de Mister (Ramiro García Morete) ([fuente](https://archive.org/details/ElOlorDeLaSangre)) | biblioteca de música del editor de video | CC BY-NC-SA |
 | Música: «Alaska» de Mister (Ramiro García Morete) ([fuente](https://archive.org/details/ElOlorDeLaSangre)) | biblioteca de música del editor de video | CC BY-NC-SA |
+| Sonido: «Monedas» de Juhani Junkala ([fuente](https://opengameart.org/content/512-sound-effects-8-bit-style)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Monedas 2» de Juhani Junkala ([fuente](https://opengameart.org/content/512-sound-effects-8-bit-style)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Poder 8 bits» de Juhani Junkala ([fuente](https://opengameart.org/content/512-sound-effects-8-bit-style)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Poder corto» de Juhani Junkala ([fuente](https://opengameart.org/content/512-sound-effects-8-bit-style)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Fanfarria 8 bits» de Juhani Junkala ([fuente](https://opengameart.org/content/512-sound-effects-8-bit-style)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Fanfarria corta» de Juhani Junkala ([fuente](https://opengameart.org/content/512-sound-effects-8-bit-style)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Redoble de tambor» de Iwan Sounds and DIY ([fuente](https://commons.wikimedia.org/wiki/File:Drum_Roll_Intro.ogg)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Explosión» de Juhani Junkala ([fuente](https://opengameart.org/content/512-sound-effects-8-bit-style)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Explosión 2» de Juhani Junkala ([fuente](https://opengameart.org/content/512-sound-effects-8-bit-style)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Vidrio que se rompe» de Gravity Sound ([fuente](https://commons.wikimedia.org/wiki/File:Glass_breaking_(Gravity_Sound).wav)) | efectos de sonido del editor de video | CC BY |
+| Sonido: «Silbato de árbitro» de SpliceSound ([fuente](https://commons.wikimedia.org/wiki/File:218318_splicesound_referee-whistle-blow-gymnasium.wav)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Alarma» de Juhani Junkala ([fuente](https://opengameart.org/content/512-sound-effects-8-bit-style)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Alarma 2» de Juhani Junkala ([fuente](https://opengameart.org/content/512-sound-effects-8-bit-style)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Timbre de bici» de Soundscape_Leuphana ([fuente](https://commons.wikimedia.org/wiki/File:Bicycle-bell-3.wav)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Timbre de bici 2» de KeyKrusher ([fuente](https://commons.wikimedia.org/wiki/File:Bicycle-bell-2.wav)) | efectos de sonido del editor de video | CC BY |
+| Sonido: «Campana» de qubodup ([fuente](https://commons.wikimedia.org/wiki/File:Bell-ring.flac)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Timbre de bici 3» de bsumusictech ([fuente](https://commons.wikimedia.org/wiki/File:Bsumusictech_bike-bell.wav)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Gato que pide» de Heismark ([fuente](https://commons.wikimedia.org/wiki/File:Meow_of_a_pleading_cat.oga)) | efectos de sonido del editor de video | Dominio público |
+| Sonido: «Maullido» de freemaster2 ([fuente](https://commons.wikimedia.org/wiki/File:Meow_of_a_Siamese_cat_-_freemaster2.wav)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Gatos maullando» de Tobias Puderer ([fuente](https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus_meows.ogg)) | efectos de sonido del editor de video | CC BY-SA |
+| Sonido: «Relincho» de Hü. ([fuente](https://commons.wikimedia.org/wiki/File:Wiehern.ogg)) | efectos de sonido del editor de video | Dominio público |
+| Sonido: «Pájaros en el jardín» de ezwa ([fuente](https://commons.wikimedia.org/wiki/File:Birds_singing_in_garden.ogg)) | efectos de sonido del editor de video | Dominio público |
+| Sonido: «Pájaro cantando» de jc ([fuente](https://commons.wikimedia.org/wiki/File:Bird_singing.ogg)) | efectos de sonido del editor de video | Dominio público |
+| Sonido: «Lluvia y truenos» de ezwa ([fuente](https://commons.wikimedia.org/wiki/File:Rain_and_thunder_(1).ogg)) | efectos de sonido del editor de video | Dominio público |
+| Sonido: «Latidos que se aceleran» de Bob Smaude ([fuente](https://commons.wikimedia.org/wiki/File:Heartbeat_speedsup.wav)) | efectos de sonido del editor de video | CC BY |
+| Sonido: «Latidos rápidos» de ezwa ([fuente](https://commons.wikimedia.org/wiki/File:Heartbeat_mitral_valve_150_bpm.ogg)) | efectos de sonido del editor de video | Dominio público |
+| Sonido: «Confirmar» de Kenney ([fuente](https://opengameart.org/content/interface-sounds)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Confirmar 2» de Kenney ([fuente](https://opengameart.org/content/interface-sounds)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Error suave» de Kenney ([fuente](https://opengameart.org/content/interface-sounds)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Error suave 2» de Kenney ([fuente](https://opengameart.org/content/interface-sounds)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Interruptor» de Kenney ([fuente](https://opengameart.org/content/interface-sounds)) | efectos de sonido del editor de video | CC0 |
+| Sonido: «Interruptor 2» de Kenney ([fuente](https://opengameart.org/content/interface-sounds)) | efectos de sonido del editor de video | CC0 |
+| Sonidos de juego (moneda, salto, poder, boing, láser…) | generados por código para Revelado | propios |
 | Fast Neural Style del zoológico de modelos ONNX (candy, mosaic, pointilism, rain princess, udnie) | estilos de pintura | según el zoológico ONNX (código de PyTorch, BSD) |
 | Cloudflare Workers AI, FLUX.2 [klein] (Black Forest Labs), por internet y con la cuenta del usuario | editar y rellenar con palabras, probador de ropa | según las condiciones de Cloudflare |
 | AI Horde (red de voluntarios), por internet | rellenar lo marcado | servicio gratuito y comunitario |

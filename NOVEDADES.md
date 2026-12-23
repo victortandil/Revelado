@@ -1,3 +1,10 @@
+**Novedades 1.15.0**
+- Collage de video: recuadros con videos y fotos que se ven a la vez (10 formas, separación, esquinas redondeadas, fondo, zoom y encuadre por recuadro, elegir cuál suena). Se puede usar solo o como un clip más del video
+- Plantillas con fotos y videos, y eligiendo cuánto tiene que durar (15 s a 2 min, o lo que dura la canción)
+- Efectos de sonido: 54 sonidos (juego, festejo, golpes y explosiones, sirenas, alarmas, campanas, animales, lluvia, latidos y más). Se ponen donde está la línea blanca
+- Máscara: Separar y rellenar (lo marcado pasa a ser un objeto y el fondo se reconstruye con lo de alrededor) y Rellenar hueco
+- Los paneles ya no aplastan las filas de botones
+
 **Novedades 1.14.8**
 - Máscaras: después de cada cambio la imagen se vuelve a dibujar; si la pantalla quedó negra, la app lo detecta, lo anota en el registro de errores y redibuja sola
 

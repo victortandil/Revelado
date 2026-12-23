@@ -92,3 +92,5 @@ textarea.nt{height:auto;min-height:64px;resize:none;padding:10px 12px;line-heigh
 .vbar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;pointer-events:none}
 .vbar .vh{width:9px;align-self:stretch;background:#ffffff55;flex:none;pointer-events:none}.vbar.on{border-color:#fff;box-shadow:0 0 0 2px var(--ac)}
 .k-text{background:#e0567a}.k-ov{background:#e08a2f}.k-fx{background:#3aa17a}.k-hide{background:#5a6475}.k-mo{background:#c9a227;color:#222}.k-music{background:#2f7ee0}.k-voice{background:#9b4fd0}.k-sub{background:#d8b52a;color:#222}
+/* las filas de botones nunca se aplastan cuando el panel no alcanza: el panel se desplaza */
+#sheet>*,#sheet .hs,#vdock>*,#vdock .hs,.hs{flex-shrink:0}

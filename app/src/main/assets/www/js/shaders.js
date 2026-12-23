@@ -123,6 +123,8 @@ export const ART = {
 export const SH = {
   vwarp: () => HEAD + `uniform sampler2D uSrc;uniform mat3 uA;void main(){vec4 c=texture(uSrc,(uA*vec3(vUv,1)).xy);o=vec4(c.rgb,1.);}`,
   vover: () => HEAD + `uniform sampler2D uSrc,uO;uniform float uK;void main(){vec4 b=texture(uSrc,vUv),a=texture(uO,vUv)*uK;o=vec4(a.rgb+b.rgb*(1.-a.a),1.);}`,
+  vfill: () => HEAD + `uniform vec3 uC;void main(){o=vec4(uC,1.);}`,
+  vcell: () => HEAD + `uniform sampler2D uSrc,uPrev;uniform mat3 uM;uniform vec4 uR;uniform float uRad,uAsp;void main(){vec4 b=texture(uPrev,vUv);vec2 p=(vUv-uR.xy-uR.zw*.5)*vec2(uAsp,1.),hs=uR.zw*.5*vec2(uAsp,1.),q=abs(p)-hs+uRad;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-uRad,m=1.-smoothstep(-.0012,.0012,d);vec4 a=texture(uSrc,(uM*vec3(vUv,1)).xy);o=vec4(mix(b.rgb,a.rgb,m),1.);}`,
   vovera: () => HEAD + `uniform sampler2D uSrc,uO;uniform mat3 uM;uniform float uK,uRev;void main(){vec4 b=texture(uSrc,vUv);vec2 q=(uM*vec3(vUv,1)).xy;vec4 a=vec4(0);if(q.x>=0.&&q.y>=0.&&q.x<=1.&&q.y<=1.)a=texture(uO,q)*uK*(1.-smoothstep(uRev-.015,uRev,q.x));o=vec4(a.rgb+b.rgb*(1.-a.a),1.);}`,
   vtrans: () => HEAD + `uniform sampler2D uA,uB;uniform float uP,uAsp;uniform int uK;
 vec4 A(vec2 q){return (q.x<0.||q.y<0.||q.x>1.||q.y>1.)?vec4(0,0,0,1):texture(uA,q);}
