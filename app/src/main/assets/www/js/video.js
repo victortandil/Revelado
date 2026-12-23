@@ -7,7 +7,7 @@ import { h, clamp, params, seg, chips } from './widgets.js';
 import { icon } from './icons.js';
 import { ai, rest } from './ai.js';
 import { TSTYLES, ANIM_IN, ANIM_OUT, ANIM_LOOP, textCanvas, animAt, wordTimes, fontsReady } from './vtext.js';
-import { TPL, TRANS, beatOf } from './vtpl.js';
+import { TPL, TRANS, MOM, beatOf } from './vtpl.js';
 import { FILTERS } from './presets.js';
 
 const $ = s => document.querySelector(s);
@@ -118,6 +118,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     for (const l of P.layers) { // capas en orden: cada una se dibuja sobre lo de abajo (un filtro afecta a todo lo que tiene debajo)
       if (tt < l.t0 - 1e-3 || tt > l.t1 + 1e-3) continue;
       if (l.k === 'fx') { if (o.fx !== false) a = op1(l.op.kind === 'art' ? { ...l.op, p: { ...l.op.p, t: tt } } : l.op, a, W, H); }
+      else if (l.k === 'mo') { if (o.fx !== false) a = pass(a, W, H, 'vmom', { uE: l.e, uP: Math.min(1, Math.max(0, (tt - l.t0) / Math.max(.05, l.t1 - l.t0))), uF: l.f ?? .8, uT: tt, uAsp: W / H }); }
       else if (l.k === 'hide') { if (o.hides !== false) { const r = zoneBoxes(l, tt); if (r.length) a = op1({ kind: 'privado', p: { r: r.slice(0, 16), mode: l.mode, px: .006 + l.f * .03, blur: .004 + l.f * .02 } }, a, W, H); } }
       else if (o.ov !== false && l.k === 'ov') { const an = animAt(l, tt), [px, py] = l.piv || [.5, .5]; a = drawItem(a, W, H, ovTex(l), W, H, px * W, py * H, px * W, py * H, an); }
       else if (o.ov !== false && l.k === 'text') { const x = txTex(l, W, H, -1), an = animAt(l, tt); a = drawItem(a, W, H, x.tex, x.w, x.h, l.x * W, l.y * H, x.w / 2, x.h / 2, an); }
@@ -175,7 +176,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
 
   // ---------- línea de tiempo ----------
   const rowsEl = h('div', { id: 'vrows' }); tl.prepend(rowsEl); rowsEl.append(track); const above = h('div.vgrp'), below = h('div.vgrp'); rowsEl.prepend(above); rowsEl.append(below);
-  const EMO = { text: '✏️', ov: '🧩', fx: '🎨', hide: '🙈' }, lname = l => l.k === 'text' ? l.s : l.k === 'hide' ? (l.track ? 'Caras' : 'Zona tapada') : l.label;
+  const EMO = { text: '✏️', ov: '🧩', fx: '🎨', hide: '🙈', mo: '⚡' }, lname = l => l.k === 'text' ? l.s : l.k === 'hide' ? (l.track ? 'Caras' : 'Zona tapada') : l.label;
   const place = (el, a, b) => { el.style.left = a * PPS + 'px'; el.style.width = Math.max(8, (b - a) * PPS) + 'px'; };
   function bar(o, label, cls, get, set, onTap, moveOnly) { // barra de una capa: tocar elige, arrastrar mueve, las puntas estiran
     const el = h('div.vbar' + cls, {}, h('i.vh.l'), h('span', { textContent: label }), h('i.vh.r')), [a0, b0] = get(); place(el, a0, b0);
@@ -186,7 +187,11 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   }
   function drawRows() {
     const T = total(), W = T * PPS + 'px', row = (...k) => h('div.vrow', { style: `width:${W}` }, ...k);
-    above.replaceChildren(...[...P.layers].reverse().map(l => row(bar(l, `${EMO[l.k]} ${lname(l)}`, '.k-' + l.k + (lsel === l ? '.on' : ''), () => [l.t0, l.t1], (a, b) => { l.t0 = a; l.t1 = b; }, () => { lsel = l; tab = 'Capa'; seek(Math.max(t, l.t0) > l.t1 ? l.t0 : clamp(t, l.t0, l.t1)); ui(); }))));
+    const mkb = l => bar(l, `${EMO[l.k]} ${lname(l)}`, '.k-' + l.k + (lsel === l ? '.on' : ''), () => [l.t0, l.t1], (a, b) => { l.t0 = a; l.t1 = b; }, () => { lsel = l; tab = 'Capa'; seek(Math.max(t, l.t0) > l.t1 ? l.t0 : clamp(t, l.t0, l.t1)); ui(); });
+    const R1 = []; let last = null; for (const l of [...P.layers].reverse()) { // efectos de momento seguidos y sin pisarse comparten fila
+      if (l.k === 'mo' && last && last.mo.every(m => l.t1 <= m.t0 + 1e-3 || l.t0 >= m.t1 - 1e-3)) { last.mo.push(l); last.el.append(mkb(l)); continue; }
+      const el = row(mkb(l)); R1.push(el); last = l.k === 'mo' ? { mo: [l], el } : null; }
+    above.replaceChildren(...R1);
     const B2 = [];
     if (P.music) { const m = P.music; m.t0 ??= 0; m.t1 ??= T; B2.push(row(bar(m, '🎵 ' + m.name, '.k-music' + (lsel === m ? '.on' : ''), () => [m.t0, Math.min(m.t1, T)], (a, b) => { m.t0 = a; m.t1 = b; }, () => { lsel = m; tab = 'Capa'; ui(); }))); }
     for (const v of P.voices) B2.push(row(bar(v, '🗣 ' + v.s, '.k-voice' + (lsel === v ? '.on' : ''), () => [v.t0, v.t0 + v.buf.duration], (a) => { v.t0 = a; }, () => { lsel = v; tab = 'Capa'; seek(v.t0); ui(); }, true)));
@@ -236,6 +241,15 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
 
   // ---------- miniaturas de las transiciones (con los dos clips de verdad) ----------
   let trCache = { key: null, urls: [] };
+  let moCache = {};
+  async function moPreviews() { // cada efecto de momento sobre el cuadro actual, en su punto más fuerte
+    const c = cur(), key = (c && c.th) || 'x'; if (moCache.key === key) return moCache.urls;
+    const im = await new Promise(r => { if (!c || !c.th) return r(null); const q = new Image(); q.onload = () => r(q); q.onerror = () => r(null); q.src = c.th; }), w = 132, hh = 88;
+    const cv0 = h('canvas', { width: w, height: hh }), x0 = cv0.getContext('2d'); x0.fillStyle = '#4f74d0'; x0.fillRect(0, 0, w, hh); if (im) { const k = Math.max(w / im.width, hh / im.height); x0.drawImage(im, (w - im.width * k) / 2, (hh - im.height * k) / 2, im.width * k, im.height * k); }
+    const ta = G.tex(w, hh, cv0), out = G.tmp(w, hh), cc = h('canvas', { width: w, height: hh }), cx = cc.getContext('2d'), urls = [], PK = [.05, .05, .5, .5, .1, .05, .9, .5, .5, .1, .17, .12, .5, .5, .1, .1, .5, .5];
+    for (let k = 0; k < MOM.length; k++) { G.draw(VE.P('vmom'), out, { uSrc: ta, uE: k, uP: PK[k], uF: 1, uT: .4, uAsp: w / hh }); cx.putImageData(new ImageData(new Uint8ClampedArray(G.read(out).buffer), w, hh), 0, 0); urls.push(cc.toDataURL('image/jpeg', .82)); }
+    G.del(ta); G.rel(out); moCache = { key, urls }; return urls;
+  }
   async function trPreviews(i) {
     const a = P.clips[i - 1], b = P.clips[i], key = (a.th || 'a') + '|' + (b.th || 'b'); if (trCache.key === key) return trCache.urls;
     const load = src => new Promise(r => { if (!src) return r(null); const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
@@ -259,9 +273,9 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     const T = total(), times = () => params([['a', 'Empieza', 0, Math.round(T * 10), 0], ['b', 'Termina', 0, Math.round(T * 10), Math.round(T * 10)]], { a: Math.round(l.t0 * 10), b: Math.round((l.t1 ?? T) * 10) }, (k, x) => { if (k === 'a') l.t0 = Math.min(x / 10, (l.t1 ?? T) - .1); else l.t1 = Math.max(x / 10, l.t0 + .1); drawRows(); draw(); }, () => snap());
     if (l === P.music) { const v = { mv: Math.round(l.vol * 100), mf: Math.round(l.from) }; return [note(`🎵 ${l.name}`), times(), params([['mv', 'Volumen', 0, 100, 80], ['mf', 'Empezar la canción en (s)', 0, Math.max(1, Math.floor(l.dur - 1)), 0]], v, (k, x) => { if (k === 'mv') { l.vol = x / 100; if (music) music.volume = l.vol; } else l.from = x; }, () => snap()), row(B('Quitar música', 'trash-2', () => { snap(); P.music = null; lsel = null; if (music) { music.pause(); music = null; } ui(); }))]; }
     if (P.voices.includes(l)) { const v = { vol: Math.round(l.vol * 100) }; return [note(`🗣 ${l.s}`), params([['vol', 'Volumen', 0, 200, 100]], v, (k, x) => { l.vol = x / 100; }, () => snap()), note('Arrastrá la barra de la voz para moverla en el tiempo.'), row(B('Quitar voz', 'trash-2', () => { snap(); P.voices.splice(P.voices.indexOf(l), 1); lsel = null; ui(); }))]; }
-    const i = P.layers.indexOf(l), kind = { text: 'Texto', ov: 'Stickers y formas', fx: 'Efecto', hide: 'Tapar' }[l.k];
-    const extra = l.k === 'text' ? row(B('Editar texto y animación', 'type', () => textSheet(l), true)) : l.k === 'ov' ? row(B('Animación', 'sparkles', () => ovSheet(l), true)) : l.k === 'fx' ? params([['k', 'Intensidad', 0, 100, 100]], { k: Math.round((l.op.amount ?? 1) * 100) }, (k, x) => { l.op = { ...l.op, amount: x / 100 }; draw(); }, () => snap()) : h('div', {}, chips([['Desenfocar', 0], ['Pixelar', 1], ['Negro', 2]], l.mode, m => { snap(); l.mode = m; draw(); }), params([['f', 'Fuerza', 0, 100, 50]], { f: Math.round(l.f * 100) }, (k, x) => { l.f = x / 100; draw(); }, () => snap()));
-    return [note(`${EMO[l.k]} ${kind}: ${lname(l)} · capa ${i + 1} de ${P.layers.length} (la de más arriba se ve encima${l.k === 'fx' ? '; un efecto cambia todo lo que tiene debajo' : ''})`), times(), extra,
+    const i = P.layers.indexOf(l), kind = { text: 'Texto', ov: 'Stickers y formas', fx: 'Efecto', hide: 'Tapar', mo: 'Efecto de momento' }[l.k];
+    const extra = l.k === 'mo' ? params([['f', 'Fuerza', 5, 100, 80]], { f: Math.round((l.f ?? .8) * 100) }, (k, x) => { l.f = x / 100; draw(); }, () => snap()) : l.k === 'text' ? row(B('Editar texto y animación', 'type', () => textSheet(l), true)) : l.k === 'ov' ? row(B('Animación', 'sparkles', () => ovSheet(l), true)) : l.k === 'fx' ? params([['k', 'Intensidad', 0, 100, 100]], { k: Math.round((l.op.amount ?? 1) * 100) }, (k, x) => { l.op = { ...l.op, amount: x / 100 }; draw(); }, () => snap()) : h('div', {}, chips([['Desenfocar', 0], ['Pixelar', 1], ['Negro', 2]], l.mode, m => { snap(); l.mode = m; draw(); }), params([['f', 'Fuerza', 0, 100, 50]], { f: Math.round(l.f * 100) }, (k, x) => { l.f = x / 100; draw(); }, () => snap()));
+    return [note(`${EMO[l.k]} ${kind}: ${lname(l)} · capa ${i + 1} de ${P.layers.length} (la de más arriba se ve encima${l.k === 'fx' || l.k === 'mo' ? '; un efecto cambia todo lo que tiene debajo' : ''})`), times(), extra,
       row(i < P.layers.length - 1 && B('Subir', 'arrow-up', () => { snap(); P.layers.splice(i, 1); P.layers.splice(i + 1, 0, l); ui(); draw(); }), i > 0 && B('Bajar', 'arrow-down', () => { snap(); P.layers.splice(i, 1); P.layers.splice(i - 1, 0, l); ui(); draw(); }), B('Duplicar', 'copy', () => { snap(); const c2 = { ...l, id: uid() }; P.layers.splice(i + 1, 0, c2); lsel = c2; ui(); draw(); }), B('Borrar', 'trash-2', () => { snap(); delL(l); lsel = null; tab = 'Cortar'; ui(); draw(); }))];
   };
   const TABS = {
@@ -300,7 +314,10 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
           h('div', { style: 'max-height:34vh;overflow:auto' }, ...subs.map(x => h('div.ly', { style: 'gap:6px;padding-left:12px' }, h('button.cp', { textContent: fmtT(x.t0), style: 'min-width:58px', onclick: () => seek(x.t0 + .01) }), h('input.nt', { value: x.s, style: 'flex:1;margin:0;min-width:0', oninput: e => { x.s = e.target.value; x.w = null; draw(); }, onchange: () => snap() }), h('button.ib', { html: icon('trash-2'), 'aria-label': 'Borrar línea', onclick: () => { snap(); P.subs.splice(P.subs.indexOf(x), 1); ui(); draw(); } }))))) : null,
         note(subs.length ? 'Tocá el tiempo para ir a esa línea y corregí el texto escribiendo. Los cambios de estilo valen para todos los subtítulos.' : 'Se escucha el sonido del video sin internet y se escribe lo que se dice, con el tiempo de cada palabra. Tarda más o menos lo mismo que dura el video.')]; },
     Efectos: () => [h('div', {}, LK('fx').length ? LK('fx').map(f => h('div.ly', {}, h('button.nm', { textContent: `🎨 ${f.label} · ${fmtT(f.t0)} a ${fmtT(f.t1)}`, onclick: () => { lsel = f; tab = 'Capa'; ui(); } }), h('button.ib', { html: icon('trash-2'), 'aria-label': 'Quitar ' + f.label, onclick: () => { snap(); delL(f); ui(); draw(); } }))) : note('Todavía no hay efectos.')),
-      row(B('Agregar ajustes, filtros o efectos', 'sliders-horizontal', () => editFrame('fx'), true)), note('Se abre el editor de fotos con este cuadro. Lo que apliques de Ajustes, Filtros y Efectos se usa en todo el video.')],
+      row(B('Agregar ajustes, filtros o efectos', 'sliders-horizontal', () => editFrame('fx'), true)), note('Se abre el editor de fotos con este cuadro. Lo que apliques de Ajustes, Filtros y Efectos se usa en todo el video.'),
+      h('p.ns', { textContent: '⚡ Efectos de momento: tocá uno y se pone donde está la línea blanca', style: 'margin:10px 0 4px' }),
+      (() => { const imgs = MOM.map(() => h('img', { alt: '' })), g2 = h('div.trg', {}, ...MOM.map(([nm, d], k) => h('button.trt', { onclick: () => { snap(); const T = total(), t0 = Math.min(t, Math.max(0, T - .2)); const l = addL({ k: 'mo', e: k, f: .8, label: nm, t0, t1: Math.min(T, t0 + d) }); lsel = l; tab = 'Capa'; ui(); drawRows && drawRows(); seek(t0 + Math.min(.12, d / 3)); } }, imgs[k], h('span', { textContent: nm })))); moPreviews().then(U => U.forEach((u, k) => imgs[k].src = u)).catch(() => {}); return g2; })(),
+      LK('mo').length ? note(`Hay ${LK('mo').length} efectos de momento: tocá su barra ⚡ en la línea de tiempo para moverlos, cambiar su fuerza o borrarlos.`) : null],
     Encuadre: () => { const v = { z: Math.round(P.z * 100) };
       return [chips(Object.keys(FMT).map(k => [k === 'orig' ? 'Original' : k, k]), P.fmt, f => { snap(); P.fmt = f; P.cx = P.cy = .5; re(); }), params([['z', 'Zoom', 100, 300, 100]], v, (k, x) => { P.z = x / 100; draw(); }, () => snap()),
         row(B('Girar', 'rotate-cw', () => { snap(); P.rot = (P.rot + 90) % 360; P.cx = P.cy = .5; re(); }), B('Espejar', 'flip-horizontal-2', () => { snap(); P.flip = !P.flip; draw(); }), B('Centrar', 'scan', () => { snap(); P.cx = P.cy = .5; P.z = 1; ui(); draw(); })), note('Arrastrá la vista previa para mover el encuadre. 9:16 es para historias y reels; 1:1 y 4:5 para publicaciones.')]; },
@@ -470,6 +487,10 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
       P.clips.forEach((c, i) => { c.d = per + (i ? td : 0); if (i) c.tr = { k: T.t[(i - 1) % T.t.length], d: td }; });
       const fx = T.f && filterOp(T.f); if (fx) addL({ k: 'fx', op: fx, label: 'Filtro ' + T.f }); if (T.grain) addL({ k: 'fx', op: { kind: 'adjust', p: { gra: T.grain, vig: .3 } }, label: 'Grano' });
       const Tt = total(); P.fo = Math.min(1, Tt / 6); const S = starts();
+      const mf = T.mf ?? .8, M0 = (e, t0, d, f = mf) => { if (t0 >= Tt - .05) return; addL({ k: 'mo', e, f, label: MOM[e][0], t0: Math.max(0, t0), t1: Math.min(Tt, t0 + d) }); };
+      if (T.cont != null) P.clips.forEach((c, i) => M0(T.cont, S[i], clen(c), mf * .8));
+      if (T.mo) P.clips.forEach((c, i) => { if (i) M0(T.mo[(i - 1) % T.mo.length], S[i] + trd(i) * .85, MOM[T.mo[(i - 1) % T.mo.length]][1]); });
+      if (T.bt != null) { const b0 = P.music ? (beat - P.music.from % beat) % beat : 0; for (let x = b0 + beat; x < Tt - .3; x += beat * (beat < .45 ? 2 : 1)) { if (S.some((s, i) => i && Math.abs(x - (s + trd(i))) < .3)) continue; M0(T.bt, x, Math.min(MOM[T.bt][1], beat * .9), mf * .7); } }
       if (T.labels) T.labels.forEach((s, i) => { if (i < S.length) addL({ k: 'text', s, t0: S[i] + trd(i), t1: S[i] + clen(P.clips[i]), st: T.st, x: .5, y: .12, size: .075, ai: T.ai, ao: 'fade', lp: '' }); });
       if (T.title) addL({ k: 'text', s: T.title, t0: .2, t1: Math.min(Tt, Math.max(2.4, per * 2)), st: T.st, x: .5, y: .45, size: .1, ai: T.ai, ao: 'fade', lp: T.lp || '' });
       if (T.end && Tt > 4) addL({ k: 'text', s: T.end, t0: Tt - Math.min(2.5, per * 2), t1: Tt, st: T.st, x: .5, y: .5, size: .08, ai: 'fade', ao: '', lp: '' });

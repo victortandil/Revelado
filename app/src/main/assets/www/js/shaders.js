@@ -156,7 +156,7 @@ case 19: {float sc=1.+bell*1.2;vec2 q=rot(m,e*6.2832)*sc/vec2(uAsp,1.)+.5;c=mix(
 case 20: c=mix(A(u),B(u),smoothstep(e-.02,e+.02,1.-fract(u.y*8.)));break;
 case 21: c=mix(A(u),B(u),smoothstep(e-.02,e+.02,1.-fract(u.x*8.)));break;
 case 22: {vec2 cl=floor(u*vec2(8.*uAsp,8.));float d=h1(cl)*.5;c=mix(A(u),B(u),smoothstep(d,d+.5,p));break;}
-case 23: c=mix(A(u),B(u),1.-smoothstep(-.02,.02,heart(m/(e*1.6+.001))));break;
+case 23: c=mix(A(u),B(u),1.-smoothstep(-.004,.004,heart(m/(e*5.5+.001)+vec2(0.,.25))*(e*5.5+.001)));break;
 case 24: c=mix(A(u),B(u),step(.5,p))+vec4(vec3(pow(1.-abs(p-.5)*2.,2.)),0);break;
 case 25: {float sl=floor(u.y*14.+floor(p*12.)),o=(h1(vec2(sl,floor(p*20.)))-.5)*.16*bell;vec2 q=u+vec2(o,0);vec4 x=p<.5?A(q):B(q),y=p<.5?A(q+vec2(.012*bell,0)):B(q+vec2(.012*bell,0));c=vec4(y.r,x.g,x.b,1);break;}
 case 26: {vec2 q=u+vec2(sin(u.y*30.+p*20.),cos(u.x*24.+p*16.))*.02*bell;c=mix(A(q),B(q),e);break;}
@@ -168,6 +168,33 @@ case 31: {vec4 x=mix(A(u),B(u),e);float g=bell*smoothstep(1.2,0.,length(u-vec2(.
 default: c=mix(A(u),B(u),e);
 }
 o=vec4(c.rgb,1.);}`,
+  vmom: () => HEAD + `uniform sampler2D uSrc;uniform float uP,uF,uT,uAsp;uniform int uE;
+float hs(float n){return fract(sin(n*91.345)*47453.5453);}
+vec3 S(vec2 q){return texture(uSrc,clamp(q,0.,1.)).rgb;}
+vec2 zm(vec2 u,float k){return (u-.5)/k+.5;}
+vec2 rt(vec2 u,float a){vec2 m=(u-.5)*vec2(uAsp,1.);float c=cos(a),s=sin(a);m=vec2(c*m.x-s*m.y,s*m.x+c*m.y);return m/vec2(uAsp,1.)+.5;}
+void main(){vec2 u=vUv;float p=uP,f=uF,ev=exp(-p*5.),pk=sin(3.14159*clamp(p,0.,1.));vec3 c;
+switch(uE){
+case 0: c=mix(S(u),vec3(1),pow(1.-p,1.5)*f);break;
+case 1: {vec3 h=.5+.5*cos(6.2832*(uT*.7+vec3(0.,.33,.67)));c=S(u)+h*ev*f*.9;}break;
+case 2: {float b=floor(u.y*18.+floor(uT*20.)*7.),r=hs(b),k=f*pk*step(.55,r);vec2 q=u+vec2((hs(b+3.)-.5)*.18*k,0.);float sp=.02*f*pk;c=vec3(S(q+vec2(sp,0.)).r,S(q).g,S(q-vec2(sp,0.)).b);if(hs(b+9.)>.93&&k>0.)c=1.-c;}break;
+case 3: {float sp=.025*f*pk;c=vec3(S(u+vec2(sp,sp*.3)).r,S(u).g,S(u-vec2(sp,sp*.3)).b);}break;
+case 4: {float a=f*ev*.035;vec2 o=vec2(hs(floor(uT*30.))-.5,hs(floor(uT*30.)+1.)-.5)*2.*a;c=S(zm(u,1.+a*1.5)+o);}break;
+case 5: c=S(zm(u,1.+.22*f*ev));break;
+case 6: c=S(zm(u,1.+.18*f*p));break;
+case 7: {float r=.012*f*pk;vec3 a=vec3(0);for(int i=-3;i<=3;i++)for(int j=-3;j<=3;j++)a+=S(u+vec2(i,j)*r/3.*vec2(1.,uAsp));c=a/49.;}break;
+case 8: c=S(u+vec2(sin(u.y*28.+uT*9.),cos(u.x*22.+uT*7.))*.012*f*pk);break;
+case 9: c=S(u)*(mod(floor(uT*12.),2.)<1.?1.+.9*f:max(0.,1.-.8*f));break;
+case 10: c=S(zm(u,1.+.12*f*abs(sin(p*3.14159*3.))*(1.-p)));break;
+case 11: c=S(zm(rt(u,.12*f*sin(p*3.14159*4.)*(1.-p)),1.+.08*f));break;
+case 12: {vec2 m=(u-.5)*vec2(uAsp,1.);float b=.5+.5*sin(uT*7.);c=S(zm(u,1.+.04*f*b))*(1.-f*.6*b*smoothstep(.25,.75,length(m)));}break;
+case 13: {float l=.5+.5*sin(u.y*700.),j=(hs(floor(u.y*60.)+floor(uT*24.))-.5)*.012*f;vec3 a=vec3(S(u+vec2(j+.004*f,0.)).r,S(u+vec2(j,0.)).g,S(u+vec2(j-.004*f,0.)).b);c=a*(1.-.25*f*l)+.04*f*hs(u.x*999.+u.y*77.+uT);}break;
+case 14: {vec3 a=S(u);c=mix(a,1.-a,f*step(p,.25));}break;
+case 15: {vec3 a=S(u);float g=dot(a,vec3(.3,.59,.11));c=mix(a,vec3(g)*(1.+.4*ev),f*(1.-p));}break;
+case 16: {vec2 q=fract((u-.5)*(1.+f*pk)+.5);c=S(mix(u,q,f*pk));}break;
+case 17: {vec2 m=(u-.5)*vec2(uAsp,1.);float r=length(m),a=atan(m.y,m.x)+f*pk*1.6*(.6-r)*step(r,.6);c=S(vec2(cos(a),sin(a))*r/vec2(uAsp,1.)+.5);}break;
+default: c=S(u);}
+o=vec4(clamp(c,0.,1.),1.);}`,
   vfade: () => HEAD + `uniform sampler2D uSrc;uniform float uK;void main(){vec4 c=texture(uSrc,vUv);o=vec4(c.rgb*uK,1.);}`,
   copy: () => HEAD + `uniform sampler2D uSrc;uniform float uLod;uniform vec4 uRegion;uniform int uUn;void main(){vec4 c=textureLod(uSrc,uRegion.xy+vUv*uRegion.zw,uLod);if(uUn>0&&c.a>0.)c.rgb/=c.a;o=c;}`,
   region: () => HEAD + `uniform sampler2D uSrc;uniform vec4 uRegion;void main(){vec2 u=uRegion.xy+vUv*uRegion.zw;o=texture(uSrc,u);if(u.x<0.||u.y<0.||u.x>1.||u.y>1.)o=vec4(0);}`,
