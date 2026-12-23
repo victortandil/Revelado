@@ -343,7 +343,7 @@ public class MainActivity extends Activity {
     // Video por partes: el reproductor y el lector de MP4 piden rangos de bytes (no se carga el archivo entero).
     private WebResourceResponse ranged(Uri m, WebResourceRequest r, Map<String, String> h) throws IOException {
         String rg = r.getRequestHeaders().get("Range"); if (rg == null) rg = r.getRequestHeaders().get("range");
-        final android.os.ParcelFileDescriptor pfd = getContentResolver().openFileDescriptor(m, "r"); if (pfd == null) throw new IOException("sin archivo");
+        /* el WebView ya recorta solo los pedidos con Range sobre lo que devolvemos: si además lo recortamos acá, se saltea dos veces y llegan bytes equivocados. Se entrega el archivo entero y el WebView hace el salto */ rg = null; final android.os.ParcelFileDescriptor pfd = getContentResolver().openFileDescriptor(m, "r"); if (pfd == null) throw new IOException("sin archivo");
         long len = pfd.getStatSize(); long a = 0, b = len - 1;
         if (rg != null && rg.startsWith("bytes=")) { String[] q = rg.substring(6).split("-", 2); try { if (!q[0].isEmpty()) a = Long.parseLong(q[0].trim()); if (q.length > 1 && !q[1].trim().isEmpty()) b = Math.min(len - 1, Long.parseLong(q[1].trim())); } catch (NumberFormatException e) { a = 0; b = len - 1; } }
         if (a > b || a >= len) { pfd.close(); h.put("Content-Range", "bytes */" + len); return new WebResourceResponse("text/plain", null, 416, "Range Not Satisfiable", h, new ByteArrayInputStream(new byte[0])); }

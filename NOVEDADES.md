@@ -1,3 +1,7 @@
+**Novedades 1.13.2**
+- Videos: se corrigió la lectura del archivo (el teléfono salteaba dos veces el mismo tramo y llegaban datos equivocados). Abre más rápido y sin leer el video entero
+- Íconos que faltaban en el editor de video
+
 **Novedades 1.13.1**
 - Abrir un video desde Compartir de la galería ahora lo reconoce como video aunque la galería no diga el tipo
 - Si el teléfono no deja leer el video por partes, Revelado lo lee entero y sigue

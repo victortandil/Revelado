@@ -210,7 +210,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     let read, size, vurl;
     if (x instanceof Blob) { read = blobReader(x); size = x.size; vurl = URL.createObjectURL(x); }
     else { const u = x.url.replace(/#.*$/, ''); size = +(await (await fetch(u + '?size')).text()); if (!(size > 0)) throw new Error('No se pudo leer el video'); read = urlReader(u); vurl = u + '?vid'; }
-    let meta; try { meta = await readMp4(read, size); } catch (e) {
+    let meta; try { if (!(x instanceof Blob)) { const h0 = await read(0, 16), h1 = await read(4, 12); if (h1.length !== 8 || h1.some((v, i) => v !== h0[4 + i])) throw new Error('lectura por partes desalineada'); } meta = await readMp4(read, size); } catch (e) {
       if (x instanceof Blob) throw e;
       /* si el teléfono no respeta la lectura por partes, se lee el archivo entero una vez */
       const h = await read(0, 16).catch(() => new Uint8Array(0)); console.warn('video: lectura por partes falló', size, [...h].map(v => v.toString(16).padStart(2, '0')).join(' '), e.message);
