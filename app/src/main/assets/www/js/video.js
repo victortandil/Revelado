@@ -481,17 +481,29 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   function tplSheet() {
     D.sheet('Plantillas', h('div', {}, ...TPL.map(T => D.row(T.em, T.n, T.d + (T.min === 2 && T.max === 2 ? ' · 2 fotos' : ''), () => { D.closeSheet(); useTpl(T); }))), note('Elegís tus fotos y se arma solo con música, transiciones, títulos y color. Después podés cambiar todo.'));
   }
-  async function useTpl(T, given) {
-    const L = given || await D.nat.pickImages(T.max || 20); if (!L.length) return; if (T.min && L.length < T.min) return D.toast(`Esta plantilla usa ${T.min} fotos`);
+  function durSheet(n) { // cuánto tiene que durar el video armado con la plantilla
+    return new Promise(res => { let done = false; const fin = v => { if (done) return; done = true; D.closeSheet(); res(v); };
+      const opts = [['Automático', null], ['15 s', 15], ['30 s', 30], ['45 s', 45], ['1 min', 60], ['1 min 30 s', 90], ['2 min', 120], ['Lo que dura la canción', 'song']];
+      D.sheet('¿Cuánto tiene que durar?', h('div', {}, note(`${n} ${n === 1 ? 'foto o video' : 'fotos o videos'}. Cada uno dura lo mismo y los cortes van al ritmo de la música. Un video más corto que su parte se usa entero.`), h('div', { style: 'display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px' }, ...opts.map(([t2, v]) => h('button.cp', { textContent: t2, onclick: () => fin(v) })))), h('div.act', {}, D.bt('Cancelar', () => fin(undefined))));
+      setTimeout(() => { const sc = document.getElementById('scrim'); if (sc) sc.addEventListener('click', () => fin(undefined), { once: true }); }, 50);
+    });
+  }
+  async function useTpl(T, given) { let goal2 = null;
+    const L = given ? given.map(x => ({ video: false, x })) : await D.nat.pickMedia(T.max || 30); if (!L.length) return; if (T.min && L.length < T.min) return D.toast(`Esta plantilla usa ${T.min} fotos o videos`);
+    const goal = given ? null : await durSheet(L.length); if (goal === undefined) return;
     let ok = false; boot();
     await D.busy(async () => {
-      P = fresh(); hist = []; sel = 0; t = 0; tab = 'Texto'; if (music) { music.pause(); music = null; } const out = await addItems(L.map(x => ({ video: false, x })), 0, true); if (!out) throw new Error('no se pudieron leer las fotos');
+      P = fresh(); hist = []; sel = 0; t = 0; tab = 'Texto'; if (music) { music.pause(); music = null; } const out = await addItems(L.map(it => it.video ? { video: true, x: it.x || { url: it.url } } : { video: false, x: it.x, url: it.url }), 0, true); if (!out) throw new Error('no se pudieron leer las fotos');
       P.fmt = T.fmt; let beat = .5;
       if (!lib) lib = await fetch('m/lista.json').then(r => r.ok ? r.json() : []).catch(() => []);
       const pool = lib.filter(q => q.m === T.m), tr0 = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
       if (tr0) { const buf = await decodeFile(await (await fetch('m/' + tr0.f)).arrayBuffer()), b0 = beatOf(buf); beat = b0.beat; P.music = { buf, name: tr0.n, vol: .8, from: b0.off, dur: buf.duration }; music = new Audio('m/' + tr0.f); music.preload = 'auto'; }
-      let k = Math.max(1, T.b); while (beat * k < (T.b === 1 ? .45 : 1.6)) k *= 2; const per = beat * k, td = Math.min(T.tr, per * .45);
-      P.clips.forEach((c, i) => { c.d = per + (i ? td : 0); if (i) c.tr = { k: T.t[(i - 1) % T.t.length], d: td }; });
+      const n = P.clips.length; let k;
+      if (goal === 'song' && P.music) goal2 = P.music.dur - P.music.from; else goal2 = goal;
+      if (goal2) k = Math.max(1, Math.round(goal2 / n / beat)); else { k = Math.max(1, T.b); while (beat * k < (T.b === 1 ? .45 : 1.6)) k *= 2; }
+      let per = beat * k; const td = Math.min(T.tr, per * .45);
+      if (goal2) { /* los videos más cortos que su parte se usan enteros: lo que falta lo cubren las fotos */ const fotos = P.clips.filter(c => c.k !== 'v').length, vids = P.clips.filter(c => c.k === 'v').reduce((a2, c) => a2 + Math.min(c.b, per + td), 0); if (fotos && vids < per * (n - fotos)) per = Math.max(beat, Math.round((goal2 - vids) / fotos / beat) * beat); }
+      P.clips.forEach((c, i) => { const want = per + (i ? td : 0); if (c.k === 'v') { const vd = c.b; c.a = vd > want + .6 ? Math.min(.3, vd - want) : 0; c.b = Math.min(vd, c.a + want); } else c.d = want; if (i) c.tr = { k: T.t[(i - 1) % T.t.length], d: Math.min(td, clen(c) * .45) }; });
       const fx = T.f && filterOp(T.f); if (fx) addL({ k: 'fx', op: fx, label: 'Filtro ' + T.f }); if (T.grain) addL({ k: 'fx', op: { kind: 'adjust', p: { gra: T.grain, vig: .3 } }, label: 'Grano' });
       const Tt = total(); P.fo = Math.min(1, Tt / 6); const S = starts();
       const mf = T.mf ?? .8, M0 = (e, t0, d, f = mf) => { if (t0 >= Tt - .05) return; addL({ k: 'mo', e, f, label: MOM[e][0], t0: Math.max(0, t0), t1: Math.min(Tt, t0 + d) }); };
