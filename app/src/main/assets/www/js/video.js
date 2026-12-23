@@ -375,7 +375,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
 
   async function encodeVideo(q, onp = () => { }) {
     if (typeof VideoEncoder === 'undefined') throw new Error('Este teléfono no puede grabar video desde la app');
-    const Q = q === 'wa' || q === '720' ? 720 : 1080, br = q === 'wa' ? 2.2e6 : q === '720' ? 5e6 : 10e6, fps = 30, [W, H] = dims(Q);
+    const Q = q === 'wa' || q === '720' ? 720 : q === '360' ? 360 : 1080, br = q === '360' ? 1e6 : q === 'wa' ? 2.2e6 : q === '720' ? 5e6 : 10e6, fps = 30, [W, H] = dims(Q);
     let codec = null; for (const c of ['avc1.640028', 'avc1.4d0028', 'avc1.42e028', 'vp09.00.10.08']) { try { if ((await VideoEncoder.isConfigSupported({ codec: c, width: W, height: H, bitrate: br, framerate: fps })).supported) { codec = c; break; } } catch (_) { } }
     if (!codec) throw new Error('Este teléfono no puede grabar video de ese tamaño');
     const pcm = await mixAudio(); let ac = null;
