@@ -177,6 +177,10 @@ public class MainActivity extends Activity {
                 if (p.startsWith("aiout/")) { byte[] b = blobs.remove(p.substring(6)); if (b == null) throw new IOException("sin datos"); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, new ByteArrayInputStream(b)); }
                 if (p.startsWith("tts/")) { File f = ttsFiles.get(p.substring(4)); if (f == null || !f.exists()) throw new IOException("sin voz"); return new WebResourceResponse("audio/wav", null, 200, "OK", h, new java.io.FileInputStream(f)); }
                 if (p.startsWith("media/")) { Uri m = media.get(p.substring(6)); if (m == null) throw new IOException("sin permiso"); if ("size".equals(u.getQuery())) { long n = vidFile(m).length(); return new WebResourceResponse("text/plain", "utf-8", 200, "OK", h, new ByteArrayInputStream(String.valueOf(n).getBytes())); }
+                    if (u.getQuery() != null && u.getQuery().startsWith("r=")) { /* pedazo pedido por la app, sin encabezado Range: el WebView no lo toca */
+                        String[] q = u.getQuery().substring(2).split("-"); File vf = vidFile(m); long a0 = Long.parseLong(q[0]), b0 = Math.min(vf.length() - 1, Long.parseLong(q[1])); int n = (int) Math.max(0, b0 - a0 + 1); byte[] buf = new byte[n];
+                        try (java.io.RandomAccessFile raf = new java.io.RandomAccessFile(vf, "r")) { raf.seek(a0); raf.readFully(buf); }
+                        return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, new ByteArrayInputStream(buf)); }
                     if ("vid".equals(u.getQuery()) || r.getRequestHeaders().containsKey("Range") || r.getRequestHeaders().containsKey("range")) return ranged(m, r, h);
                     if ("raw".equals(u.getQuery())) return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, getContentResolver().openInputStream(m)); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, photo(m)); }
                 if (p.matches("(e|s|fonts)/.*")) h.put("Cache-Control", "max-age=604800");

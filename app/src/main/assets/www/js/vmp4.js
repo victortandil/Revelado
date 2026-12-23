@@ -68,4 +68,4 @@ export async function readMp4(read, size) {
 
 // Fuentes de bytes: un Blob (archivo elegido) o una dirección de la app que acepta pedidos por rango.
 export const blobReader = b => (a, z) => b.slice(a, z).arrayBuffer().then(x => new Uint8Array(x));
-export const urlReader = url => async (a, z) => { const r = await fetch(url, { headers: { Range: `bytes=${a}-${z - 1}` } }); if (!r.ok) throw new Error('lectura del video'); const x = new Uint8Array(await r.arrayBuffer()); /* por el largo y no por el código: el WebView a veces dice 200 aunque mande solo el pedazo pedido */ return x.length >= z && x.length > z - a ? x.subarray(a, z) : x.length > z - a ? x.subarray(0, z - a) : x; };
+export const urlReader = url => async (a, z) => { const r = await fetch(url + '?r=' + a + '-' + (z - 1)); if (!r.ok) throw new Error('lectura del video'); const x = new Uint8Array(await r.arrayBuffer()); return x.length > z - a ? x.subarray(0, z - a) : x; }; // el teléfono devuelve justo el pedazo pedido

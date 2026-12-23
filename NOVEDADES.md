@@ -1,3 +1,6 @@
+**Novedades 1.14.5**
+- Videos: la app pide cada pedazo del archivo de otra forma, que el WebView no altera
+
 **Novedades 1.14.4**
 - Videos: se encontró la causa de los errores de lectura (el teléfono avisaba mal qué pedazo del archivo mandaba). Ahora se lee bien de entrada, sin leer el video entero
 
