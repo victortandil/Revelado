@@ -129,7 +129,7 @@ def app():
     try:
         adb('push', 'pruebas/video.mp4', '/sdcard/Movies/prueba.mp4'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(5)
         kv = [re.search(r'_id=(\d+)', l).group(1) for l in sh('content query --uri content://media/external/video/media --projection _id:_display_name').splitlines() if 'prueba.mp4' in l][0]
-        sh(f'am start -a android.intent.action.SEND -t video/mp4 --eu android.intent.extra.STREAM content://media/external/video/media/{kv} --grant-read-uri-permission -n {PKG}/.MainActivity'); time.sleep(14)
+        sh(f'am start -a android.intent.action.SEND -t video/mp4 -d content://media/external/video/media/{kv} --eu android.intent.extra.STREAM content://media/external/video/media/{kv} --grant-read-uri-permission -n {PKG}/.MainActivity'); time.sleep(14)
         log('video abierto', w.js('const V=__VID;return [V.shown,V.P&&V.P.clips.length,V.P&&V.P.clips[0].src.meta.video.codec,V.P&&V.P.clips[0].src.meta.video.rot,document.querySelector("#vtime").textContent]')); shot('14_video')
         log('video con transición y texto', w.js('const V=__VID,P=V.P;P.clips.push({...P.clips[0],a:1,b:3,tr:{k:13,d:.6}});P.layers.push({k:"text",id:99,s:"Hola",t0:.2,t1:2,st:"redes",x:.5,y:.5,size:.08,ai:"pop",ao:"fade",lp:""});V.tab="Transición";const t=performance.now(),b=await V.encode("720");const {readMp4,blobReader}=await import("/js/vmp4.js"),m=await readMp4(blobReader(b),b.size);return [b.size,Math.round(performance.now()-t),m.video.codec,m.video.w,m.video.h,m.video.samples.length,m.audio&&m.audio.codec,Math.round(m.dur*10)/10]'))
         w.js('await __VID.seek(3.7)'); time.sleep(2); shot('14b_video_transicion')

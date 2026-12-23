@@ -145,7 +145,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); take(i); if (ready && pendingUrl != null) { String p = pendingUrl; pendingUrl = null; js("in", p, null); } }
 
-    private String tag(Uri u) { String t = null; try { t = getContentResolver().getType(u); } catch (Exception ignored) { } return expose(u) + (t != null && t.startsWith("video/") ? "#video" : ""); } // los videos van al editor de video
+    private String tag(Uri u) { String t = null; try { t = getContentResolver().getType(u); } catch (Exception ignored) { } String ps = String.valueOf(u.getPath()).toLowerCase(); boolean v = t != null ? t.startsWith("video/") : ps.contains("/video/") || ps.matches(".*\\.(mp4|m4v|mov|3gp|webm)$"); return expose(u) + (v ? "#video" : ""); } // los videos van al editor de video
     private String expose(Uri u) { String k = UUID.randomUUID().toString(); media.put(k, u); return BASE + "media/" + k; }
 
     void js(String kind, String a, String b) {
