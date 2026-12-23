@@ -44,10 +44,10 @@ PLAN = [
   (ccm2, '', 'Cantada', 8, 'female_vocals'), (ccm2, '', 'Cantada', 14, 'male_vocals'), (ccm2, 'rock', 'Rock cantado', 8, 'vocals'),
   (ccm2, 'happy', 'Cantada', 18, 'vocals'),
 ]
-for fn, q, mood, cap in PLAN:
+for fn, q, mood, cap, *rest in PLAN:
     if time.time() - T0 > 65 * 60: L('sin tiempo'); break
     L(f'== {q} → {mood}')
-    try: fn(q, mood, cap)
+    try: fn(q, mood, cap, *rest)
     except Exception as e: L('ERROR', traceback.format_exc()[-400:])
 
 # 3) ¿tiene voz y en qué idioma? Se analizan 3 tramos y se cuentan palabras distintas
