@@ -1,0 +1,9 @@
+onnx-community/whisper-base_timestamped: tokenizer.json 2480466, vocab.json 1036584, onnx/decoder_model_merged_quantized.onnx 53712708, onnx/encoder_model_quantized.onnx 23159167, added_tokens.json 34604, normalizer.json 52666, preprocessor_config.json 339, tokenizer_config.json 282682, config.json 2243, special_tokens_map.json 2194, generation_config.json 3832, quantize_config.json 10126
+onnx-community/whisper-base: tokenizer.json 2480466, vocab.json 1036584, onnx/decoder_model_merged_quantized.onnx 53693315, onnx/encoder_model_quantized.onnx 23201314, added_tokens.json 34604, normalizer.json 52666, preprocessor_config.json 339, tokenizer_config.json 282682, config.json 2243, special_tokens_map.json 2194, generation_config.json 3832, quantize_config.json 10126
+https://opengameart.org/content/happy-lo-fi-lofi-collection: CC0=True zips=['https://opengameart.org/sites/default/files/happy_lo-fi_lofi_collection.zip']
+https://opengameart.org/content/chill-beats-collection: CC0=True zips=['https://opengameart.org/sites/default/files/chill_beats.zip']
+https://opengameart.org/content/funk-collection: CC0=True zips=['https://opengameart.org/sites/default/files/funk_collection_.zip']
+https://opengameart.org/node/161811: CC0=True zips=['https://opengameart.org/sites/default/files/relaxing_instrumentals.zip']
+https://opengameart.org/content/sad-lo-fi-lofi-collectioni: CC0=True zips=['https://opengameart.org/sites/default/files/sad_lofi_1.zip', 'https://opengameart.org/sites/default/files/sad_lofi_2.zip']
+https://opengameart.org/content/title-screens-beginnings-collection: CC0=True zips=['https://opengameart.org/sites/default/files/title_screens.zip']
+canciones: 33
