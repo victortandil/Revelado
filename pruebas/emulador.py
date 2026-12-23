@@ -146,6 +146,14 @@ def app():
     log('descarga del modelo', w.js('const n=await import("/js/native.js");let u=0;const e=await n.getModel(v=>u=v);return [e||"bien",u,n.hasModel()]'))
     try: log('máxima calidad', w.js('await __E.undo();await __E.undo();const m=await __E.wand([[__E.W*.52,__E.H*.52,1]]);const t=performance.now();const ok=await __E.inpaint(m,{best:true});return [ok,Math.round(performance.now()-t)]')); time.sleep(2); shot('8c_maxima')
     except Exception as e: log('máxima calidad: no pudo en el emulador', str(e)[:300])
+def hdr():  # video HEVC HDR de 10 bits: el WebView no lo abre y el teléfono lo convierte a H.264
+    adb('install', '-r', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)
+    adb('push', 'pruebas/hdr.mp4', '/sdcard/Movies/hdr.mp4'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(5)
+    kv = [re.search(r'_id=(\d+)', l).group(1) for l in sh('content query --uri content://media/external/video/media --projection _id:_display_name').splitlines() if 'hdr.mp4' in l][0]
+    sh(f'am start -a android.intent.action.SEND -t video/mp4 -d content://media/external/video/media/{kv} --eu android.intent.extra.STREAM content://media/external/video/media/{kv} --grant-read-uri-permission -n {PKG}/.MainActivity')
+    w = Web(); w.js('window.I=await import("/js/log.js")'); time.sleep(40)
+    log('video HDR', w.js('const V=__VID;return [V.shown,V.P&&V.P.clips.length,V.P&&V.P.clips[0]&&V.P.clips[0].src.meta.video.codec,document.querySelector("#vtime").textContent]')); shot('15_hdr')
+    log('errores', w.js('return I.all().filter(e=>e.t=="error"||/video/.test(e.m)).map(e=>e.m+" | "+(e.x||"").slice(0,200)).slice(-8)'))
 def actualizar():
     adb('uninstall', PKG); print(adb('install', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)); sh(f'appops set {PKG} REQUEST_INSTALL_PACKAGES allow'); log('antes', sh(f'dumpsys package {PKG} | grep versionName').strip())
     sh(f'am start -n {PKG}/.MainActivity'); w = Web(); time.sleep(10)

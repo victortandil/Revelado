@@ -1,3 +1,6 @@
+**Novedades 1.14.2**
+- Videos HEVC con HDR (los que graban los Samsung nuevos): si no se pueden abrir directo, el teléfono los convierte una vez a un formato compatible, con los colores ajustados
+
 **Novedades 1.14.1**
 - 50 canciones nuevas: Rock, Acción, Épica, Infantil, Romántica y Cumpleaños, más algunas cantadas (Happy Birthday, dos infantiles en castellano de Joaquín Díaz y una de 1929)
 - Plantillas nuevas: Operativo, Rock y Épico. Cumpleaños, Bebé y Mascota usan su música

@@ -305,6 +305,25 @@ public class MainActivity extends Activity {
             pickId = id;
             runOnUiThread(() -> { Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true); try { startActivityForResult(i, PICK_MANY); } catch (ActivityNotFoundException e) { js("r", id, null); } });
         }
+        /* Convierte un video que el WebView no puede abrir (HEVC HDR de 10 bits, por ejemplo) a H.264 normal, con los colores pasados a SDR */
+        @JavascriptInterface public void convertVideo(String id, String url) {
+            int i = url.indexOf("media/"); Uri m = i < 0 ? null : media.get(url.substring(i + 6).replaceAll("[?#].*$", ""));
+            if (m == null) { js("r", id, null); return; }
+            runOnUiThread(() -> { try {
+                File dir = new File(getCacheDir(), "conv"); dir.mkdirs(); File[] old = dir.listFiles(); if (old != null) for (File f : old) if (System.currentTimeMillis() - f.lastModified() > 86400000L) f.delete();
+                final File out = new File(dir, UUID.randomUUID() + ".mp4");
+                androidx.media3.transformer.Transformer t = new androidx.media3.transformer.Transformer.Builder(MainActivity.this)
+                    .setVideoMimeType(androidx.media3.common.MimeTypes.VIDEO_H264).setAudioMimeType(androidx.media3.common.MimeTypes.AUDIO_AAC)
+                    .addListener(new androidx.media3.transformer.Transformer.Listener() {
+                        @Override public void onCompleted(androidx.media3.transformer.Composition c, androidx.media3.transformer.ExportResult r) { js("r", id, expose(Uri.fromFile(out))); }
+                        @Override public void onError(androidx.media3.transformer.Composition c, androidx.media3.transformer.ExportResult r, androidx.media3.transformer.ExportException e) { Log.e("Revelado", "convertir video", e); js("r", id, null); }
+                    }).build();
+                androidx.media3.transformer.EditedMediaItem item = new androidx.media3.transformer.EditedMediaItem.Builder(androidx.media3.common.MediaItem.fromUri(m)).build();
+                androidx.media3.transformer.Composition comp = new androidx.media3.transformer.Composition.Builder(new androidx.media3.transformer.EditedMediaItemSequence(java.util.Collections.singletonList(item)))
+                    .setHdrMode(androidx.media3.transformer.Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL).build();
+                t.start(comp, out.getAbsolutePath());
+            } catch (Exception e) { Log.e("Revelado", "convertir video", e); js("r", id, null); } });
+        }
         @JavascriptInterface public void pickType(String id, String mime) {
             pickId = id;
             runOnUiThread(() -> { Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType(mime).addCategory(Intent.CATEGORY_OPENABLE); try { startActivityForResult(i, PICK); } catch (ActivityNotFoundException e) { js("r", id, null); } });

@@ -214,7 +214,14 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   }
 
   // ---------- fuentes ----------
-  async function mkVideo(x) {
+  async function mkVideo(x) { // si el WebView no puede con el video (HEVC HDR de 10 bits, etc.), el teléfono lo convierte una vez a H.264
+    try { return await mkVideo0(x); } catch (e) {
+      if (x instanceof Blob || x.conv || !D.nat.convertVideo) throw e; console.warn('video: se convierte', e.message || e);
+      D.toast('Convirtiendo el video para poder editarlo…'); const u2 = await D.nat.convertVideo(x.url.replace(/#.*$/, '')); if (!u2) throw (e instanceof Error ? e : new Error('El video no se pudo abrir'));
+      return mkVideo0({ url: u2, conv: 1 });
+    }
+  }
+  async function mkVideo0(x) {
     let read, size, vurl;
     if (x instanceof Blob) { read = blobReader(x); size = x.size; vurl = URL.createObjectURL(x); }
     else { const u = x.url.replace(/#.*$/, ''); size = +(await (await fetch(u + '?size')).text()); if (!(size > 0)) throw new Error('No se pudo leer el video'); read = urlReader(u); vurl = u + '?vid'; }
@@ -223,7 +230,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
       /* si el teléfono no respeta la lectura por partes, se lee el archivo entero una vez */
       const h = await read(0, 16).catch(() => new Uint8Array(0)); console.warn('video: lectura por partes falló', size, [...h].map(v => v.toString(16).padStart(2, '0')).join(' '), e.message);
       const bl = await (await fetch(vurl)).blob(); read = blobReader(bl); size = bl.size; meta = await readMp4(read, size);
-    } if (!meta.video || !meta.video.codec) throw new Error('El video usa un formato que no se puede editar');
+    } if (!meta.video || !meta.video.codec) throw new Error('El video usa un formato que no se puede editar'); if (!x.conv && !(x instanceof Blob) && D.nat.convertVideo && /^(hvc1|hev1)\.2\.|^vp09\.02/.test(meta.video.codec)) throw new Error('video HDR de 10 bits');
     const sup = await VideoDecoder.isConfigSupported(cfgOf(meta.video)).catch(() => ({ supported: false })); if (!sup.supported) throw new Error('Este teléfono no puede leer ese video (' + meta.video.fourcc + ')');
     const el = document.createElement('video'); el.preload = 'auto'; el.playsInline = true; el.src = vurl; await new Promise((r, j) => { el.onloadeddata = r; el.onerror = () => j(new Error('El video no se pudo abrir')); setTimeout(r, 8000); });
     const dur = meta.dur || el.duration || 1; return { k: 'v', src: { read, size, meta, el, vurl }, a: 0, b: dur, sp: 1, rev: false, vol: 1, tr: null };

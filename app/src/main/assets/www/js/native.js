@@ -11,6 +11,7 @@ export async function pickImages(max) { if (N && N.pickMany) { const u = await c
 export const hasTTS = !!(N && N.ttsSay);
 export const ttsVoices = async () => { if (!hasTTS) return []; const r = await call(id => N.ttsVoices(id)); try { return JSON.parse(r || '[]'); } catch (_) { return []; } };
 export const ttsSay = (text, voice, rate, pitch) => hasTTS ? call(id => N.ttsSay(id, text, voice, rate, pitch)) : Promise.resolve(null);
+export async function convertVideo(u) { if (!N || !N.convertVideo) return null; return await call(id => N.convertVideo(id, u)); }
 export async function pickVideo() { if (N) { const u = await call(id => N.pickType(id, 'video/*')); return u ? { url: u } : null; } return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'video/*'; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); }); }
 export async function pickImage() {
   if (N) { const u = await call(id => N.pick(id)); return u ? loadUrl(u) : null; }
