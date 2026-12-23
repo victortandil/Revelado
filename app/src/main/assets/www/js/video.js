@@ -72,6 +72,9 @@ const decodeFile = async ab => { const ctx = new OfflineAudioContext(2, 1, SR); 
 
 export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, home, nat, editFrame, openPhoto, bitmap, mark, markInput, S, keep, cancelled
   const root = $('#vid'), cv = $('#vcv'), dock = $('#vdock'), tl = $('#vtl'), track = $('#vtrack'), tlab = $('#vtime'), playB = $('#vplay');
+  /* la vista previa entra entera en su marco, sin recortarse (el CSS solo no alcanzaba dentro de la grilla) */
+  const fitCv = () => { const b = cv.parentElement, W = cv.width, H = cv.height, bw = b.clientWidth - 16, bh = b.clientHeight; if (!W || !H || bw <= 0 || bh <= 0) return; const k = Math.min(bw / W, bh / H); cv.style.width = Math.floor(W * k) + 'px'; cv.style.height = Math.floor(H * k) + 'px'; };
+  try { new ResizeObserver(fitCv).observe(cv.parentElement); new MutationObserver(fitCv).observe(cv, { attributes: true, attributeFilter: ['width', 'height'] }); } catch (e) { addEventListener('resize', fitCv); }
   let VE = null, G = null, g = null, n = 0; const boot = () => { if (VE) return; VE = new Engine(cv); G = VE.gl; g = G.g; }; /* el motor del video se crea recién al abrirlo (ahorra memoria gráfica) */ const ups = [null, null], ovT = new WeakMap(), txC = new Map();
   let lsel = null, P = null, hist = [], sel = 0, tab = 'Cortar', t = 0, playing = false, raf = 0, pmode = null, drag = null, lastNow = 0, music = null, scrollLock = 0, rid = 0, actx = null, vsrc = [], lib = null;
   const fresh = () => ({ clips: [], fmt: 'orig', z: 1, cx: .5, cy: .5, rot: 0, flip: false, kb: true, layers: [], subs: [], sub: { mode: 'linea', st: 'clasico', y: .84, size: .055 }, voices: [], fi: 0, fo: 0, music: null });
@@ -130,7 +133,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     const k = o.fade === false ? 1 : fadeK(tt); if (k < 1) a = pass(a, W, H, 'vfade', { uK: k });
     return a;
   }
-  const toCanvas = (a, W, H) => { if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } G.draw(VE.P('copy'), null, { uSrc: a, uRegion: [0, 0, 1, 1] }); };
+  const toCanvas = (a, W, H) => { if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; fitCv(); } G.draw(VE.P('copy'), null, { uSrc: a, uRegion: [0, 0, 1, 1] }); };
   const readTex = (a, W, H) => ({ px: G.read(a), w: W, h: H });
 
   // ---------- vista previa ----------

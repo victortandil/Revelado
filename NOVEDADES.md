@@ -1,3 +1,6 @@
+**Novedades 1.13.3**
+- Video: la vista previa se ve entera dentro de su marco, sin recortes, y ocupa más lugar en pantalla
+
 **Novedades 1.13.2**
 - Videos: se corrigió la lectura del archivo (el teléfono salteaba dos veces el mismo tramo y llegaban datos equivocados). Abre más rápido y sin leer el video entero
 - Íconos que faltaban en el editor de video
