@@ -1,3 +1,7 @@
+**Novedades 1.13.1**
+- Abrir un video desde Compartir de la galería ahora lo reconoce como video aunque la galería no diga el tipo
+- Si el teléfono no deja leer el video por partes, Revelado lo lee entero y sigue
+
 **Novedades 1.13.0: editor de video**
 - **Video** en el inicio: editar un video, armar uno con fotos, o usar **Plantillas** (Recuerdos, Ritmo rápido, Viaje, Cumpleaños, Amor, Antes y después, Cine, Fin de semana, Bebé, Mascota, Presentación, Retro, Naturaleza, Cuadrada) que se arman solas con música al ritmo, transiciones, títulos y color
 - **Capas**: cada cosa en su fila de la línea de tiempo (textos, stickers, efectos, zonas tapadas, música, voces, subtítulos). Tocá una barra para elegirla, arrastrala para moverla y estirá sus puntas para cambiar cuándo empieza y termina. Subir y Bajar cambian el orden: lo de arriba se ve encima y un efecto cambia todo lo que tiene debajo
