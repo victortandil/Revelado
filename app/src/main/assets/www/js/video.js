@@ -72,7 +72,7 @@ const decodeFile = async ab => { const ctx = new OfflineAudioContext(2, 1, SR); 
 
 export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, home, nat, editFrame, openPhoto, bitmap, mark, markInput, S, keep, cancelled
   const root = $('#vid'), cv = $('#vcv'), dock = $('#vdock'), tl = $('#vtl'), track = $('#vtrack'), tlab = $('#vtime'), playB = $('#vplay');
-  let VE = null, G = null, g = null, n = 0; const boot = () => { if (VE) return; VE = new Engine(cv); G = VE.gl; g = G.g; }; // el motor del video se crea recién al abrirlo (ahorra memoria gráfica) const ups = [null, null], ovT = new WeakMap(), txC = new Map();
+  let VE = null, G = null, g = null, n = 0; const boot = () => { if (VE) return; VE = new Engine(cv); G = VE.gl; g = G.g; }; /* el motor del video se crea recién al abrirlo (ahorra memoria gráfica) */ const ups = [null, null], ovT = new WeakMap(), txC = new Map();
   let lsel = null, P = null, hist = [], sel = 0, tab = 'Cortar', t = 0, playing = false, raf = 0, pmode = null, drag = null, lastNow = 0, music = null, scrollLock = 0, rid = 0, actx = null, vsrc = [], lib = null;
   const fresh = () => ({ clips: [], fmt: 'orig', z: 1, cx: .5, cy: .5, rot: 0, flip: false, kb: true, layers: [], subs: [], sub: { mode: 'linea', st: 'clasico', y: .84, size: .055 }, voices: [], fi: 0, fo: 0, music: null });
   const copy = p => ({ ...p, clips: p.clips.map(c => ({ ...c, tr: c.tr && { ...c.tr } })), layers: p.layers.map(l => ({ ...l })), subs: p.subs.map(x => ({ ...x })), sub: { ...p.sub }, voices: p.voices.map(v => ({ ...v })), music: p.music && { ...p.music } });
