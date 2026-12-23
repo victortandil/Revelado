@@ -309,20 +309,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void convertVideo(String id, String url) {
             int i = url.indexOf("media/"); Uri m = i < 0 ? null : media.get(url.substring(i + 6).replaceAll("[?#].*$", ""));
             if (m == null) { js("r", id, null); return; }
-            runOnUiThread(() -> { try {
-                File dir = new File(getCacheDir(), "conv"); dir.mkdirs(); File[] old = dir.listFiles(); if (old != null) for (File f : old) if (System.currentTimeMillis() - f.lastModified() > 86400000L) f.delete();
-                final File out = new File(dir, UUID.randomUUID() + ".mp4");
-                androidx.media3.transformer.Transformer t = new androidx.media3.transformer.Transformer.Builder(MainActivity.this)
-                    .setVideoMimeType(androidx.media3.common.MimeTypes.VIDEO_H264).setAudioMimeType(androidx.media3.common.MimeTypes.AUDIO_AAC)
-                    .addListener(new androidx.media3.transformer.Transformer.Listener() {
-                        @Override public void onCompleted(androidx.media3.transformer.Composition c, androidx.media3.transformer.ExportResult r) { js("r", id, expose(Uri.fromFile(out))); }
-                        @Override public void onError(androidx.media3.transformer.Composition c, androidx.media3.transformer.ExportResult r, androidx.media3.transformer.ExportException e) { Log.e("Revelado", "convertir video", e); js("r", id, null); }
-                    }).build();
-                androidx.media3.transformer.EditedMediaItem item = new androidx.media3.transformer.EditedMediaItem.Builder(androidx.media3.common.MediaItem.fromUri(m)).build();
-                androidx.media3.transformer.Composition comp = new androidx.media3.transformer.Composition.Builder(new androidx.media3.transformer.EditedMediaItemSequence(java.util.Collections.singletonList(item)))
-                    .setHdrMode(androidx.media3.transformer.Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL).build();
-                t.start(comp, out.getAbsolutePath());
-            } catch (Exception e) { Log.e("Revelado", "convertir video", e); js("r", id, null); } });
+            runOnUiThread(() -> convertTry(id, m, 0));
         }
         @JavascriptInterface public void pickType(String id, String mime) {
             pickId = id;
@@ -373,9 +360,26 @@ public class MainActivity extends Activity {
             return f;
         }
     }
+    /* modos para pasar HDR a normal, del mejor al más simple: OpenGL (no todos los teléfonos), el decodificador del teléfono, o leerlo como si fuera normal */
+    private static final int[] HDR_MODES = { androidx.media3.transformer.Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_OPEN_GL, androidx.media3.transformer.Composition.HDR_MODE_TONE_MAP_HDR_TO_SDR_USING_MEDIACODEC, androidx.media3.transformer.Composition.HDR_MODE_EXPERIMENTAL_FORCE_INTERPRET_HDR_AS_SDR };
+    private void convertTry(String id, Uri m, int k) {
+        try {
+            File dir = new File(getCacheDir(), "conv"); dir.mkdirs(); File[] old = dir.listFiles(); if (old != null) for (File f : old) if (System.currentTimeMillis() - f.lastModified() > 86400000L) f.delete();
+            final File out = new File(dir, UUID.randomUUID() + ".mp4");
+            androidx.media3.transformer.Transformer t = new androidx.media3.transformer.Transformer.Builder(this)
+                .setVideoMimeType(androidx.media3.common.MimeTypes.VIDEO_H264).setAudioMimeType(androidx.media3.common.MimeTypes.AUDIO_AAC)
+                .addListener(new androidx.media3.transformer.Transformer.Listener() {
+                    @Override public void onCompleted(androidx.media3.transformer.Composition c, androidx.media3.transformer.ExportResult r) { Log.i("Revelado", "video convertido, modo " + k); js("r", id, expose(Uri.fromFile(out))); }
+                    @Override public void onError(androidx.media3.transformer.Composition c, androidx.media3.transformer.ExportResult r, androidx.media3.transformer.ExportException e) { Log.e("Revelado", "convertir video, modo " + k, e); out.delete(); if (k + 1 < HDR_MODES.length) runOnUiThread(() -> convertTry(id, m, k + 1)); else js("r", id, null); }
+                }).build();
+            androidx.media3.transformer.EditedMediaItem item = new androidx.media3.transformer.EditedMediaItem.Builder(androidx.media3.common.MediaItem.fromUri(m)).build();
+            androidx.media3.transformer.Composition comp = new androidx.media3.transformer.Composition.Builder(new androidx.media3.transformer.EditedMediaItemSequence(java.util.Collections.singletonList(item))).setHdrMode(HDR_MODES[k]).build();
+            t.start(comp, out.getAbsolutePath());
+        } catch (Exception e) { Log.e("Revelado", "convertir video", e); if (k + 1 < HDR_MODES.length) convertTry(id, m, k + 1); else js("r", id, null); }
+    }
     private WebResourceResponse ranged(Uri m, WebResourceRequest r, Map<String, String> h) throws IOException {
         String rg = r.getRequestHeaders().get("Range"); if (rg == null) rg = r.getRequestHeaders().get("range");
-        /* el WebView ya recorta solo los pedidos con Range sobre lo que devolvemos: si además lo recortamos acá, se saltea dos veces y llegan bytes equivocados. Se entrega el archivo entero y el WebView hace el salto */ rg = null; final File vf = vidFile(m); final android.os.ParcelFileDescriptor pfd = android.os.ParcelFileDescriptor.open(vf, android.os.ParcelFileDescriptor.MODE_READ_ONLY);
+        /* se sirve desde la copia en caché: un archivo común, donde saltar a cualquier parte es confiable */ final File vf = vidFile(m); final android.os.ParcelFileDescriptor pfd = android.os.ParcelFileDescriptor.open(vf, android.os.ParcelFileDescriptor.MODE_READ_ONLY);
         long len = vf.length(); long a = 0, b = len - 1;
         if (rg != null && rg.startsWith("bytes=")) { String[] q = rg.substring(6).split("-", 2); try { if (!q[0].isEmpty()) a = Long.parseLong(q[0].trim()); if (q.length > 1 && !q[1].trim().isEmpty()) b = Math.min(len - 1, Long.parseLong(q[1].trim())); } catch (NumberFormatException e) { a = 0; b = len - 1; } }
         if (a > b || a >= len) { pfd.close(); h.put("Content-Range", "bytes */" + len); return new WebResourceResponse("text/plain", null, 416, "Range Not Satisfiable", h, new ByteArrayInputStream(new byte[0])); }

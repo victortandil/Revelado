@@ -1,3 +1,7 @@
+**Novedades 1.14.3**
+- Videos: se leen desde una copia en el teléfono, saltando a la parte justa (más rápido y sin errores de lectura)
+- Conversión de videos HDR: si un método no anda en el teléfono, prueba con otro
+
 **Novedades 1.14.2**
 - Videos HEVC con HDR (los que graban los Samsung nuevos): si no se pueden abrir directo, el teléfono los convierte una vez a un formato compatible, con los colores ajustados
 
