@@ -21,7 +21,7 @@ const filterOp = name => { for (const grp of FILTERS) for (const f of grp.items 
 let uidN = 1; const uid = () => uidN++;
 
 // ---------- lectura de un clip cuadro por cuadro ----------
-const cfgOf = v => ({ codec: v.codec, codedWidth: v.cw, codedHeight: v.ch, ...(v.desc ? { description: v.desc } : {}) });
+const cfgOf = v => ({ codec: v.codec, codedWidth: v.cw, codedHeight: v.ch, ...(v.desc ? { description: v.desc } : {}), ...(globalThis.__vsw ? { hardwareAcceleration: 'prefer-software' } : {}) }); /* __vsw: solo para el emulador, cuyo decodificador del anfitrión se cae */
 class Reader { // hacia adelante: devuelve el cuadro que se ve en el tiempo t (en segundos del archivo)
   constructor(src) { this.s = src; this.v = src.meta.video; this.q = []; this.cur = null; this.err = null; this.end = false; this.dec = null; }
   async open(t0) { const S = this.v.samples; let i = 0; for (let k = 0; k < S.length; k++) if (S[k].k && S[k].t <= t0 + 1e-3) i = k; this.i = i; this.dec = new VideoDecoder({ output: f => this.q.push(f), error: e => { this.err = e; } }); this.dec.configure(cfgOf(this.v)); }
