@@ -132,11 +132,11 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   function subAt(tt) { for (const it of P.subs) if (tt >= it.t0 && tt < it.t1) return it; return null; }
   function frame(src, A, W, H, tt, o = {}, tr = null) {
     let a = G.tmp(W, H); G.draw(VE.P('vwarp'), a, { uSrc: src, uA: A });
-    if (tr) { const b = G.tmp(W, H); G.draw(VE.P('vwarp'), b, { uSrc: tr.src, uA: tr.A }); const c = G.tmp(W, H); G.draw(VE.P('vtrans'), c, { uA: b, uB: a, uP: tr.p, uK: tr.k, uAsp: W / H }); G.rel(a, b); a = c; }
+    if (tr) { const b = G.tmp(W, H); G.draw(VE.P('vwarp'), b, { uSrc: tr.src, uA: tr.A }); const c = G.tmp(W, H); G.draw(VE.P(tr.k >= 32 ? 'vtrans2' : 'vtrans'), c, { uA: b, uB: a, uP: tr.p, uK: tr.k, uAsp: W / H }); G.rel(a, b); a = c; }
     for (const l of P.layers) { // capas en orden: cada una se dibuja sobre lo de abajo (un filtro afecta a todo lo que tiene debajo)
       if (tt < l.t0 - 1e-3 || tt > l.t1 + 1e-3) continue;
       if (l.k === 'fx') { if (o.fx !== false) a = op1(l.op.kind === 'art' ? { ...l.op, p: { ...l.op.p, t: tt } } : l.op, a, W, H); }
-      else if (l.k === 'mo') { if (o.fx !== false) a = pass(a, W, H, 'vmom', { uE: l.e, uP: Math.min(1, Math.max(0, (tt - l.t0) / Math.max(.05, l.t1 - l.t0))), uF: l.f ?? .8, uT: tt, uAsp: W / H }); }
+      else if (l.k === 'mo') { if (o.fx !== false) a = pass(a, W, H, l.e >= 18 ? 'vmom2' : 'vmom', { uE: l.e, uP: Math.min(1, Math.max(0, (tt - l.t0) / Math.max(.05, l.t1 - l.t0))), uF: l.f ?? .8, uT: tt, uAsp: W / H }); }
       else if (l.k === 'hide') { if (o.hides !== false) { const r = zoneBoxes(l, tt); if (r.length) a = op1({ kind: 'privado', p: { r: r.slice(0, 16), mode: l.mode, px: .006 + l.f * .03, blur: .004 + l.f * .02 } }, a, W, H); } }
       else if (o.ov !== false && l.k === 'ov') { const an = animAt(l, tt), [px, py] = l.piv || [.5, .5]; a = drawItem(a, W, H, ovTex(l), W, H, px * W, py * H, px * W, py * H, an); }
       else if (o.ov !== false && l.k === 'pv') { const tx = o.pv ? o.pv.get(l) : pvTex(l, tt); if (tx) { const an = animAt(l, tt), sc = (l.size || .4) * W / tx.w; a = drawItem(a, W, H, tx, tx.w, tx.h, l.x * W, l.y * H, tx.w / 2, tx.h / 2, { ...an, s: an.s * sc, r: an.r + (l.rot || 0) * Math.PI / 180, k: an.k * (l.op ?? 1) }); } }
@@ -315,7 +315,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     const im = await new Promise(r => { if (!c || !c.th) return r(null); const q = new Image(); q.onload = () => r(q); q.onerror = () => r(null); q.src = c.th; }), w = 132, hh = 88;
     const cv0 = h('canvas', { width: w, height: hh }), x0 = cv0.getContext('2d'); x0.fillStyle = '#4f74d0'; x0.fillRect(0, 0, w, hh); if (im) { const k = Math.max(w / im.width, hh / im.height); x0.drawImage(im, (w - im.width * k) / 2, (hh - im.height * k) / 2, im.width * k, im.height * k); }
     const ta = G.tex(w, hh, cv0), out = G.tmp(w, hh), cc = h('canvas', { width: w, height: hh }), cx = cc.getContext('2d'), urls = [], PK = [.05, .05, .5, .5, .1, .05, .9, .5, .5, .1, .17, .12, .5, .5, .1, .1, .5, .5, .5, .5, .5, .5, .25, .5, .5, .5, .5];
-    for (let k = 0; k < MOM.length; k++) { G.draw(VE.P('vmom'), out, { uSrc: ta, uE: k, uP: PK[k], uF: 1, uT: .4, uAsp: w / hh }); cx.putImageData(new ImageData(new Uint8ClampedArray(G.read(out).buffer), w, hh), 0, 0); urls.push(cc.toDataURL('image/jpeg', .82)); }
+    for (let k = 0; k < MOM.length; k++) { G.draw(VE.P(k >= 18 ? 'vmom2' : 'vmom'), out, { uSrc: ta, uE: k, uP: PK[k], uF: 1, uT: .4, uAsp: w / hh }); cx.putImageData(new ImageData(new Uint8ClampedArray(G.read(out).buffer), w, hh), 0, 0); urls.push(cc.toDataURL('image/jpeg', .82)); }
     G.del(ta); G.rel(out); moCache = { key, urls }; return urls;
   }
   async function trPreviews(i) {
@@ -324,7 +324,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     const [ia, ib] = await Promise.all([load(a.th), load(b.th)]), w = 132, hh = 88;
     const mk = (im, col) => { const c = h('canvas', { width: w, height: hh }), x = c.getContext('2d'); x.fillStyle = col; x.fillRect(0, 0, w, hh); if (im) { const k = Math.max(w / im.width, hh / im.height); x.drawImage(im, (w - im.width * k) / 2, (hh - im.height * k) / 2, im.width * k, im.height * k); } return c; };
     const ta = G.tex(w, hh, mk(ia, '#d0574f')), tb = G.tex(w, hh, mk(ib, '#4f74d0')), out = G.tmp(w, hh), cc = h('canvas', { width: w, height: hh }), cx = cc.getContext('2d'), urls = [];
-    for (let k = 0; k < TRANS.length; k++) { G.draw(VE.P('vtrans'), out, { uA: ta, uB: tb, uP: k === 1 || k === 2 || k === 24 ? .32 : .45, uK: k, uAsp: w / hh }); cx.putImageData(new ImageData(new Uint8ClampedArray(G.read(out).buffer), w, hh), 0, 0); urls.push(cc.toDataURL('image/jpeg', .82)); }
+    for (let k = 0; k < TRANS.length; k++) { G.draw(VE.P(k >= 32 ? 'vtrans2' : 'vtrans'), out, { uA: ta, uB: tb, uP: k === 1 || k === 2 || k === 24 ? .32 : .45, uK: k, uAsp: w / hh }); cx.putImageData(new ImageData(new Uint8ClampedArray(G.read(out).buffer), w, hh), 0, 0); urls.push(cc.toDataURL('image/jpeg', .82)); }
     G.del(ta); G.del(tb); G.rel(out); trCache = { key, urls }; return urls;
   }
 
