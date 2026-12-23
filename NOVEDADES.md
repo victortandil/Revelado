@@ -1,3 +1,9 @@
+**Novedades 1.14.0**
+- Video: 18 efectos de momento (flash, distorsión, sacudida, golpe de zoom, zoom lento, ondas, estroboscopio, rebote, latido, video viejo y más), con vista previa en el ícono. Están en Efectos y se ponen donde está la línea blanca
+- Las plantillas ahora suman efectos en los cortes, al ritmo de la música y movimiento sobre las fotos
+- La transición Corazón crece desde el centro hacia afuera
+- Videos de Google Fotos o de la nube: se copian una vez al teléfono para que se puedan abrir y adelantar
+
 **Novedades 1.13.3**
 - Video: la vista previa se ve entera dentro de su marco, sin recortes, y ocupa más lugar en pantalla
 

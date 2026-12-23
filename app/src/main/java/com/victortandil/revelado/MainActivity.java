@@ -176,7 +176,7 @@ public class MainActivity extends Activity {
             try {
                 if (p.startsWith("aiout/")) { byte[] b = blobs.remove(p.substring(6)); if (b == null) throw new IOException("sin datos"); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, new ByteArrayInputStream(b)); }
                 if (p.startsWith("tts/")) { File f = ttsFiles.get(p.substring(4)); if (f == null || !f.exists()) throw new IOException("sin voz"); return new WebResourceResponse("audio/wav", null, 200, "OK", h, new java.io.FileInputStream(f)); }
-                if (p.startsWith("media/")) { Uri m = media.get(p.substring(6)); if (m == null) throw new IOException("sin permiso"); if ("size".equals(u.getQuery())) { long n = -1; try (android.content.res.AssetFileDescriptor fd = getContentResolver().openAssetFileDescriptor(m, "r")) { if (fd != null) n = fd.getLength(); } return new WebResourceResponse("text/plain", "utf-8", 200, "OK", h, new ByteArrayInputStream(String.valueOf(n).getBytes())); }
+                if (p.startsWith("media/")) { Uri m = media.get(p.substring(6)); if (m == null) throw new IOException("sin permiso"); if ("size".equals(u.getQuery())) { long n = vidFile(m).length(); return new WebResourceResponse("text/plain", "utf-8", 200, "OK", h, new ByteArrayInputStream(String.valueOf(n).getBytes())); }
                     if ("vid".equals(u.getQuery()) || r.getRequestHeaders().containsKey("Range") || r.getRequestHeaders().containsKey("range")) return ranged(m, r, h);
                     if ("raw".equals(u.getQuery())) return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, getContentResolver().openInputStream(m)); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, photo(m)); }
                 if (p.matches("(e|s|fonts)/.*")) h.put("Cache-Control", "max-age=604800");
@@ -341,10 +341,23 @@ public class MainActivity extends Activity {
     private void drop(Job j) { j.file.delete(); File p = j.file.getParentFile(); if (p != null) p.delete(); }
 
     // Video por partes: el reproductor y el lector de MP4 piden rangos de bytes (no se carga el archivo entero).
+    /* El video elegido se copia una vez a la caché: algunos (Google Fotos, nube) llegan como un flujo que no deja saltar a otra parte, y el WebView necesita saltar */
+    private final Map<String, Object> vidLocks = new java.util.concurrent.ConcurrentHashMap<>();
+    private File vidFile(Uri m) throws IOException {
+        String key = Integer.toHexString(m.toString().hashCode()); File dir = new File(getCacheDir(), "vid"); dir.mkdirs(); File f = new File(dir, key + ".bin");
+        synchronized (vidLocks.computeIfAbsent(key, k -> new Object())) {
+            if (f.exists() && f.length() > 0) { f.setLastModified(System.currentTimeMillis()); return f; }
+            File[] old = dir.listFiles(); if (old != null && old.length >= 4) { java.util.Arrays.sort(old, (a, b) -> Long.compare(a.lastModified(), b.lastModified())); for (int i = 0; i < old.length - 3; i++) old[i].delete(); }
+            File tmp = new File(dir, key + ".part");
+            try (InputStream in = getContentResolver().openInputStream(m); java.io.OutputStream out = new java.io.FileOutputStream(tmp)) { if (in == null) throw new IOException("sin archivo"); byte[] b = new byte[1 << 20]; int n; while ((n = in.read(b)) > 0) out.write(b, 0, n); }
+            if (!tmp.renameTo(f)) throw new IOException("no se pudo copiar el video");
+            return f;
+        }
+    }
     private WebResourceResponse ranged(Uri m, WebResourceRequest r, Map<String, String> h) throws IOException {
         String rg = r.getRequestHeaders().get("Range"); if (rg == null) rg = r.getRequestHeaders().get("range");
-        /* el WebView ya recorta solo los pedidos con Range sobre lo que devolvemos: si además lo recortamos acá, se saltea dos veces y llegan bytes equivocados. Se entrega el archivo entero y el WebView hace el salto */ rg = null; final android.os.ParcelFileDescriptor pfd = getContentResolver().openFileDescriptor(m, "r"); if (pfd == null) throw new IOException("sin archivo");
-        long len = pfd.getStatSize(); long a = 0, b = len - 1;
+        /* el WebView ya recorta solo los pedidos con Range sobre lo que devolvemos: si además lo recortamos acá, se saltea dos veces y llegan bytes equivocados. Se entrega el archivo entero y el WebView hace el salto */ rg = null; final File vf = vidFile(m); final android.os.ParcelFileDescriptor pfd = android.os.ParcelFileDescriptor.open(vf, android.os.ParcelFileDescriptor.MODE_READ_ONLY);
+        long len = vf.length(); long a = 0, b = len - 1;
         if (rg != null && rg.startsWith("bytes=")) { String[] q = rg.substring(6).split("-", 2); try { if (!q[0].isEmpty()) a = Long.parseLong(q[0].trim()); if (q.length > 1 && !q[1].trim().isEmpty()) b = Math.min(len - 1, Long.parseLong(q[1].trim())); } catch (NumberFormatException e) { a = 0; b = len - 1; } }
         if (a > b || a >= len) { pfd.close(); h.put("Content-Range", "bytes */" + len); return new WebResourceResponse("text/plain", null, 416, "Range Not Satisfiable", h, new ByteArrayInputStream(new byte[0])); }
         java.io.FileInputStream fin = new java.io.FileInputStream(pfd.getFileDescriptor()); fin.getChannel().position(a); final long n = b - a + 1;
