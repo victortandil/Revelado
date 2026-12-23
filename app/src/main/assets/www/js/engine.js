@@ -30,10 +30,10 @@ export class Engine {
     this.view = { s: 1, x: 0, y: 0 }; this.pad = { t: 60, b: 160 }; this.op = null; this.stroke = null; this.pendMask = null; this.showMask = 1; this.maskUse = 1;
     this.cache = new Map(); this.bg = [.09, .09, .09]; this.tint = [.95, .3, .25]; this.on = {}; this.dirty = false;
     const mem = navigator.deviceMemory || 4; this.maxSide = Math.min(mem >= 4 ? 4096 : 3000, this.gl.maxTex); this.gpuBudget = Math.min((mem >= 6 ? 420 : 260) * 1e6, +(localStorage.getItem('gpub') || Infinity)); this.blobBudget = (mem >= 6 ? 700 : 400) * 1e6; this.gl.poolPx = this.gpuBudget < 300e6 ? 6e6 : 14e6; this.maskCap = 2560;
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.lost = true; this.gpuBudget = Math.max(120e6, this.gpuBudget * .6); try { localStorage.setItem('gpub', String(this.gpuBudget)); } catch (_) { } this.emit('lost'); });
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); console.warn('se perdió la placa gráfica'); this.lost = true; this.gpuBudget = Math.max(120e6, this.gpuBudget * .6); try { localStorage.setItem('gpub', String(this.gpuBudget)); } catch (_) { } this.emit('lost'); });
     canvas.addEventListener('webglcontextrestored', () => this.restoreCtx());
   }
-  async restoreCtx() {
+  async restoreCtx() { console.warn('placa gráfica recuperada');
     this.gl.init(); this.cache.clear(); this.stroke = this.pendMask = null; this.op = null; this.thumbT = null; this.lut = this.lutId = this.healT = this.rel = null; this.loading = 0;
     for (const r of this.refs) r.tex = null;
     this.undoS = this.undoS.filter(s => this.refsOf(s).every(r => r.blob)); this.redoS = [];
@@ -62,7 +62,7 @@ export class Engine {
   refsOf(s) { const l = s.layers.flatMap(y => y.clip ? [y.img, y.clip] : [y.img]); if (s.mask) l.push(s.mask); return l; }
   commit(ns, label = '') {
     this.undoS.push(this.state); this.state = { ...ns, label }; this.redoS = []; if (this.undoS.length > 40) this.undoS.shift(); this.chk = 1;
-    this.dirty = true; this.gc(); this.emit('change'); this.paint();
+    this.dirty = true; this.gc(); this.emit('change'); this.paint(); clearTimeout(this.rp); this.rp = setTimeout(() => this.paint(), 180); /* segundo dibujo: en algunos teléfonos el primero después de un cambio no llega a la pantalla */
   }
   patchLayer(p, label, i = this.state.active) { const layers = this.state.layers.slice(); layers[i] = { ...layers[i], ...p }; this.commit({ ...this.state, layers }, label); }
   live(p, i = this.state.active) { const layers = this.state.layers.slice(); layers[i] = { ...layers[i], ...p }; this.state = { ...this.state, layers }; this.paint(); }
@@ -202,7 +202,7 @@ export class Engine {
   applyOp(label) { const o = this.op; this.op = null; if (o) this.bake(o, label); }
 
   // ---------- dibujo en pantalla ----------
-  paint() { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.render(); }); }
+  paint() { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; try { this.render(); } catch (e) { console.error('dibujo: ' + e.message + ' | ' + String(e.stack || '').slice(0, 300)); } }); }
   compose(state, W, H, s2d, view) { // devuelve temporal WxH con todas las capas
     const G = this.gl; let a = G.tmp(W, H), b = G.tmp(W, H); G.clear(a);
     state.layers.forEach((l, i) => {
@@ -238,7 +238,17 @@ export class Engine {
     const t = this.compose(st, this.c.width, this.c.height, s2d, !this.compare), sk = this.stroke && this.stroke.mask;
     const mk = this.pendMask || (this.state.mask && this.state.mask.tex) || G.black;
     G.draw(this.P('view'), null, { uSrc: t, uMask: mk, uStroke: this.stroke ? this.stroke.tex : null, uStrokeSign: sk || 0, uToDoc: s2d, uRes: [this.c.width, this.c.height], uDocPx: [this.W, this.H], uBg: this.bg, uTint: this.tint, uShow: show, uOver: .5, uDpr: this.dpr() });
-    G.rel(t); if (this.chk) { this.chk = 0; if (G.g.getError() === G.g.OUT_OF_MEMORY) return this.oom(); } this.emit('painted');
+    G.rel(t);
+    if (this.chk) { this.chk = 0; const er = G.g.getError(); if (er === G.g.OUT_OF_MEMORY) return this.oom(); if (er) console.warn('webgl error ' + er + ' tras ' + (this.state.label || '')); this.blackCheck(); }
+    this.emit('painted');
+  }
+  blackCheck() { /* después de cada cambio: si la pantalla quedó toda negra, se avisa en el registro y se vuelve a dibujar sin lo guardado en caché */
+    try { const g = this.gl.g, W = this.c.width, H = this.c.height, b = new Uint8Array(4); let sum = 0; g.bindFramebuffer(g.FRAMEBUFFER, null);
+      for (const [fx, fy] of [[.5, .5], [.3, .4], [.7, .6], [.4, .7], [.6, .3]]) { g.readPixels(Math.floor(W * fx), Math.floor(H * fy), 1, 1, g.RGBA, g.UNSIGNED_BYTE, b); sum += b[0] + b[1] + b[2]; }
+      if (sum > 0) { this.blackN = 0; return; }
+      const s = this.state; console.warn('pantalla negra tras «' + (s.label || '') + '» capas ' + s.layers.length + ' máscara ' + (s.mask ? s.mask.w + 'x' + s.mask.h + (s.mask.tex ? '' : ' sin textura') : 'no') + ' pend ' + !!this.pendMask + ' trazo ' + !!this.stroke + ' op ' + (this.op && this.op.kind) + ' lienzo ' + W + 'x' + H + ' gpu ' + Math.round(this.gl.bytes / 1e6) + 'MB');
+      if ((this.blackN = (this.blackN || 0) + 1) <= 2) { for (const [, v] of this.cache) this.gl.del(v); this.cache.clear(); setTimeout(() => { this.chk = 1; this.paint(); }, 60); }
+    } catch (e) { console.warn('control de pantalla negra: ' + e.message); }
   }
   oom() { /* Android se quedó sin memoria gráfica sin avisar: se guarda lo actual y se reinicia la placa */
     if (this.lost) return; console.warn('memoria gráfica llena: se reinicia la placa'); const G = this.gl; this.gpuBudget = Math.max(120e6, this.gpuBudget * .6); G.poolPx = 5e6; try { localStorage.setItem('gpub', String(this.gpuBudget)); } catch (_) { }

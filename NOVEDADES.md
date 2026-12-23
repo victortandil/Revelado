@@ -1,3 +1,6 @@
+**Novedades 1.14.8**
+- Máscaras: después de cada cambio la imagen se vuelve a dibujar; si la pantalla quedó negra, la app lo detecta, lo anota en el registro de errores y redibuja sola
+
 **Novedades 1.14.7**
 - Videos: cada pedazo que pide el reproductor llega con el largo justo
 
