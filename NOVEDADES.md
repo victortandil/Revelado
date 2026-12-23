@@ -1,3 +1,8 @@
+**Novedades 1.14.1**
+- 50 canciones nuevas: Rock, Acción, Épica, Infantil, Romántica y Cumpleaños, más algunas cantadas (Happy Birthday, dos infantiles en castellano de Joaquín Díaz y una de 1929)
+- Plantillas nuevas: Operativo, Rock y Épico. Cumpleaños, Bebé y Mascota usan su música
+- Cada canción muestra su licencia: las CC BY piden nombrar al autor si publicás el video y las NC son solo para uso personal
+
 **Novedades 1.14.0**
 - Video: 18 efectos de momento (flash, distorsión, sacudida, golpe de zoom, zoom lento, ondas, estroboscopio, rebote, latido, video viejo y más), con vista previa en el ícono. Están en Efectos y se ponen donde está la línea blanca
 - Las plantillas ahora suman efectos en los cortes, al ritmo de la música y movimiento sobre las fotos
