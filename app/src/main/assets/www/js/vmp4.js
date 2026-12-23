@@ -10,13 +10,13 @@ const kid = (u, bx, t) => { for (const c of boxes(u, bx.a, bx.b)) if (c.t === t)
 const path = (u, bx, ...ts) => { let c = bx; for (const t of ts) { if (!c) return null; c = kid(u, c, t); } return c; };
 
 export async function readMp4(read, size) {
-  let off = 0, moov = null, guard = 0;
+  let off = 0, moov = null, guard = 0; const seen = [];
   while (off + 8 <= size && guard++ < 1000) {
     const h = await read(off, Math.min(size, off + 16)), v = new DataView(h.buffer, h.byteOffset, h.byteLength); let s = v.getUint32(0), hs = 8; const t = txt(h, 4);
     if (s === 1) { s = Number(v.getBigUint64(8)); hs = 16; } else if (s === 0) s = size - off;
-    if (s < 8) break; if (t === 'moov') { moov = await read(off + hs, off + s); break; } off += s;
+    seen.push(t + ':' + s); if (s < 8) break; if (t === 'moov') { moov = await read(off + hs, off + s); break; } off += s;
   }
-  if (!moov) throw new Error('No es un video MP4 que se pueda leer');
+  if (!moov) throw new Error('No es un video MP4 que se pueda leer (' + size + ' B; ' + seen.slice(0, 6).join(' ') + ')');
   const u = moov, V = new DataView(u.buffer, u.byteOffset, u.byteLength), root = { a: 0, b: u.length }, out = { video: null, audio: null, dur: 0 };
   const mv = kid(u, root, 'mvhd'); if (mv) { const ver = u[mv.a], ts = V.getUint32(mv.a + (ver ? 20 : 12)), d = ver ? Number(V.getBigUint64(mv.a + 24)) : V.getUint32(mv.a + 16); out.dur = d / ts; }
   for (const tr of boxes(u, 0, u.length)) {

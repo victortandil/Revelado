@@ -210,7 +210,12 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     let read, size, vurl;
     if (x instanceof Blob) { read = blobReader(x); size = x.size; vurl = URL.createObjectURL(x); }
     else { const u = x.url.replace(/#.*$/, ''); size = +(await (await fetch(u + '?size')).text()); if (!(size > 0)) throw new Error('No se pudo leer el video'); read = urlReader(u); vurl = u + '?vid'; }
-    const meta = await readMp4(read, size); if (!meta.video || !meta.video.codec) throw new Error('El video usa un formato que no se puede editar');
+    let meta; try { meta = await readMp4(read, size); } catch (e) {
+      if (x instanceof Blob) throw e;
+      /* si el teléfono no respeta la lectura por partes, se lee el archivo entero una vez */
+      const h = await read(0, 16).catch(() => new Uint8Array(0)); console.warn('video: lectura por partes falló', size, [...h].map(v => v.toString(16).padStart(2, '0')).join(' '), e.message);
+      const bl = await (await fetch(vurl)).blob(); read = blobReader(bl); size = bl.size; meta = await readMp4(read, size);
+    } if (!meta.video || !meta.video.codec) throw new Error('El video usa un formato que no se puede editar');
     const sup = await VideoDecoder.isConfigSupported(cfgOf(meta.video)).catch(() => ({ supported: false })); if (!sup.supported) throw new Error('Este teléfono no puede leer ese video (' + meta.video.fourcc + ')');
     const el = document.createElement('video'); el.preload = 'auto'; el.playsInline = true; el.src = vurl; await new Promise((r, j) => { el.onloadeddata = r; el.onerror = () => j(new Error('El video no se pudo abrir')); setTimeout(r, 8000); });
     const dur = meta.dur || el.duration || 1; return { k: 'v', src: { read, size, meta, el, vurl }, a: 0, b: dur, sp: 1, rev: false, vol: 1, tr: null };
