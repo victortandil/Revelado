@@ -142,7 +142,7 @@ def app():
         w.js('__VID.hide()')
     except Exception as e: log('video: falló', str(e)[:500])
     log('registro IA', w.js('return I.all().filter(e=>/IA|nativo/.test(e.m)).map(e=>e.t+" "+e.m+(e.n?" x"+e.n:""))')); log('errores', w.js('return I.all().filter(e=>e.t=="error").map(e=>e.m+" | "+e.x.slice(0,200))'))
-    w.js('__back()'); w.js('__ui.openTool("texto");await new Promise(r=>setTimeout(r,1500));[...document.querySelectorAll(".tabs button")].find(b=>b.textContent=="Fondo").click();[...document.querySelectorAll(".tb button")].find(b=>b.textContent=="Redondeado").click()'); time.sleep(3); shot('6e_fondo'); w.js('__back()')
+    w.js('__back();await new Promise(r=>setTimeout(r,500));const b=[...document.querySelectorAll("#sheet button")].find(b=>/sin guardar/.test(b.textContent));if(b)b.click()'); time.sleep(1); w.js('__ui.openTool("texto");await new Promise(r=>setTimeout(r,1500));[...document.querySelectorAll(".tabs button")].find(b=>b.textContent=="Fondo").click();[...document.querySelectorAll(".tb button")].find(b=>b.textContent=="Redondeado").click()'); time.sleep(3); shot('6e_fondo'); w.js('__back()')
     log('descarga del modelo', w.js('const n=await import("/js/native.js");let u=0;const e=await n.getModel(v=>u=v);return [e||"bien",u,n.hasModel()]'))
     try: log('máxima calidad', w.js('await __E.undo();await __E.undo();const m=await __E.wand([[__E.W*.52,__E.H*.52,1]]);const t=performance.now();const ok=await __E.inpaint(m,{best:true});return [ok,Math.round(performance.now()-t)]')); time.sleep(2); shot('8c_maxima')
     except Exception as e: log('máxima calidad: no pudo en el emulador', str(e)[:300])

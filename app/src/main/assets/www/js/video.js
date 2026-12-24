@@ -196,6 +196,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   }
   function pause() { playing = false; cancelAnimationFrame(raf); stopMedia(); playB.innerHTML = icon('play'); }
   playB.onclick = () => playing ? pause() : play();
+  const grab = () => { if (playing) pause(); scrollLock = 0; }; tl.addEventListener('touchstart', grab, { passive: true }); tl.addEventListener('pointerdown', grab);
   tl.addEventListener('scroll', () => { if (scrollLock) { scrollLock--; return; } if (playing) pause(); seek(tl.scrollLeft / PPS, true); }, { passive: true });
 
   // ---------- línea de tiempo ----------
@@ -629,6 +630,13 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   // ---------- pantalla ----------
   function show() { boot(); root.hidden = false; $('#home').hidden = true; $('#ed').hidden = true; if (P && P.clips.length) { ui(); requestAnimationFrame(() => seek(t)); } }
   function hide() { if (playing) pause(); root.hidden = true; }
+  function free() { // descarta el video abierto y libera la memoria (videos, texturas y la placa gráfica del editor de video)
+    try { if (playing) pause(); stopMedia(); } catch (_) { }
+    const subs = []; if (P) { for (const c of P.clips) { subs.push(c); if (c.cells) for (const x of c.cells) if (x.c) subs.push(x.c); } for (const l of P.layers) if (l.c) subs.push(l.c); }
+    for (const c of subs) { try { if (c.src && c.src.el) { c.src.el.pause(); c.src.el.removeAttribute('src'); c.src.el.load(); } if (c.src && c.src.bmp && c.src.bmp.close) c.src.bmp.close(); if (c.src && c.src.vurl && c.src.vurl.startsWith('blob:')) URL.revokeObjectURL(c.src.vurl); } catch (_) { } }
+    if (music) { music.pause(); music = null; } P = null; hist = []; trCache = { key: null, urls: [] }; moCache = {}; sel = 0; t = 0; dock.replaceChildren(); track.replaceChildren(); $('#vundo').disabled = true;
+    if (G) { const del = x => { try { if (x && x.t) G.del(x); } catch (_) { } }; for (const c of subs) { if (c.src) del(c.src.tex); del(c.ptex); } for (const u of ups) del(u); ups.length = 2; ups[0] = ups[1] = null; del(prevTex); prevTex = null; for (const x of txC.values()) del(x.tex); txC.clear(); for (const o of G.pool.splice(0)) del(o); for (const [, v] of VE.cache) del(v); VE.cache.clear(); }
+  }
   async function start(items) { boot(); P = fresh(); hist = []; sel = 0; t = 0; tab = 'Cortar'; $('#vundo').disabled = true; if (music) { music.pause(); music = null; } root.hidden = false; $('#home').hidden = true; dock.replaceChildren(); track.replaceChildren(); const ok = await addItems(items, 0); hist = []; $('#vundo').disabled = true; if (!ok) { root.hidden = true; D.home(); return; } show(); seek(0); }
   async function begin() {
     const go = async kind => { D.closeSheet(); if (kind === 'v') { const x = await D.nat.pickVideo(); if (x) start([{ video: true, x }]); } else { const L = await D.nat.pickImages(30); if (L.length) start(L.map(x => ({ video: false, x }))); } };
@@ -636,6 +644,8 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   }
   $('#vback').innerHTML = icon('arrow-left'); $('#vback').onclick = () => api.back(); $('#vundo').innerHTML = icon('undo-2'); $('#vundo').onclick = () => { if (!hist.length) return; P = hist.pop(); $('#vundo').disabled = !hist.length; sel = clamp(sel, 0, P.clips.length - 1); ui(); seek(Math.min(t, total())); }; $('#vok').onclick = saveSheet; playB.innerHTML = icon('play');
   addEventListener('resize', () => { if (!root.hidden) draw(); });
-  const api = { open: begin, openWith: lines => start(lines.map(u => ({ video: u.includes('#video'), x: u.includes('#video') ? { url: u } : null, url: u }))).catch(e => D.toast(e.message)), start, show, hide, get shown() { return !root.hidden; }, back() { if (pmode === 'zone') { pmode = null; ui(); return; } hide(); D.home(); }, get P() { return P; }, seek, get t() { return t; }, draw, encode: q => encodeVideo(q), frameCanvas, track: trackFaces, walk, pause, play, useTpl, autoSubs, mix: mixAudio, get tab() { return tab; }, set tab(x) { tab = x; ui(); }, get VE() { return VE; } };
+  const api = { open: begin, openWith: lines => start(lines.map(u => ({ video: u.includes('#video'), x: u.includes('#video') ? { url: u } : null, url: u }))).catch(e => D.toast(e.message)), start, show, hide, get shown() { return !root.hidden; }, back() { if (pmode === 'zone') { pmode = null; ui(); return; } if (playing) pause();
+      D.sheet('¿Salir del video?', h('p', { textContent: 'Si salís, se descarta lo que hiciste y se libera la memoria. Para guardarlo primero, tocá Guardar.' }), h('div.act', {}, D.bt('Seguir editando', () => D.closeSheet()), D.bt('Salir sin guardar', () => { D.closeSheet(); free(); hide(); D.home(); }, true))); },
+    free, get P() { return P; }, seek, get t() { return t; }, draw, encode: q => encodeVideo(q), frameCanvas, track: trackFaces, walk, pause, play, useTpl, autoSubs, mix: mixAudio, get tab() { return tab; }, set tab(x) { tab = x; ui(); }, get VE() { return VE; } };
   return api;
 }

@@ -298,6 +298,8 @@ public class MainActivity extends Activity {
             java.util.List<org.json.JSONObject> l = new java.util.ArrayList<>(); for (int i = 0; i < a.length(); i++) l.add(a.optJSONObject(i)); l.sort((u, v) -> Long.compare(u.optLong("d"), v.optLong("d"))); return new org.json.JSONArray(l).toString();
         }
         @JavascriptInterface public void exit() { runOnUiThread(() -> moveTaskToBack(true)); }
+        /* salir de verdad: se cierra la app y Android recupera toda la memoria */
+        @JavascriptInterface public void exitApp() { runOnUiThread(() -> { finishAndRemoveTask(); new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> android.os.Process.killProcess(android.os.Process.myPid()), 300); }); }
         @JavascriptInterface public void bars(boolean dark, String color) {
             runOnUiThread(() -> {
                 try { root.setBackgroundColor(Color.parseColor(color)); } catch (Exception e) { root.setBackgroundColor(Color.rgb(0x17, 0x17, 0x17)); }

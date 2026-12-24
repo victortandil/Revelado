@@ -1,3 +1,9 @@
+**Novedades 1.17.1**
+- Al deslizar la línea de tiempo mientras se reproduce, el video se pausa y se queda en el lugar elegido
+- Atrás en el editor de fotos o de video pregunta si querés cancelar la edición. Si salís, se libera la memoria
+- Atrás en el menú principal pregunta si querés salir de Revelado. Si salís, la app se cierra del todo y libera la memoria
+- Transiciones y efectos más livianos para la placa gráfica
+
 **Novedades 1.17.0**
 - Nueva pestaña Fundidos: todo el video o un solo clip aparece y se va de a poco, a negro o a blanco
 - 10 transiciones nuevas (42 en total): reloj, rombo, abrir al medio, abrir de arriba, rayas diagonales, mosaico en escalera, por luces, destello blanco, deslizar en diagonal y latido
