@@ -1,3 +1,12 @@
+**Novedades 1.21.0**
+- Proyectos guardados: al salir de un video podés guardarlo y seguirlo después (Video › Proyectos guardados). La app guarda su propia copia de los videos, así abre aunque reinicies el teléfono
+- Estabilizar: Encuadre › Estabilizar este clip. Mide el temblor, lo cancela y acerca un poco para que no se vean los bordes
+- Quitar ruido de fondo (viento, motor): Sonido › deslizador de cada clip. Se escucha en la vista previa y se graba
+- Velocidad por tramos: Velocidad › Cámara lenta acá / Rápido acá / Muy rápido acá, con una rampa corta para que no salte
+- Textos, stickers y videos encima: con dos dedos se agrandan, se achican y se giran (con imán a 0, 90 y 180 grados). Al moverlos aparecen líneas guía y se imantan al centro
+- Los videos grandes que no son HDR (4K o 60 cuadros) también se achican a 1080 y 30 cuadros al abrirlos. Si no se puede, se edita el original
+- 9 plantillas nuevas: Deportes, Patrulla nocturna, Navidad, Año nuevo, Fiesta infantil, Casamiento, Egresados, Entrenamiento y Receta
+
 **Novedades 1.20.3**
 - Grabar más rápido: los videos HDR del teléfono (4K, 60 cuadros) se convierten a 1080 del lado corto y 30 cuadros al abrirlos, así se leen hasta 8 veces más rápido al editar y grabar. Si el teléfono no puede achicarlos, se convierten como antes
 - Si el lector del video se traba, se reabre primero con el del teléfono (rápido) y solo después por software, que es mucho más lento y calienta el teléfono

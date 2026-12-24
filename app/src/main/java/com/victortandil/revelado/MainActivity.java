@@ -176,7 +176,7 @@ public class MainActivity extends Activity {
             try {
                 if (p.startsWith("aiout/")) { byte[] b = blobs.remove(p.substring(6)); if (b == null) throw new IOException("sin datos"); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, new ByteArrayInputStream(b)); }
                 if (p.startsWith("tts/")) { File f = ttsFiles.get(p.substring(4)); if (f == null || !f.exists()) throw new IOException("sin voz"); return new WebResourceResponse("audio/wav", null, 200, "OK", h, new java.io.FileInputStream(f)); }
-                if (p.startsWith("media/")) { Uri m = media.get(p.substring(6)); if (m == null) throw new IOException("sin permiso"); if ("size".equals(u.getQuery())) { long n = vidFile(m).length(); return new WebResourceResponse("text/plain", "utf-8", 200, "OK", h, new ByteArrayInputStream(String.valueOf(n).getBytes())); }
+                if (p.startsWith("media/") || p.startsWith("keep/")) { Uri m = p.startsWith("keep/") ? keepUri(p.substring(5)) : media.get(p.substring(6)); if (m == null) throw new IOException("sin permiso"); if ("size".equals(u.getQuery())) { long n = vidFile(m).length(); return new WebResourceResponse("text/plain", "utf-8", 200, "OK", h, new ByteArrayInputStream(String.valueOf(n).getBytes())); }
                     if (u.getQuery() != null && u.getQuery().startsWith("r=")) { /* pedazo pedido por la app, sin encabezado Range: el WebView no lo toca */
                         String[] q = u.getQuery().substring(2).split("-"); File vf = vidFile(m); long a0 = Long.parseLong(q[0]), b0 = Math.min(vf.length() - 1, Long.parseLong(q[1])); int n = (int) Math.max(0, b0 - a0 + 1); byte[] buf = new byte[n];
                         try (java.io.RandomAccessFile raf = new java.io.RandomAccessFile(vf, "r")) { raf.seek(a0); raf.readFully(buf); }
@@ -299,6 +299,13 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public void exit() { runOnUiThread(() -> moveTaskToBack(true)); }
         /* salir de verdad: se cierra la app y Android recupera toda la memoria */
+        @JavascriptInterface public void keepVideo(String id, String url) {
+            new Thread(() -> { try { int i = url.indexOf("media/"), j = url.indexOf("keep/"); if (j >= 0) { js("r", id, url.replaceAll("[?#].*$", "")); return; } Uri m = i < 0 ? null : media.get(url.substring(i + 6).replaceAll("[?#].*$", "")); if (m == null) { js("r", id, null); return; }
+                File src = vidFile(m), dir = new File(getFilesDir(), "proj"); dir.mkdirs(); String n = Long.toHexString(m.toString().hashCode() & 0xffffffffL) + Long.toHexString(src.length() & 0xffffffL) + ".mp4"; File f = new File(dir, n);
+                if (!f.exists() || f.length() != src.length()) { File tmp = new File(dir, n + ".part"); try (InputStream in = new java.io.FileInputStream(src); java.io.OutputStream out = new java.io.FileOutputStream(tmp)) { byte[] b = new byte[1 << 20]; int k; while ((k = in.read(b)) > 0) out.write(b, 0, k); } if (!tmp.renameTo(f)) throw new IOException("no se pudo copiar"); }
+                js("r", id, BASE + "keep/" + n); } catch (Exception e) { Log.e("Revelado", "guardar video del proyecto", e); js("r", id, null); } }).start();
+        }
+        @JavascriptInterface public void dropKept(String names) { File dir = new File(getFilesDir(), "proj"); for (String n : names.split(",")) if (n.matches("[0-9a-f]{1,16}\\.mp4")) new File(dir, n).delete(); }
         @JavascriptInterface public void exitApp() { runOnUiThread(() -> { finishAndRemoveTask(); new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> android.os.Process.killProcess(android.os.Process.myPid()), 300); }); }
         @JavascriptInterface public void bars(boolean dark, String color) {
             runOnUiThread(() -> {
@@ -358,7 +365,10 @@ public class MainActivity extends Activity {
     // Video por partes: el reproductor y el lector de MP4 piden rangos de bytes (no se carga el archivo entero).
     /* El video elegido se copia una vez a la caché: algunos (Google Fotos, nube) llegan como un flujo que no deja saltar a otra parte, y el WebView necesita saltar */
     private final Map<String, Object> vidLocks = new java.util.concurrent.ConcurrentHashMap<>();
+    /* videos de proyectos guardados: una copia propia de la app, que sigue estando aunque se reinicie el teléfono */
+    private Uri keepUri(String n) { if (!n.matches("[0-9a-f]{1,16}\\.mp4")) return null; File f = new File(new File(getFilesDir(), "proj"), n); return f.exists() ? Uri.fromFile(f) : null; }
     private File vidFile(Uri m) throws IOException {
+        if ("file".equals(m.getScheme()) && m.getPath() != null && m.getPath().startsWith(new File(getFilesDir(), "proj").getPath())) return new File(m.getPath()); /* copia propia de un proyecto: no hace falta copiarla de nuevo */
         String key = Integer.toHexString(m.toString().hashCode()); File dir = new File(getCacheDir(), "vid"); dir.mkdirs(); File f = new File(dir, key + ".bin");
         synchronized (vidLocks.computeIfAbsent(key, k -> new Object())) {
             if (f.exists() && f.length() > 0) { f.setLastModified(System.currentTimeMillis()); return f; }
