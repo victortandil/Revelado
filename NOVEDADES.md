@@ -1,3 +1,8 @@
+**Novedades 1.20.1**
+- Guardar video: el sonido se graba primero y con límite de tiempo; si el grabador de sonido del teléfono no responde se prueba otro formato, y si tampoco, el video sale mudo en vez de quedarse colgado
+- Las barras de progreso muestran el porcentaje (al grabar video es el avance real, cuadro por cuadro)
+- Textos, stickers y videos o fotos encima se mueven con el dedo sobre la vista previa: elegí la capa y arrastrala
+
 **Novedades 1.20.0**
 - Empezar vacío: un video sin nada en el que vas sumando capas (videos, fotos, textos, stickers, música, sonidos, voces, efectos). El fondo dura lo que dure lo más largo
 - Nueva pestaña Agregar con todo lo que se puede sumar

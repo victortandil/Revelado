@@ -12,8 +12,11 @@ export function bindPress() {
   document.addEventListener('click', e => { const b = e.target.closest('.ok,.done,.pr,#bexp,#hopen'); if (b && e.clientX) burst(e.clientX, e.clientY, 11, 54); }, true);
 }
 // barra que avanza según lo que tardó la última vez; termina cuando termina el trabajo de verdad
-export function bar(key, guess = 1500) {
-  let mem = {}; try { mem = JSON.parse(localStorage.getItem('rvt') || '{}'); } catch (_) { } const est = mem[key] || guess, el = document.createElement('div'), f = document.createElement('div'), t0 = performance.now(); el.className = 'pb'; f.className = 'pf'; f.innerHTML = '<b></b>'; el.append(f);
-  requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transition = `transform ${est * 1.15}ms cubic-bezier(.15,.5,.5,1)`; f.style.transform = 'translateX(-8%)'; }));
-  return { el, done() { mem[key] = Math.round(performance.now() - t0); try { localStorage.setItem('rvt', JSON.stringify(mem)); } catch (_) { } f.style.transition = 'transform .16s'; f.style.transform = 'none'; } };
+export function bar(key, guess = 1500) { // barra de progreso: estimada por el tiempo de la vez anterior, o real si se llama set(x); muestra el porcentaje
+  let mem = {}; try { mem = JSON.parse(localStorage.getItem('rvt') || '{}'); } catch (_) { } const est = mem[key] || guess, el = document.createElement('div'), f = document.createElement('div'), pc = document.createElement('div'), t0 = performance.now(); el.className = 'pb'; f.className = 'pf'; f.innerHTML = '<b></b>'; el.append(f); pc.className = 'pct'; let real = false;
+  const wrap = document.createElement('div'); wrap.append(el, pc);
+  const tick = setInterval(() => { if (real) return; const x = 1 - Math.exp(-(performance.now() - t0) / (est * .6)); pc.textContent = '≈ ' + Math.min(97, Math.round(x * 100)) + ' %'; }, 250);
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (real) return; f.style.transition = `transform ${est * 1.15}ms cubic-bezier(.15,.5,.5,1)`; f.style.transform = 'translateX(-8%)'; }));
+  return { el: wrap, set(x) { x = Math.max(0, Math.min(1, x)); if (!real) { real = true; f.style.transition = 'transform .25s linear'; } f.style.transform = `translateX(${-(1 - x) * 100}%)`; pc.textContent = Math.floor(x * 100) + ' %'; },
+    done() { clearInterval(tick); if (!real) { mem[key] = Math.round(performance.now() - t0); try { localStorage.setItem('rvt', JSON.stringify(mem)); } catch (_) { } } pc.textContent = '100 %'; f.style.transition = 'transform .16s'; f.style.transform = 'none'; } };
 }
