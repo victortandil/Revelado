@@ -1,3 +1,7 @@
+**Novedades 1.23.1**
+- Borrar algo del video, mejorado: la app mira primero cómo es el fondo. Con fondo con textura (árboles, calle, gente) usa en cada lugar el fondo de los cuadros donde no había nada. Con fondo parejo (pared, cielo) detecta la figura entera de lo que pasa, incluidas sus partes lisas, y rellena con IA solo lo que nunca quedó a la vista
+- El parche ajusta su color al de cada cuadro, así no queda un recuadro de otro tono
+
 **Novedades 1.23.0**
 - Congelar cuadro: Velocidad › Congelar este cuadro (2 segundos quieto en la línea)
 - Volumen parejo: Sonido › Igualar volumen de todos
