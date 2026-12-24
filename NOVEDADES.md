@@ -1,3 +1,7 @@
+**Novedades 1.20.2**
+- Vista previa: si el reproductor de un tramo se va a otra parte del video (pasaba después de un par de transiciones), vuelve solo a su tramo; el tiempo ya no se queda clavado y las transiciones siguen apareciendo
+- Collage de video: se ven los indicadores blancos en los bordes que se pueden arrastrar, como en el de fotos
+
 **Novedades 1.20.1**
 - Guardar video: el sonido se graba primero y con límite de tiempo; si el grabador de sonido del teléfono no responde se prueba otro formato, y si tampoco, el video sale mudo en vez de quedarse colgado
 - Las barras de progreso muestran el porcentaje (al grabar video es el avance real, cuadro por cuadro)
