@@ -1,3 +1,15 @@
+**Novedades 1.23.0**
+- Congelar cuadro: Velocidad › Congelar este cuadro (2 segundos quieto en la línea)
+- Volumen parejo: Sonido › Igualar volumen de todos
+- Efectos de voz: Robot, Eco, Ardilla, Grave, Radio y Cueva, para el sonido de cada clip (Sonido) y para las voces agregadas (Capa)
+- Grabar tu voz: Sonido › Grabar tu voz. El video se reproduce sin sonido mientras hablás y la voz queda como una capa
+- Pantalla verde: en un video o foto encima, Verde o Azul con «Cuánto fondo quitar» y «Borde suave»
+- Quitar el fondo con IA (sin pantalla verde) en un video o foto encima, cuadro por cuadro
+- Puntos clave: en Capa, «Punto clave acá»; después andá a otro momento y mové, agrandá o girá la capa con el dedo, y se anima sola entre los puntos
+- Seguir algo del video: poné un texto o sticker encima de algo y se mueve solo siguiéndolo
+- Vertical siguiendo a la persona: Encuadre › pasa a 9:16 y el encuadre sigue la cara
+- Borrar algo del video: en Tapar, modo Borrar. Usa el fondo de otros cuadros para lo que se mueve, y la IA para lo quieto (con la cámara quieta)
+
 **Novedades 1.22.0**
 - Cielo nuevo (Efectos): encuentra el cielo con la profundidad y lo cambia por celeste con nubes, atardecer, hora dorada, noche estrellada, tormenta o pastel. Con «Otras nubes» y «Tono de la foto» para que el resto combine
 - Iluminar caras (Efectos): levanta las sombras solo en las caras, con un toque de calidez

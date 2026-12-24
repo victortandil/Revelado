@@ -111,6 +111,12 @@ public class MainActivity extends Activity {
         web.setWebViewClient(new Client());
         web.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onConsoleMessage(ConsoleMessage m) { Log.i("Revelado", m.messageLevel() + " " + m.message() + " @" + m.sourceId() + ":" + m.lineNumber()); return true; }
+            /* micrófono para "Grabar voz": solo lo pide la página propia de la app, y Android le pregunta a la persona la primera vez */
+            @Override public void onPermissionRequest(final android.webkit.PermissionRequest r) { runOnUiThread(() -> {
+                boolean mic = false; for (String x : r.getResources()) if (android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(x)) mic = true;
+                if (!mic || r.getOrigin() == null || !BASE.startsWith(r.getOrigin().toString().replaceAll("/$", ""))) { r.deny(); return; }
+                if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) { r.grant(new String[] { android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE }); return; }
+                micReq = r; requestPermissions(new String[] { android.Manifest.permission.RECORD_AUDIO }, 77); }); }
         });
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
         web.loadUrl(BASE + "index.html");
@@ -476,6 +482,8 @@ public class MainActivity extends Activity {
         }
     }
 
+    private android.webkit.PermissionRequest micReq;
+    @Override public void onRequestPermissionsResult(int q, String[] p, int[] g) { super.onRequestPermissionsResult(q, p, g); if (q == 77 && micReq != null) { if (g.length > 0 && g[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) micReq.grant(new String[] { android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE }); else micReq.deny(); micReq = null; } }
     @Override protected void onActivityResult(int q, int r, Intent d) {
         super.onActivityResult(q, r, d);
         if (q == PICK) { String id = pickId; pickId = null; if (id != null) js("r", id, r == RESULT_OK && d != null && d.getData() != null ? expose(d.getData()) : null); }

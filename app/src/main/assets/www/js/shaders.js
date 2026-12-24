@@ -125,6 +125,8 @@ export const SH = {
   vover: () => HEAD + `uniform sampler2D uSrc,uO;uniform float uK;void main(){vec4 b=texture(uSrc,vUv),a=texture(uO,vUv)*uK;o=vec4(a.rgb+b.rgb*(1.-a.a),1.);}`,
   vfill: () => HEAD + `uniform vec3 uC;void main(){o=vec4(uC,1.);}`,
   vcell: () => HEAD + `uniform sampler2D uSrc,uPrev;uniform mat3 uM;uniform vec4 uR;uniform float uRad,uAsp;void main(){vec4 b=texture(uPrev,vUv);vec2 p=(vUv-uR.xy-uR.zw*.5)*vec2(uAsp,1.),hs=uR.zw*.5*vec2(uAsp,1.),q=abs(p)-hs+uRad;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-uRad,m=1.-smoothstep(-.0012,.0012,d);vec2 qq=(uM*vec3(vUv,1)).xy;if(qq.x<0.||qq.y<0.||qq.x>1.||qq.y>1.)m=0.;vec4 a=texture(uSrc,qq);o=vec4(mix(b.rgb,a.rgb,m),1.);}`,
+  vmaska: () => HEAD + `uniform sampler2D uSrc,uM;void main(){vec4 c=texture(uSrc,vUv);float m=texture(uM,vUv).r;o=c*m;}`,
+  vkey: () => HEAD + `uniform sampler2D uSrc;uniform vec3 uC;uniform float uT,uS;vec2 cc(vec3 c){return vec2(-.1687*c.r-.3313*c.g+.5*c.b,.5*c.r-.4187*c.g-.0813*c.b);}void main(){vec4 c=texture(uSrc,vUv);vec3 r=c.rgb/max(c.a,.001);float d=distance(cc(r),cc(uC));float a=smoothstep(uT,uT+uS,d);float sp=1.-smoothstep(uT,uT+uS*2.5,d);if(uC.g>uC.r&&uC.g>uC.b)r.g=mix(r.g,min(r.g,max(r.r,r.b)),sp);else if(uC.b>uC.r)r.b=mix(r.b,min(r.b,max(r.r,r.g)),sp);a*=c.a;o=vec4(r*a,a);}`,
   vovera: () => HEAD + `uniform sampler2D uSrc,uO;uniform mat3 uM;uniform float uK,uRev;void main(){vec4 b=texture(uSrc,vUv);vec2 q=(uM*vec3(vUv,1)).xy;vec4 a=vec4(0);if(q.x>=0.&&q.y>=0.&&q.x<=1.&&q.y<=1.)a=texture(uO,q)*uK*(1.-smoothstep(uRev-.015,uRev,q.x));o=vec4(a.rgb+b.rgb*(1.-a.a),1.);}`,
   vtrans: () => HEAD + `uniform sampler2D uA,uB;uniform float uP,uAsp;uniform int uK;
 vec4 A(vec2 q){return (q.x<0.||q.y<0.||q.x>1.||q.y>1.)?vec4(0,0,0,1):texture(uA,q);}
