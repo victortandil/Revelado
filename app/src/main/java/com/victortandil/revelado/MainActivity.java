@@ -379,12 +379,19 @@ public class MainActivity extends Activity {
                 .setVideoMimeType(androidx.media3.common.MimeTypes.VIDEO_H264).setAudioMimeType(androidx.media3.common.MimeTypes.AUDIO_AAC)
                 .addListener(new androidx.media3.transformer.Transformer.Listener() {
                     @Override public void onCompleted(androidx.media3.transformer.Composition c, androidx.media3.transformer.ExportResult r) { Log.i("Revelado", "video convertido, modo " + k); js("r", id, expose(Uri.fromFile(out))); }
-                    @Override public void onError(androidx.media3.transformer.Composition c, androidx.media3.transformer.ExportResult r, androidx.media3.transformer.ExportException e) { Log.e("Revelado", "convertir video, modo " + k, e); out.delete(); if (k + 1 < HDR_MODES.length) runOnUiThread(() -> convertTry(id, m, k + 1)); else js("r", id, null); }
+                    @Override public void onError(androidx.media3.transformer.Composition c, androidx.media3.transformer.ExportResult r, androidx.media3.transformer.ExportException e) { Log.e("Revelado", "convertir video, modo " + k, e); out.delete(); if (k + 1 < HDR_MODES.length * 2) runOnUiThread(() -> convertTry(id, m, k + 1)); else js("r", id, null); }
                 }).build();
-            androidx.media3.transformer.EditedMediaItem item = new androidx.media3.transformer.EditedMediaItem.Builder(androidx.media3.common.MediaItem.fromUri(m)).build();
-            androidx.media3.transformer.Composition comp = new androidx.media3.transformer.Composition.Builder(new androidx.media3.transformer.EditedMediaItemSequence(java.util.Collections.singletonList(item))).setHdrMode(HDR_MODES[k]).build();
+            androidx.media3.transformer.EditedMediaItem.Builder ib = new androidx.media3.transformer.EditedMediaItem.Builder(androidx.media3.common.MediaItem.fromUri(m));
+            if ((k & 1) == 0) { /* primero se prueba achicando a 1080 del lado corto y a 30 cuadros por segundo: un video 4K de 60 cuadros tarda 8 veces más en leerse al editar y grabar; si falla, se convierte sin achicar */
+                int sw = 0, sh = 0; android.media.MediaMetadataRetriever mr = new android.media.MediaMetadataRetriever(); try { mr.setDataSource(this, m); sw = Integer.parseInt(mr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH)); sh = Integer.parseInt(mr.extractMetadata(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT)); } catch (Exception ignored) { } finally { try { mr.release(); } catch (Exception ignored) { } }
+                java.util.List<androidx.media3.common.Effect> fx = new java.util.ArrayList<>(); fx.add(androidx.media3.effect.FrameDropEffect.createDefaultFrameDropEffect(30f));
+                int sm = Math.min(sw, sh); if (sm > 1080) { float sc = 1080f / sm; fx.add(new androidx.media3.effect.ScaleAndRotateTransformation.Builder().setScale(sc, sc).build()); }
+                ib.setEffects(new androidx.media3.transformer.Effects(java.util.Collections.emptyList(), fx)); Log.i("Revelado", "convertir achicando " + sw + "x" + sh);
+            }
+            androidx.media3.transformer.EditedMediaItem item = ib.build();
+            androidx.media3.transformer.Composition comp = new androidx.media3.transformer.Composition.Builder(new androidx.media3.transformer.EditedMediaItemSequence(java.util.Collections.singletonList(item))).setHdrMode(HDR_MODES[k >> 1]).build();
             t.start(comp, out.getAbsolutePath());
-        } catch (Exception e) { Log.e("Revelado", "convertir video", e); if (k + 1 < HDR_MODES.length) convertTry(id, m, k + 1); else js("r", id, null); }
+        } catch (Exception e) { Log.e("Revelado", "convertir video", e); if (k + 1 < HDR_MODES.length * 2) convertTry(id, m, k + 1); else js("r", id, null); }
     }
     private WebResourceResponse ranged(Uri m, WebResourceRequest r, Map<String, String> h) throws IOException {
         String rg = r.getRequestHeaders().get("Range"); if (rg == null) rg = r.getRequestHeaders().get("range");

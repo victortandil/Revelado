@@ -1,3 +1,8 @@
+**Novedades 1.20.3**
+- Grabar más rápido: los videos HDR del teléfono (4K, 60 cuadros) se convierten a 1080 del lado corto y 30 cuadros al abrirlos, así se leen hasta 8 veces más rápido al editar y grabar. Si el teléfono no puede achicarlos, se convierten como antes
+- Si el lector del video se traba, se reabre primero con el del teléfono (rápido) y solo después por software, que es mucho más lento y calienta el teléfono
+- Al terminar de grabar queda en el registro cuánto tardó y en qué parte (leer, dibujar, grabar), para seguir afinando
+
 **Novedades 1.20.2**
 - Vista previa: si el reproductor de un tramo se va a otra parte del video (pasaba después de un par de transiciones), vuelve solo a su tramo; el tiempo ya no se queda clavado y las transiciones siguen apareciendo
 - Collage de video: se ven los indicadores blancos en los bordes que se pueden arrastrar, como en el de fotos

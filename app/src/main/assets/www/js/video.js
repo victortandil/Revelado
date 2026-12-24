@@ -23,10 +23,11 @@ let uidN = 1; const uid = () => uidN++;
 
 // ---------- lectura de un clip cuadro por cuadro ----------
 const cfgOf = v => ({ codec: v.codec, codedWidth: v.cw, codedHeight: v.ch, ...(v.desc ? { description: v.desc } : {}), ...(globalThis.__vsw ? { hardwareAcceleration: 'prefer-software' } : {}) }); /* __vsw: solo para el emulador, cuyo decodificador del anfitrión se cae */
+const STATS = { re: 0, sw: false, rd: 0, gpu: 0, enc: 0 };
 class Reader { // hacia adelante: devuelve el cuadro que se ve en el tiempo t (en segundos del archivo)
   constructor(src) { this.s = src; this.v = src.meta.video; this.q = []; this.cur = null; this.err = null; this.end = false; this.dec = null; }
   async open(t0) { const S = this.v.samples; let i = 0; for (let k = 0; k < S.length; k++) if (S[k].k && S[k].t <= t0 + 1e-3) i = k; this.i = i; this.last = performance.now(); const dec = this.dec = new VideoDecoder({ output: f => { if (this.dec !== dec) { f.close(); return; } this.q.push(f); this.last = performance.now(); }, error: e => { if (this.dec === dec) this.err = e; } }); dec.configure(this.sw ? { ...cfgOf(this.v), hardwareAcceleration: 'prefer-software' } : cfgOf(this.v)); }
-  async recover(t) { /* el decodificador del teléfono se trabó (pasa si se le retienen cuadros): se reabre por software desde el cuadro clave anterior */ console.warn('video: decodificador trabado, se reabre' + (this.sw ? '' : ' por software')); for (const f of this.q) f.close(); this.q = []; try { this.dec.close(); } catch (_) { } this.sw = true; this.end = false; this.err = null; await this.open(t); }
+  async recover(t) { /* el decodificador del teléfono se trabó (pasa si se le retienen cuadros): se reabre por software desde el cuadro clave anterior */ this.hw = (this.hw || 0) + 1; const soft = this.hw > 2; console.warn('video: decodificador trabado, se reabre' + (soft ? ' por software (más lento)' : '')); STATS.re++; if (soft) STATS.sw = true; for (const f of this.q) f.close(); this.q = []; try { this.dec.close(); } catch (_) { } this.sw = soft; /* primero se reabre el del teléfono (rápido); por software solo si se traba de nuevo: un 4K por software tarda más de un segundo por cuadro */ this.end = false; this.err = null; await this.open(t); }
   async feed() {
     const S = this.v.samples, a = this.i; let b = a + 1, sz = S[a].s; while (b < S.length && b - a < 4 && S[b].o === S[b - 1].o + S[b - 1].s && sz + S[b].s < 6e6) { sz += S[b].s; b++; }
     const buf = await this.s.read(S[a].o, S[b - 1].o + S[b - 1].s), o0 = S[a].o;
@@ -562,13 +563,13 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
       await fontsReady([P.sub.st, ...LK('text').map(x => x.st)]);
       for (let fi = 0; fi < N; fi++) {
         const tt = from + fi / fps, L = locate(tt); for (const [c, r] of R) { const j = r.own ?? P.clips.indexOf(c); if (j < L.i - (L.prev ? 1 : 0)) { r.close(); R.delete(c); } }
-        const [tex, A] = await texOf(L.c, L.lt, 0); if (!tex) continue; let tr = null;
+        const tR = performance.now(); const [tex, A] = await texOf(L.c, L.lt, 0); if (!tex) continue; let tr = null;
         if (L.prev) { const [t2, A2] = await texOf(L.prev.c, L.prev.lt, 1); if (t2) tr = { src: t2, A: A2, p: L.prev.p, k: L.prev.k }; }
         const pvm = new Map(); let pk = 0; for (const l of P.layers) { if (l.k !== 'pv' || tt < l.t0 - 1e-3 || tt > l.t1 + 1e-3) continue; pk++;
           if (l.c.k === 'p') { pvm.set(l, bmpTex(l.c.src)); continue; } const st = pvT(l, tt); let r = R.get(l.c); if (r && r.last != null && st < r.last - .05) { r.close(); R.delete(l.c); r = null; } if (!r) { r = new Reader(l.c.src); r.own = 1e9; await r.open(st); R.set(l.c, r); } r.last = st;
           const f = await r.at(st); if (!f) continue; const raw = upload(f, f.displayWidth, f.displayHeight, 200 + pk), rot = l.c.src.meta.video.rot || 0, uw = rot % 180 ? raw.h : raw.w, uh = rot % 180 ? raw.w : raw.h, key = 'pv' + pk;
           if (!R2[key] || !R2[key].t || R2[key].w !== uw || R2[key].h !== uh) { G.del(R2[key]); R2[key] = G.tex(uw, uh); } G.draw(VE.P('vwarp'), R2[key], { uSrc: raw, uA: RM[rot] }); pvm.set(l, R2[key]); }
-        n++; const a = frame(tex, A, W, H, tt, pvm.size ? { ...o, pv: pvm } : o, tr); await each(a, W, H, fi, tt); G.rel(a); onp && onp(fi / N);
+        const tG = performance.now(); STATS.rd += tG - tR; n++; const a = frame(tex, A, W, H, tt, pvm.size ? { ...o, pv: pvm } : o, tr); const tE = performance.now(); STATS.gpu += tE - tG; await each(a, W, H, fi, tt); STATS.enc += performance.now() - tE; G.rel(a); onp && onp(fi / N);
         if (D.cancelled && D.cancelled()) throw new Error('cancelado');
       }
     } finally { for (const r of R.values()) r.close(); for (const v of Object.values(R2)) G.del(v); }
@@ -581,7 +582,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     const Q = q === 'wa' || q === '720' ? 720 : q === '360' ? 360 : 1080, br = q === '360' ? 1e6 : q === 'wa' ? 2.2e6 : q === '720' ? 5e6 : 10e6, fps = 30, [W, H] = dims(Q);
     let codec = null; for (const c of ['avc1.640028', 'avc1.4d0028', 'avc1.42e028', 'vp09.00.10.08']) { try { if ((await VideoEncoder.isConfigSupported({ codec: c, width: W, height: H, bitrate: br, framerate: fps })).supported) { codec = c; break; } } catch (_) { } }
     if (!codec) throw new Error('Este teléfono no puede grabar video de ese tamaño');
-    onp(0); const pcm = await mixAudio(); let ac = null, aChunks = null; onp(.02);
+    Object.assign(STATS, { re: 0, sw: false, rd: 0, gpu: 0, enc: 0 }); const t00 = performance.now(); onp(0); const pcm = await mixAudio(); let ac = null, aChunks = null; onp(.02);
     if (pcm && typeof AudioEncoder !== 'undefined') for (const c of ['mp4a.40.2', 'opus']) { try { if (!(await AudioEncoder.isConfigSupported({ codec: c, sampleRate: SR, numberOfChannels: 2, bitrate: 128000 })).supported) continue; aChunks = await encodeAudio(pcm, c, x => onp(.02 + x * .06)); ac = c; break; } catch (e) { console.warn('sonido con ' + c + ': ' + e.message); } } /* el sonido se graba primero: si un códec se traba se prueba el otro */
     const { Muxer, ArrayBufferTarget } = await import('./mp4-muxer.mjs'), mux = new Muxer({ target: new ArrayBufferTarget(), video: { codec: codec.startsWith('avc') ? 'avc' : 'vp9', width: W, height: H, frameRate: fps }, ...(ac ? { audio: { codec: ac === 'opus' ? 'opus' : 'aac', numberOfChannels: 2, sampleRate: SR } } : {}), fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
     let err = null; const enc = new VideoEncoder({ output: (ch, meta) => mux.addVideoChunk(ch, meta), error: e => err = e }); enc.configure({ codec, width: W, height: H, bitrate: br, framerate: fps, ...(codec.startsWith('avc') ? { avc: { format: 'avc' } } : {}) });
@@ -589,7 +590,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     await walk({ fps, Q: [W, H], o: { mark }, onp: x => onp(.08 + x * .9), each: async (a, w, hh, i) => { toCanvas(a, w, hh); const vf = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) }); enc.encode(vf, { keyFrame: i % (fps * 2) === 0 }); vf.close(); const w0 = performance.now(); while (enc.encodeQueueSize > 3) { await sleep(4); if (performance.now() - w0 > 10000) throw new Error('El grabador de video del teléfono dejó de responder (cuadro ' + i + ')'); } if (err) throw err; if (i % 30 === 0) console.info('grabando: cuadro ' + i); } });
     await Promise.race([enc.flush(), sleep(15000).then(() => { throw new Error('El grabador de video no terminó'); })]); enc.close(); if (err) throw err;
     if (ac) for (const [ch, meta] of aChunks) mux.addAudioChunk(ch, meta); else if (pcm) D.toast('Este teléfono no pudo grabar el sonido: el video sale mudo');
-    onp(1); mux.finalize(); draw(); return new Blob([mux.target.buffer], { type: 'video/mp4' });
+    onp(1); mux.finalize(); { const sec = (performance.now() - t00) / 1000, srcs = [...new Set(P.clips.flatMap(c => c.k === 'v' ? [c] : c.k === 'g' ? c.cells.filter(x => x.c && x.c.k === 'v').map(x => x.c) : []).concat(P.layers.filter(l => l.k === 'pv' && l.c.k === 'v').map(l => l.c)).map(c => { const v = c.src.meta.video; return v.cw + 'x' + v.ch + ' ' + Math.round(v.fps) + 'fps ' + v.codec.slice(0, 4); }))]; console.warn(`grabado: ${W}x${H}, ${total().toFixed(1)} s de video en ${sec.toFixed(0)} s · leer ${(STATS.rd / 1000).toFixed(0)} s, dibujar ${(STATS.gpu / 1000).toFixed(0)} s, grabar ${(STATS.enc / 1000).toFixed(0)} s · reaperturas ${STATS.re}${STATS.sw ? ' (pasó a software)' : ''} · ${srcs.join(', ')}`); } draw(); return new Blob([mux.target.buffer], { type: 'video/mp4' });
   }
   function markOv(W, H) { const m = (D.mark() || '').trim(); if (!m) return null; const c = h('canvas', { width: W, height: H }), x = c.getContext('2d'), s = Math.max(14, Math.round(Math.min(W, H) * .035)); x.font = `600 ${s}px "Fredoka", sans-serif`; x.textAlign = 'right'; x.textBaseline = 'bottom'; x.shadowColor = '#000a'; x.shadowBlur = s * .4; x.fillStyle = '#fffd'; x.fillText(m, W - s * .8, H - s * .6); return { bmp: c }; }
 
