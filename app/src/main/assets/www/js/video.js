@@ -179,7 +179,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   const seekEl = (e, s) => new Promise(r => { if (Math.abs(e.currentTime - s) < .02 && e.readyState >= 2) return r(); const done = () => r(); e.addEventListener('seeked', done, { once: true }); setTimeout(done, 1500); e.currentTime = s; });
   async function seek(tt, keepScroll) {
     if (!P || !P.clips.length) return; t = clamp(tt, 0, Math.max(0, total() - .001)); showTime(); if (!keepScroll) syncScroll(); const L = locate(t), my = ++rid;
-    ensureEl(L.c); if (L.prev) ensureEl(L.prev.c);
+    ensureEl(L.c); if (L.prev) ensureEl(L.prev.c); P.clips.forEach((q, j) => { if (j < L.i - 1 || j > L.i + 1) unloadEl(q); }); /* solo quedan cargados los reproductores de alrededor */
     if (L.prev && L.prev.c.k === 'v') { await seekEl(L.prev.c.src.el, srcT(L.prev.c, L.prev.lt)); if (my !== rid) return; elTex(L.prev.c, 1); keepPrev(); }
     if (L.c.k === 'v') await seekEl(L.c.src.el, srcT(L.c, L.lt));
     await Promise.all(P.layers.filter(l => l.k === 'pv' && l.c.k === 'v' && t >= l.t0 && t <= l.t1).map(l => { ensureEl(l.c); return seekEl(l.c.src.el, pvT(l, t)); }));
@@ -195,7 +195,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
       if (!playing) return; const dt = (now - lastNow) / 1000; lastNow = now; const L = locate(t);
       if (L.i !== cur) { ensureEl(L.c); startClip(L); }
       { const nx = P.clips[L.i + 1]; if (nx && nx.k === 'v' && nx.src.el !== L.c.src.el && startOf(L.i + 1) - t < 1.5) { ensureEl(nx); const e = nx.src.el; if (e.paused && !e.seeking && Math.abs(e.currentTime - srcT(nx, 0)) > .1) e.currentTime = srcT(nx, 0); } /* el clip que viene ya queda listo en su lugar */
-        for (let j = 0; j < L.i - 1; j++) unloadEl(P.clips[j]); }
+        P.clips.forEach((q, j) => { if (j < L.i - 1 || j > L.i + 1) unloadEl(q); }); }
       if (music && P.music) { const m = P.music, on = t >= (m.t0 || 0) && t < (m.t1 ?? 1e9); const mEnd = m.to > 0 ? m.to : (m.dur || 1), mSeg = Math.max(.1, mEnd - m.from); if (on && music.paused) { music.currentTime = m.from + (t - (m.t0 || 0)) % mSeg; music.play().catch(() => { }); } if (on && !music.paused && music.currentTime >= mEnd - .03) music.currentTime = m.from; else if (!on && !music.paused) music.pause(); if (on) { const e0 = t - (m.t0 || 0), e1 = (m.t1 ?? total()) - t; music.volume = clamp(m.vol * (m.fi > 0 ? Math.min(1, e0 / m.fi) : 1) * (m.fo2 > 0 ? Math.min(1, e1 / m.fo2) : 1), 0, 1); } }
       const c = L.c; if (c.k === 'v' && !c.rev) { const e = c.src.el; t = L.st + clamp((e.currentTime - c.a) / c.sp, 0, clen(c)); if (e.currentTime >= c.b - .02 || e.ended) t = L.st + clen(c) + 1e-4; } else { t += dt; if (c.k === 'g') for (const x of c.cells) if (x.c && x.c.k === 'v') { const e = x.c.src.el, want = cellT(x, clamp(t - L.st, 0, clen(c))); if (Math.abs(e.currentTime - want) > .3 && !e.seeking) e.currentTime = want; if (e.paused) e.play().catch(() => { }); } if (c.k === 'v') { const e = c.src.el; if (!e.seeking) e.currentTime = srcT(c, clamp(t - L.st, 0, clen(c))); } }
       if (t >= total() - 1e-3) { pause(); seek(Math.max(0, total() - .001)); return; }
@@ -242,9 +242,11 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     });
     track.replaceChildren(...L);
   }
-  async function thumb(c) {
+  let thumbQ = Promise.resolve();
+  function thumb(c) { const run = thumbQ.then(() => thumb0(c)).catch(() => { }); thumbQ = run; return run; } /* de a una: muchos reproductores a la vez dejan las miniaturas en negro */
+  async function thumb0(c) {
     const [bw, bh] = base(c), w = Math.max(20, Math.round(bw * 90 / bh)), x = h('canvas', { width: w, height: 90 }), q = x.getContext('2d');
-    if (c.k === 'g') { q.fillStyle = c.bg || '#fff'; q.fillRect(0, 0, w, 90); for (let j = 0; j < c.cells.length; j++) { const x = c.cells[j]; if (!x.c) continue; if (!x.c.th) await thumb(x.c); const im = await new Promise(r => { const i2 = new Image(); i2.onload = () => r(i2); i2.onerror = () => r(null); i2.src = x.c.th; }); if (!im) continue; const [rx, ry, rw, rh] = cellRect(c, j), X = rx * w, Y = ry * 90, Wc = rw * w, Hc = rh * 90, k = Math.max(Wc / im.width, Hc / im.height); q.save(); q.beginPath(); q.rect(X, Y, Wc, Hc); q.clip(); q.drawImage(im, X + (Wc - im.width * k) / 2, Y + (Hc - im.height * k) / 2, im.width * k, im.height * k); q.restore(); } }
+    if (c.k === 'g') { q.fillStyle = c.bg || '#fff'; q.fillRect(0, 0, w, 90); for (let j = 0; j < c.cells.length; j++) { const x = c.cells[j]; if (!x.c) continue; if (!x.c.th) await thumb0(x.c); const im = await new Promise(r => { const i2 = new Image(); i2.onload = () => r(i2); i2.onerror = () => r(null); i2.src = x.c.th; }); if (!im) continue; const [rx, ry, rw, rh] = cellRect(c, j), X = rx * w, Y = ry * 90, Wc = rw * w, Hc = rh * 90, k = Math.max(Wc / im.width, Hc / im.height); q.save(); q.beginPath(); q.rect(X, Y, Wc, Hc); q.clip(); q.drawImage(im, X + (Wc - im.width * k) / 2, Y + (Hc - im.height * k) / 2, im.width * k, im.height * k); q.restore(); } }
     else if (c.k === 'p') q.drawImage(c.src.bmp, 0, 0, w, 90); else { const e = document.createElement('video'); e.muted = true; e.preload = 'auto'; e.src = c.src.vurl; await new Promise(r => { e.onloadeddata = r; e.onerror = r; setTimeout(r, 4000); }); await seekEl(e, Math.min(c.a + .3, c.b)); try { q.drawImage(e, 0, 0, w, 90); } catch (_) { } e.removeAttribute('src'); e.load(); }
     c.th = x.toDataURL('image/jpeg', .7); if (P) drawTrack();
   }

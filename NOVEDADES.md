@@ -1,3 +1,7 @@
+**Novedades 1.18.2**
+- Plantillas con videos largos: cada pedazo muestra su parte en la vista previa grande (antes podía quedar el mismo recorte) y las miniaturas se arman de a una para que no salgan negras
+- Solo se mantienen cargados los reproductores de los clips cercanos (menos memoria)
+
 **Novedades 1.18.1**
 - Grabar video: ya no se cuelga. El decodificador del teléfono se trababa cuando se le retenían muchos cuadros a la vez (pasaba con plantillas de varios pedazos y videos en otra línea); ahora pide de a poco y, si igual se traba, se reabre solo. Si algo no responde, avisa en vez de quedar colgado
 - Vista previa: los pedazos de un mismo video y los videos en otra línea tienen su propio reproductor y se preparan antes de llegar, así la transición no se congela; el clip que sale sigue moviéndose durante la transición
