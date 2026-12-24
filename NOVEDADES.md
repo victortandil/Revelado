@@ -1,3 +1,9 @@
+**Novedades 1.20.0**
+- Empezar vacío: un video sin nada en el que vas sumando capas (videos, fotos, textos, stickers, música, sonidos, voces, efectos). El fondo dura lo que dure lo más largo
+- Nueva pestaña Agregar con todo lo que se puede sumar
+- Cada video o foto es una capa con su propia barra de miniaturas: se arrastra a los lados para moverla en el tiempo y arriba o abajo para cambiar qué queda encima
+- Cada capa (videos, fotos, textos, stickers, efectos) puede tener una transición de entrada y otra de salida, con cualquiera de las 42 transiciones
+
 **Novedades 1.19.0**
 - Varias canciones: Sonido › Otra canción más. Cada una con su barra, desde qué segundo empieza, cuánto suena, volumen y fundidos; se mezclan con la música y los efectos
 - Formatos con nombre: vertical 9:16 (TikTok, Reels, estados de WhatsApp), horizontal 16:9 (YouTube), cuadrado 1:1, Instagram 4:5, 3:4, 4:3 y cine 21:9 (en Encuadre)
