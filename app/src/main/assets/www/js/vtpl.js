@@ -21,6 +21,9 @@ export const TPL = [
   { id: 'operativo', mo: [4, 0, 2, 5], bt: 5, mf: .9, em: '🚓', n: 'Operativo', d: 'Acción: sacudidas, flashes y zoom', m: 'Acción', b: 2, t: [24, 7, 15, 25, 1], f: 'Nítido', title: 'OPERATIVO', st: 'resaltado', ai: 'drop', lp: '', end: 'Misión cumplida', fmt: '9:16', tr: .3 },
   { id: 'rock', mo: [2, 4, 3, 9], bt: 5, mf: .85, em: '🎸', n: 'Rock', d: 'Cortes duros y distorsión', m: 'Rock', b: 2, t: [1, 25, 18, 7], f: 'Vívido', title: 'ROCK', st: 'neon', ai: 'pop', lp: 'shake', fmt: '9:16', tr: .3 },
   { id: 'epico', mo: [5, 7], cont: 6, mf: .7, em: '🏆', n: 'Épico', d: 'Lento, grandioso, con zoom', m: 'Épica', b: 4, t: [1, 17, 0, 24], f: 'Taquilla', title: 'LEYENDA', st: 'elegante', ai: 'zoom', end: 'Continuará…', fmt: '16:9', tr: .9 },
+  { id: 'momentos', mo: [0, 5, 2], bt: 5, mf: .8, em: '🎯', n: 'Mejores momentos', d: 'Elige las mejores partes de tus videos, al ritmo', m: 'Movida', b: 1, t: [24, 29, 25, 7, 39], f: 'Vívido', title: '', st: 'redes', ai: 'pop', fmt: '9:16', tr: .2 },
+  { id: 'velocidad', mo: [5, 0, 21], bt: 5, mf: .85, em: '🏎️', n: 'Velocidad', d: 'Rápido y lento al pulso, como las edits de velocidad', m: 'Acción', b: 2, t: [29, 24, 25, 41], f: 'Taquilla', title: '', st: 'neon', ai: 'pop', fmt: '9:16', tr: .2, ramp: 1 },
+  { id: 'camlenta', cont: 6, mo: [7], mf: .5, em: '🐢', n: 'Cámara lenta', d: 'Los mejores momentos en cámara lenta', m: 'Emotiva', b: 4, t: [0, 17, 1], f: 'Mate', title: '', st: 'elegante', ai: 'fade', fmt: '9:16', tr: .8, slow: .5 },
   { id: 'cuadrado', mo: [5, 0], mf: .7, em: '⬛', n: 'Publicación cuadrada', d: 'Para el muro, 1:1', m: 'Alegre', b: 2, t: [22, 21, 20], f: 'Fresco', title: '', st: 'clasico', fmt: '1:1', tr: .5 },
 ];
 // pulso de la canción: energía cada 10 ms y autocorrelación entre 60 y 180 pulsos por minuto

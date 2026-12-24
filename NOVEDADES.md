@@ -1,3 +1,12 @@
+**Novedades 1.18.0**
+- Collage: arrastrá la línea entre dos recuadros para cambiarles el tamaño (los videos se pausan mientras tanto). Botón para que dure lo del video más largo
+- Plantillas: eligen las mejores partes de cada video (donde hay más movimiento y sonido) y pueden usar varios pedazos de un video largo. Nuevas: Mejores momentos, Velocidad (rápido y lento) y Cámara lenta
+- Duración: también "lo que dura el video" o "el video más largo"
+- Canción: elegir desde y hasta qué segundo, usar toda, o "Sugerir el mejor tramo" (el más movido que entra en el video). Las plantillas lo eligen solas
+- Videos en otra línea: arrastrá un clip hacia arriba (o Cortar › Pasar a otra línea) y se superpone con lo de abajo mientras se pisan
+- Nueva pestaña Entrada y salida: cada clip puede aparecer y irse con una transición desde o hacia negro o blanco
+- Los fundidos terminan del todo en el color elegido, y el fundido de un clip ya no rebota en la transición al siguiente
+
 **Novedades 1.17.1**
 - Al deslizar la línea de tiempo mientras se reproduce, el video se pausa y se queda en el lugar elegido
 - Atrás en el editor de fotos o de video pregunta si querés cancelar la edición. Si salís, se libera la memoria
