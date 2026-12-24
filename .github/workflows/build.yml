@@ -66,6 +66,7 @@ jobs:
           script: grep -q 'SE CERRÓ EL EMULADOR' salida/app.txt && python3 pruebas/emulador.py app
       - name: Video HDR (informativo, no frena la publicación)
         continue-on-error: true
+        timeout-minutes: 15
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
