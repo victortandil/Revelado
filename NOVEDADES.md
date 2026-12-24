@@ -1,3 +1,7 @@
+**Novedades 1.18.1**
+- Grabar video: ya no se cuelga. El decodificador del teléfono se trababa cuando se le retenían muchos cuadros a la vez (pasaba con plantillas de varios pedazos y videos en otra línea); ahora pide de a poco y, si igual se traba, se reabre solo. Si algo no responde, avisa en vez de quedar colgado
+- Vista previa: los pedazos de un mismo video y los videos en otra línea tienen su propio reproductor y se preparan antes de llegar, así la transición no se congela; el clip que sale sigue moviéndose durante la transición
+
 **Novedades 1.18.0**
 - Collage: arrastrá la línea entre dos recuadros para cambiarles el tamaño (los videos se pausan mientras tanto). Botón para que dure lo del video más largo
 - Plantillas: eligen las mejores partes de cada video (donde hay más movimiento y sonido) y pueden usar varios pedazos de un video largo. Nuevas: Mejores momentos, Velocidad (rápido y lento) y Cámara lenta
