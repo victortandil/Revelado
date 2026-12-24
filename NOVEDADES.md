@@ -1,3 +1,8 @@
+**Novedades 1.19.0**
+- Varias canciones: Sonido › Otra canción más. Cada una con su barra, desde qué segundo empieza, cuánto suena, volumen y fundidos; se mezclan con la música y los efectos
+- Formatos con nombre: vertical 9:16 (TikTok, Reels, estados de WhatsApp), horizontal 16:9 (YouTube), cuadrado 1:1, Instagram 4:5, 3:4, 4:3 y cine 21:9 (en Encuadre)
+- Cada clip con su encuadre: arrastrá la vista previa con un dedo para elegir qué parte se ve y con dos dedos para acercar o alejar. Botones para centrar o usar el mismo encuadre en todos
+
 **Novedades 1.18.2**
 - Plantillas con videos largos: cada pedazo muestra su parte en la vista previa grande (antes podía quedar el mismo recorte) y las miniaturas se arman de a una para que no salgan negras
 - Solo se mantienen cargados los reproductores de los clips cercanos (menos memoria)
