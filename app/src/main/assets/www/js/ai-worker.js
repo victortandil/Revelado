@@ -169,7 +169,8 @@ const R = {
       if (b && b[3] - b[1] > 60) { const y = Math.round(b[1] + Math.min((b[3] - b[1]) * .14, 40)); let x0 = N, x1 = 0; for (let x = 0; x < N; x++) if (k[y * N + x]) { x0 = Math.min(x0, x); x1 = x; } if (x1 > x0) { const hw = Math.max((x1 - x0) * w / N, w * .06), s = Math.min(hw * 2.1, Math.max(w, h) * .8), cx = (x0 + x1) / 2 / N * w, top = b[1] / N * h - hw * .35, W = Math.min(w, s), H = Math.min(h, s); if (s < Math.max(w, h) * .72) head = [Math.max(0, Math.min(w - W, cx - W / 2)), Math.max(0, Math.min(h - H, top)), W, H].map(Math.round); } }
     } catch (e) { self.postMessage({ warn: 'cabeza: ' + (e.message || e) }); }
     if (head) { const [x0, y0, W, H] = head, [r, rw, rh] = await see(x0, y0, W, H, 448), c = bil(r, rw, rh, 1, 0, 0, rw, rh, W, H); let sx = 0, sy = 0, sxx = 0, sxy = 0, n = 0; for (let y = 0; y < H; y += 3) for (let x = 0; x < W; x += 3) { const a = c[y * W + x], b = D[(y + y0) * w + x + x0]; sx += a; sy += b; sxx += a * a; sxy += a * b; n++; } const far = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); }; const A = (n * sxy - sx * sy) / (n * sxx - sx * sx + 1e-9), B = (sy - A * sx) / n; if (A > 0) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const e = Math.min(x0 < 2 ? 1 : x / W, y0 < 2 ? 1 : y / H, x0 + W > w - 2 ? 1 : 1 - x / W, y0 + H > h - 2 ? 1 : 1 - y / H) * 7, i = (y + y0) * w + x + x0, f = Math.min(1, e) * far(.04, .14, D[i]); D[i] = D[i] * (1 - f) + (A * c[y * W + x] + B) * f; } }
-    return { d: relief(D, px, w, h, near), w, h, head };
+    const raw = D.slice(); /* profundidad tal cual (más = más cerca), para encontrar el cielo */
+    return { d: relief(D, px, w, h, near), raw, w, h, head };
   },
   flood({ px, w, h, pts, tol, all }) { return { m: flood(px, w, h, pts, tol, all), w, h }; },
 };

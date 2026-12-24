@@ -161,6 +161,10 @@ export class Engine {
       case 'privado': { const A = new Float32Array(64); p.r.slice(0, 16).forEach((q, i) => A.set([q.x * img.w, q.y * img.h, q.rx * img.w * (q.rect ? -1 : 1), q.ry * img.h], i * 4)); prog = this.P('privado'); u = { uR: A, uN: Math.min(16, p.r.length), uMode: p.mode, uPx: Math.max(4, big * p.px), uB1: this.blurTex(img, big * p.blur) }; break; }
       case 'anima': prog = this.P('anima'); u = { uT: p.t, uAmt: p.amt, uMode: p.mode, uDep: p.dep || this.gl.black }; break;
       case 'blendtex': prog = this.P('blendtex'); u = { uT: p.t, uK: p.k }; break;
+      case 'recolor': prog = this.P('recolor'); u = { uM: p.m, uTo: p.to, uKeep: p.keep, uK: p.k, uSkin: p.skin ?? 1, uB1: this.blurTex(img, big * .02) }; break;
+      case 'skytex': prog = this.P('skytex'); u = { uT: p.t, uO: p.o, uK: p.k, uAmb: p.amb, uTint: p.tint }; break; /* uO: color que tenía el cielo, para sacarlo del borde (sin halo) */
+      case 'lightface': { const A = new Float32Array(32); p.f.slice(0, 8).forEach((q, i) => A.set([q.x * img.w, q.y * img.h, q.rx * img.w, q.ry * img.h], i * 4)); prog = this.P('lightface'); u = { uF: A, uN: Math.min(8, p.f.length), uK: p.k, uW: p.w }; break; }
+      case 'docfix': prog = this.P('docfix'); u = { uB1: this.blurTex(img, big * .025), uK: p.k, uBw: p.bw, uCt: p.ct }; break;
       case 'premul': prog = this.P('premul'); u = { uPm: p.pm, uHasP: p.pm ? 1 : 0 }; break;
       case 'retrato': prog = this.P('retrato'); u = { uRel: p.rel, uPm: p.pm, uHasP: p.pm ? 1 : 0, uP1: p.b1, uP2: p.b2, uF: p.f, uV: p.v }; break;
       case 'cara': { const E8 = new Float32Array(32), K8 = new Float32Array(32); p.eyes.slice(0, 8).forEach((q, i) => E8.set([q[0] * img.w, q[1] * img.h, q[2] * big, 0], i * 4)); p.cheeks.slice(0, 8).forEach((q, i) => K8.set([q[0] * img.w, q[1] * img.h, q[2] * big, 0], i * 4)); prog = this.P('cara'); u = { uM: p.m, uB1: this.blurTex(img, big * p.sk), uE: E8, uK: K8, uNe: p.v[3] > .001 ? Math.min(8, p.eyes.length) : 0, uNk: Math.min(8, p.cheeks.length), uV: p.v, uLip: p.lip, uBlush: p.blush }; break; }
@@ -330,7 +334,7 @@ export class Engine {
     if (!best) return null; const k = 2 * R / n; return { x: x + ((best.x + .5) / n - .5) * sx, y: y + ((best.y + .5) / n - .5) * sy, r: (best.r + 1) * k * 1.3 / big }; }
   async reliefMap() { // relieve de la capa activa, se guarda mientras no cambie
     const l = this.layer, img = l.img, key = img.id; if (this.rel && this.rel.key === key && this.rel.tex.t) return this.rel; const k = Math.min(1, 1024 / Math.max(img.w, img.h)), w = Math.max(16, Math.round(img.w * k)), h = Math.max(16, Math.round(img.h * k)), t = this.gl.tmp(w, h); this.gl.draw(this.P('copy'), t, { uSrc: img.tex, uRegion: [0, 0, 1, 1], uLod: Math.max(0, Math.log2(1 / k)) }); const px = this.gl.read(t).slice(); this.gl.rel(t);
-    const r = await ai('depth', { px, w, h }); if (this.rel) this.gl.del(this.rel.tex); return this.rel = { key, tex: this.gl.texF(r.w, r.h, r.d), w: r.w, h: r.h, d: r.d, head: r.head }; }
+    const r = await ai('depth', { px, w, h }); if (this.rel) this.gl.del(this.rel.tex); return this.rel = { key, tex: this.gl.texF(r.w, r.h, r.d), w: r.w, h: r.h, d: r.d, raw: r.raw, head: r.head }; }
   async subject(force, obj) { // detecta al sujeto y repasa su borde con el modelo de objetos
     const st = this.state, k = Math.min(1, 1280 / Math.max(this.W, this.H)), w = Math.max(1, Math.round(this.W * k)), h = Math.max(1, Math.round(this.H * k)), t = this.flatten(w, h, { ...st, layers: st.layers.filter(l => !/^Marco/.test(l.name || '')) }), px = this.gl.read(t).slice(); this.gl.rel(t);
     const r = await ai('subject', { px, w, h, force, obj }); if (r.none) return null; const raw = this.grayTex(r.m, r.w, r.h); if (r.person || !r.parts || !r.parts.length) return raw;

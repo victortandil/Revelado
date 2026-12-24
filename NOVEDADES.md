@@ -1,3 +1,9 @@
+**Novedades 1.22.0**
+- Cielo nuevo (Efectos): encuentra el cielo con la profundidad y lo cambia por celeste con nubes, atardecer, hora dorada, noche estrellada, tormenta o pastel. Con «Otras nubes» y «Tono de la foto» para que el resto combine
+- Iluminar caras (Efectos): levanta las sombras solo en las caras, con un toque de calidez
+- Color de ropa (Efectos): tocás la prenda y cambia de color conservando arrugas y sombras. La cara y la piel cercana no se pintan
+- Texto escaneado (Efectos): emparejar la luz del papel, oscurecer la tinta y pasar a blanco y negro; «Enderezar la hoja» abre Perspectiva
+
 **Novedades 1.21.0**
 - Proyectos guardados: al salir de un video podés guardarlo y seguirlo después (Video › Proyectos guardados). La app guarda su propia copia de los videos, así abre aunque reinicies el teléfono
 - Estabilizar: Encuadre › Estabilizar este clip. Mide el temblor, lo cancela y acerca un poco para que no se vean los bordes
