@@ -1,3 +1,7 @@
+**Novedades 1.26.4**
+- Contraer menús en toda la app: en fotos, cada herramienta abierta tiene una rayita arriba del panel; tocala para esconder las opciones y ver la foto más grande, y de nuevo para mostrarlas. En collage y en las secciones de video, tocá otra vez la pestaña abierta para contraerla
+- En fotos, tocar de nuevo un grupo (Ajustes, Filtros…) ya escondía su fila de herramientas: sigue igual
+
 **Novedades 1.26.3**
 - Video: si tocás de nuevo el botón de abajo que ya está abierto (Agregar, Editar, Sonido, Texto o Efectos), las herramientas se contraen y queda solo la barra. El video, la línea de tiempo y las barras de capas ocupan ese lugar. Tocá cualquier botón para volver a abrirlas
 
