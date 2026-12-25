@@ -61,6 +61,7 @@ export const TIPS = [
   'Mantené apretado el ojo, abajo a la derecha de la foto, para ver la original y comparar.',
   'Las barras se mueven arrastrando la bolita de costado; con doble toque en la bolita vuelven a su valor.',
   'En Video, los cinco botones de abajo (Agregar, Editar, Sonido, Texto, Efectos) agrupan todo; arriba del panel aparecen las secciones de cada uno.',
+  'En Video, tocá de nuevo el botón de abajo que está abierto para contraer las herramientas y ver el video y las capas más grandes.',
   'Deshacer y rehacer están arriba; también deshacen cambios de máscara.',
   'Casi todo funciona sin internet: la IA corre en el teléfono. Solo «En la nube» necesita conexión.',
   'Los videos se pueden guardar como proyecto para seguir después (al salir, «Guardar proyecto y salir»).',

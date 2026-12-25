@@ -1,3 +1,6 @@
+**Novedades 1.26.3**
+- Video: si tocás de nuevo el botón de abajo que ya está abierto (Agregar, Editar, Sonido, Texto o Efectos), las herramientas se contraen y queda solo la barra. El video, la línea de tiempo y las barras de capas ocupan ese lugar. Tocá cualquier botón para volver a abrirlas
+
 **Novedades 1.26.2**
 - Reproducción: la barra de tiempo ya no se queda detenida mientras el video sigue. Pasaba con muchos cortes seguidos, cuando el teléfono no llegaba a arrancar el video del clip nuevo: ahora el reloj sigue solo y el video se vuelve a enganchar
 

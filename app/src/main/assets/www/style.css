@@ -110,3 +110,5 @@ html.kb #sheet{max-height:calc(100% - var(--st) - 8px);bottom:var(--kbh,0px)}htm
 /* teléfono acostado: video a la izquierda, herramientas a la derecha */
 @media (orientation:landscape) and (max-height:560px){#vid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,46%);grid-template-rows:auto minmax(0,1fr) auto auto}#vtop{grid-area:1/1}#vbox{grid-area:2/1;min-height:0}#vbar{grid-area:3/1}#vtlw{grid-area:4/1}#vdock{grid-area:1/2/4/3;height:auto;max-width:none;border-radius:20px 0 0 0;border-left:1.5px solid var(--ln)}#vnav{grid-area:4/2;max-width:none;align-content:end}#vtl{max-height:64px}
 html.kb #vid{grid-template-rows:auto minmax(0,1fr)}html.kb #vdock{grid-area:1/2/3/3}}
+/* herramientas contraídas: más lugar para el video y la línea de tiempo */
+#vid.vmin #vdock{display:none}#vid.vmin #vtl{max-height:38vh}#vid.vmin #vnav{border-top:1.5px solid var(--ln);border-radius:20px 20px 0 0}#vnav button.was{color:var(--t)}#vnav button.was::after{content:'';width:18px;height:3px;border-radius:2px;background:var(--ac);margin-top:-1px}
