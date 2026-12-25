@@ -1,3 +1,9 @@
+**Novedades 1.27.0**
+- Nuevo: Texto con tu letra (Retoque). Marcá palabras, números o fechas escritas a mano y decí qué dicen: la app aprende cada trazo. Después escribí un texto nuevo y marcá dónde va: lo arma con esas mismas letras (mismo color, tamaño y forma), tapa lo que había con el color del papel y lo deja como objeto para mover. Ideal para cambiar una fecha en una carta
+- Stickers y objetos recortados: ya no aparece un borde claro alrededor al pegarlos (los bordes suaves se subían mal a la placa de video). Mejora también el borde de textos, marcos y textos de video
+- Con un objeto activo, pellizcar fuera del objeto hace zoom en la foto; pellizcar sobre el objeto lo agranda o gira
+- Crear objeto desde la máscara varias veces seguidas: cada máscara nueva recorta de la foto aunque haya quedado activo el objeto anterior. Todos quedan como objetos separados con su nombre
+
 **Novedades 1.26.4**
 - Contraer menús en toda la app: en fotos, cada herramienta abierta tiene una rayita arriba del panel; tocala para esconder las opciones y ver la foto más grande, y de nuevo para mostrarlas. En collage y en las secciones de video, tocá otra vez la pestaña abierta para contraerla
 - En fotos, tocar de nuevo un grupo (Ajustes, Filtros…) ya escondía su fila de herramientas: sigue igual

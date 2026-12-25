@@ -48,7 +48,9 @@ export class GL {
   tex(w, h, data = null, mip = false) {
     const g = this.g, t = g.createTexture(); w = Math.max(1, Math.round(w)); h = Math.max(1, Math.round(h));
     g.bindTexture(g.TEXTURE_2D, t);
-    if (data && !(data instanceof Uint8Array)) g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, data);
+    if (data && !(data instanceof Uint8Array)) { // un lienzo 2D trae el color sin premultiplicar: se premultiplica al subirlo (si no, los bordes suaves quedan con un halo claro)
+      const cvs = (typeof HTMLCanvasElement !== 'undefined' && data instanceof HTMLCanvasElement) || (typeof OffscreenCanvas !== 'undefined' && data instanceof OffscreenCanvas);
+      if (cvs) g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, g.RGBA, g.UNSIGNED_BYTE, data); if (cvs) g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); }
     else g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, data);
     for (const [k, v] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_MIN_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v);
     const o = { t, w, h, f: null, mip: false }; this.bytes += w * h * 4;

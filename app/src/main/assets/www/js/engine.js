@@ -418,7 +418,12 @@ export class Engine {
     this.clip = { blob: new Blob([G.read(r)]), w, h, x: x + w / 2, y: y + h / 2 }; G.del(r); if (erase) this.bake({ kind: 'erase', p: {} }, 'Cortar'); return true;
   }
   async maskToObject() { // lo marcado pasa a ser una capa nueva en el mismo lugar, sin tocar el portapapeles
-    const keep = this.clip, mu = this.maskUse; if (!mu) this.maskUse = 1; let ok = false; try { ok = this.cut(false); if (ok) { await this.paste(); const L = this.state.layers, i = L.length - 1; this.patchLayer({ name: 'Objeto' }, 'Crear objeto', i); } } finally { this.clip = keep; this.maskUse = mu; } return ok; }
+    const keep = this.clip, mu = this.maskUse; if (!mu) this.maskUse = 1; let ok = false; try {
+      // de qué capa se saca: la activa si tiene imagen bajo la máscara; si no (por ejemplo quedó activo el objeto anterior), la que más tenga, casi siempre la foto
+      const a0 = this.state.active, L0 = this.state.layers; this.objSrc = a0;
+      if (L0.length > 1) { const cov = async i => { if (!L0[i] || L0[i].vis === false) return 0; this.state = { ...this.state, active: i }; if (!this.cut(false)) return 0; const px = new Uint8Array(await this.clip.blob.arrayBuffer()); let k = 0; for (let j = 3; j < px.length; j += 16) if (px[j] > 20) k++; return k; };
+        const C = []; for (let i = 0; i < L0.length; i++) C[i] = await cov(i); const mx = Math.max(...C); this.objSrc = C[a0] >= mx * .5 && C[a0] > 0 ? a0 : C.lastIndexOf(mx); this.state = { ...this.state, active: this.objSrc }; }
+      ok = this.cut(false); if (ok) { await this.paste(); const i = this.state.active; this.patchLayer({ name: 'Objeto' }, 'Crear objeto', i); } } finally { this.clip = keep; this.maskUse = mu; } return ok; }
   objectToMask() { // la silueta de la capa activa (lo que no es transparente) pasa a ser la máscara
     const l = this.layer; if (!l || l.base) return false; const [w, h] = this.maskSize(), G = this.gl, c = this.compose({ ...this.state, layers: [{ ...l, op: 1, blend: 0, vis: true, clip: l.clip }] }, w, h, M.id(), false), px = G.read(c); G.rel(c);
     const d = new Uint8Array(w * h * 4); let any = 0; for (let i = 0; i < w * h; i++) { const a = px[i * 4 + 3]; d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = a; d[i * 4 + 3] = 255; any |= a > 8; } if (!any) return false; this.setMask(G.tex(w, h, d), 'Máscara desde objeto'); return true; }
