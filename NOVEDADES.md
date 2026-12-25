@@ -1,3 +1,6 @@
+**Novedades 1.24.3**
+- Arreglados los íconos rotos de Cielo nuevo, Iluminar caras, Color de ropa y Texto escaneado. Revisé todos los botones de la app y no queda ninguno sin imagen
+
 **Novedades 1.24.2**
 - Collage de video: el recuadro elegido se marca con un borde rosa, como en el collage de fotos
 
