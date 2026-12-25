@@ -1,3 +1,7 @@
+**Novedades 1.23.2**
+- Borrar algo del video funciona también con la cámara en movimiento (paneos): mide cuánto se corre la imagen entre cuadros, alinea todo antes de armar el fondo, y el parche se mueve junto con el paisaje
+- El movimiento de la cámara se mide fuera de la zona a borrar, para que lo que pasa por delante no lo confunda. Si alrededor no hay textura (pared lisa), se toma la cámara como quieta
+
 **Novedades 1.23.1**
 - Borrar algo del video, mejorado: la app mira primero cómo es el fondo. Con fondo con textura (árboles, calle, gente) usa en cada lugar el fondo de los cuadros donde no había nada. Con fondo parejo (pared, cielo) detecta la figura entera de lo que pasa, incluidas sus partes lisas, y rellena con IA solo lo que nunca quedó a la vista
 - El parche ajusta su color al de cada cuadro, así no queda un recuadro de otro tono
