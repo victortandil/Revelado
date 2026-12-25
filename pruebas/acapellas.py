@@ -23,7 +23,7 @@ def commons(q, kind, k):
     for p in sorted(pages.values(), key=lambda p: p.get('index', 99)):
         if c >= k: break
         ii = (p.get('imageinfo') or [{}])[0]; url = ii.get('url', '')
-        if not url.lower().endswith(('.ogg', '.oga', '.opus', '.flac', '.wav', '.mp3', '.webm')) or ii.get('size', 0) > 90e6: continue
+        if not url.lower().endswith(('.ogg', '.oga', '.opus', '.flac', '.wav', '.mp3', '.webm')) or ii.get('size', 0) > 90e6: log.append({'salteado': url or list(ii.keys())}); continue
         lic = ii.get('extmetadata', {}).get('LicenseShortName', {}).get('value', '')
         b = n; add(url, p.get('title'), lic, ii.get('descriptionurl'), kind); c += n - b
 for q, kind, k in [('a cappella', 'canto', 4), ('acapella', 'canto', 3), ('spoken wikipedia es', 'habla castellano', 2), ('canción cantada voz', 'canto castellano', 3), ('unaccompanied singing', 'canto', 3)]:
