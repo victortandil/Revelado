@@ -1,3 +1,6 @@
+**Novedades 1.24.2**
+- Collage de video: el recuadro elegido se marca con un borde rosa, como en el collage de fotos
+
 **Novedades 1.24.1**
 - «Sigue al objeto» ahora también sigue el tamaño: si el objeto se acerca o se aleja, la zona crece o se achica con él (en la prueba midió de la mitad a una vez y media su tamaño)
 - Corregido: con «Sigue al objeto», a veces tomaba al objeto como quieto y rellenaba toda la zona con IA
