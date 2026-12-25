@@ -3,7 +3,12 @@
 import os, json, urllib.request, subprocess
 OUT = 'salida'; os.makedirs(OUT, exist_ok=True); UA = {'User-Agent': 'Mozilla/5.0 (Revelado pruebas)'}
 def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=120).read()
-q = json.loads(get('http://ccmixter.org/api/query?tags=acappella&f=json&limit=40&sort=rank'))
+q = []
+for base in ['https://ccmixter.org/api/query?', 'http://ccmixter.org/api/query?']:
+    try: raw = get(base + 'tags=acappella&f=json&limit=40&sort=rank').decode('utf-8', 'ignore')
+    except Exception as e: print(base, e); continue
+    if raw.lstrip().startswith('['): q = json.loads(raw); break
+    print('no es lista:', raw[:200])
 log, n = [], 0
 for it in q:
     if n >= 5: break
