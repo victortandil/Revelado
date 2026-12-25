@@ -1,3 +1,7 @@
+**Novedades 1.24.0**
+- Borrar algo del video: nueva opción «Sigue al objeto». Marcás una zona chica alrededor del objeto en el momento de la línea, y la app lo sigue hacia adelante y hacia atrás, arma el fondo con todo su recorrido y en cada momento borra solo donde está el objeto. Funciona también con la cámara en movimiento, incluso cuando el objeto sale del cuadro
+- El ajuste de color del parche se mide alrededor de la posición actual del objeto y no cuenta lo que cae fuera del cuadro
+
 **Novedades 1.23.3**
 - Borrar algo del video ahora corrige también el giro y el acercamiento de la cámara, además del paneo. Sigue varios puntos del paisaje alrededor de la zona, descarta los que no cuadran, y el parche se mueve, gira y se acerca junto con la imagen
 
