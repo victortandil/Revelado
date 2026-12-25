@@ -1,3 +1,6 @@
+**Novedades 1.26.2**
+- Reproducción: la barra de tiempo ya no se queda detenida mientras el video sigue. Pasaba con muchos cortes seguidos, cuando el teléfono no llegaba a arrancar el video del clip nuevo: ahora el reloj sigue solo y el video se vuelve a enganchar
+
 **Novedades 1.26.1**
 - Teclado: al escribir un subtítulo o un texto, se esconde lo que sobra y el campo que estás editando queda a la vista, arriba del teclado
 - Deshacer en video: después de mover una barra o corregir un texto, un solo toque vuelve al valor anterior (antes a veces no hacía nada al primer toque)
