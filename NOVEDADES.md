@@ -1,3 +1,7 @@
+**Novedades 1.24.1**
+- «Sigue al objeto» ahora también sigue el tamaño: si el objeto se acerca o se aleja, la zona crece o se achica con él (en la prueba midió de la mitad a una vez y media su tamaño)
+- Corregido: con «Sigue al objeto», a veces tomaba al objeto como quieto y rellenaba toda la zona con IA
+
 **Novedades 1.24.0**
 - Borrar algo del video: nueva opción «Sigue al objeto». Marcás una zona chica alrededor del objeto en el momento de la línea, y la app lo sigue hacia adelante y hacia atrás, arma el fondo con todo su recorrido y en cada momento borra solo donde está el objeto. Funciona también con la cámara en movimiento, incluso cuando el objeto sale del cuadro
 - El ajuste de color del parche se mide alrededor de la posición actual del objeto y no cuenta lo que cae fuera del cuadro
