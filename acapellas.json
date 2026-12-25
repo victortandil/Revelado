@@ -1,0 +1,30 @@
+[
+ {
+  "busqueda": "spoken wikipedia es",
+  "hallados": []
+ },
+ {
+  "busqueda": "Acapella Himne",
+  "hallados": []
+ },
+ {
+  "busqueda": "Twinkle Twinkle Little Star sung",
+  "hallados": []
+ },
+ {
+  "busqueda": "Azerbaijani anthem a capella",
+  "hallados": [
+   [
+    "File:Azerbaijani anthem a capella.ogg",
+    958832
+   ]
+  ]
+ },
+ {
+  "f": "voz0.wav",
+  "tipo": "canto",
+  "titulo": "File:Azerbaijani anthem a capella.ogg",
+  "licencia": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Azerbaijani_anthem_a_capella.ogg"
+ }
+]
