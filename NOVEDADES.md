@@ -1,3 +1,6 @@
+**Novedades 1.23.3**
+- Borrar algo del video ahora corrige también el giro y el acercamiento de la cámara, además del paneo. Sigue varios puntos del paisaje alrededor de la zona, descarta los que no cuadran, y el parche se mueve, gira y se acerca junto con la imagen
+
 **Novedades 1.23.2**
 - Borrar algo del video funciona también con la cámara en movimiento (paneos): mide cuánto se corre la imagen entre cuadros, alinea todo antes de armar el fondo, y el parche se mueve junto con el paisaje
 - El movimiento de la cámara se mide fuera de la zona a borrar, para que lo que pasa por delante no lo confunda. Si alrededor no hay textura (pared lisa), se toma la cámara como quieta
