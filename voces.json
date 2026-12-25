@@ -1,0 +1,53 @@
+{
+ "sha256": "3d05709ff7197bbd4a33aee759e4e82002acb491f41c94770227ab57507b6ccb",
+ "ok": true,
+ "size": 17820856,
+ "ops": [
+  "ai.onnx:Add",
+  "ai.onnx:BatchNormalization",
+  "ai.onnx:Cast",
+  "ai.onnx:Concat",
+  "ai.onnx:Constant",
+  "ai.onnx:ConstantOfShape",
+  "ai.onnx:Gather",
+  "ai.onnx:LSTM",
+  "ai.onnx:MatMul",
+  "ai.onnx:Mul",
+  "ai.onnx:Relu",
+  "ai.onnx:Reshape",
+  "ai.onnx:Shape",
+  "ai.onnx:Slice",
+  "ai.onnx:Tanh",
+  "ai.onnx:Transpose",
+  "ai.onnx:Unsqueeze"
+ ],
+ "inputs": [
+  [
+   "mag",
+   [
+    1,
+    2,
+    2049,
+    "frames"
+   ]
+  ]
+ ],
+ "outputs": [
+  [
+   "estimate",
+   [
+    1,
+    2,
+    2049,
+    "frames"
+   ]
+  ]
+ ],
+ "opset": [
+  [
+   "",
+   17
+  ]
+ ],
+ "card": "---\nlicense: mit\nlibrary_name: onnx\npipeline_tag: audio-to-audio\ntags:\n  - onnx\n  - onnxruntime-web\n  - source-separation\n  - music-source-separation\n  - open-unmix\n---\n\n# Open-Unmix UMX-HQ (ONNX)\n\nAn ONNX export of the **vocals** stem of **UMX-HQ**, the\n[Open-Unmix](https://github.com/sigsep/open-unmix-pytorch) music source\nseparation models trained on MUSDB18-HQ.\n\n| | |\n| --- | --- |\n| File | `vocals.onnx` |\n| Size | 17,820,856 bytes (17.0 MiB) |\n| SHA-256 | `3d05709ff7197bbd4a33aee759e4e82002acb491f41c94770227ab57507b6ccb` |\n\nOpen-Unmix has one independent graph per stem (vocals / drums / bass / other);\nonly vocals is published here. The other three can be exported from the same\nupstream weights with the same procedure \u2014 see the signal parameters below.\n\nThis is an export of the published UMX-HQ PyTorch weights\n([Zenodo record 3370489](https://zenodo.org/records/3370489)) \u2014 the **spectrogram\nmodel only**. The STFT, the mask application and the ISTFT are deliberately left\noutside the graph so a host can implement them in whatever environment it runs\nin; the parameters are given below.\n\n## Tensor contract\n\nThe graph maps a magnitude spectrogram to an estimated magnitude spectrogram for\nits stem. Read input/output names off the graph rather than hardcoding them.\n\n- **Input** \u2014 `float32[1, 2, 2049, frames]`: STFT magnitudes as\n  `(batch, channels, bins, frames)` \u2014 batch 1, 2 channels (stereo),\n  `nb_bins = 2049`.\n- **Output** \u2014 the same shape, the vocals estimate.\n\nEvery Open-Unmix stem graph takes the **same** mixture tensor, so a caller running\nmore than one builds the spectrogram once and reuses it across sessions.\n\n## Signal parameters\n\nThese must match or the output is wrong:\n\n| | |\n| --- | --- |\n| Sample rate | 44,100 Hz, **stereo** |\n| FFT size | 4096 |\n| Hop | 1024 |\n| Window | Hann (periodic), centred (reflect-padded by `n_fft / 2`) |\n| Bins | 2049 (`n_fft / 2 + 1`) |\n\nTo reconstruct audio, apply the estimated magnitudes as a ratio mask over the\n**mixture's phase** and inverse-STFT. That is Open-Unmix's `niter=0` path \u2014 no\nWiener/EM refinement \u2014 which is what this export is validated against.\n\n## Why UMX-HQ rather than UMX-L\n\nUMX-HQ is the same architecture at half the LSTM width (`hidden_size` 512 vs\n1024). It separates slightly less cleanly than UMX-L, and it is **MIT-licensed**,\nwhereas the UMX-L weights are CC BY-NC-SA 4.0 (non-commercial).\n\n> An MIT licence on the *model* grants no rights over the audio you run through\n> it. Separating a copyrighted recording still needs its own clearance.\n\n## Licence and credit\n\nWeights are **MIT**, from [sigsep/open-unmix-pytorch](https://github.com/sigsep/open-unmix-pytorch).\nPlease cite:\n\n```bibtex\n@article{stoter19,\n  author  = {St\\\"oter, Fabian-Robert and Uhlich, Stefan and Liutkus, Antoine and Mitsufuji, Yuki},\n  title   = {Open-Unmix - A Reference Implementation for Music Source Separation},\n  journal = {Journal of Open Source Software},\n  year    = 2019,\n  doi     = {10.21105/joss.01667}\n}\n```\n"
+}
