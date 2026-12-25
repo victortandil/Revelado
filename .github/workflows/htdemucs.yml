@@ -1,0 +1,21 @@
+name: Separador de voces HQ
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  hq:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { ref: pruebas-mezclas, path: mezclas }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q huggingface_hub onnx onnxruntime numpy
+      - run: python pruebas/htdemucs.py
+      - name: Subir resultados
+        if: always()
+        run: |
+          mkdir -p salida && cd salida && git init -q && git checkout -q -b recursos-voces-hq && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm "hq $GITHUB_SHA" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" recursos-voces-hq
