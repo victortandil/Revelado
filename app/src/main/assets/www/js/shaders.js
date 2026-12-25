@@ -239,6 +239,14 @@ case 23: {vec2 m=(u-.5)*vec2(uAsp,1.);float a=atan(m.y,m.x),r=length(m),sg=6.283
 case 24: c=S(vec2(u.x<.5?u.x:1.-u.x,u.y));c=mix(S(u),c,f);break;
 case 25: {vec3 a=S(u);float hh=uT*1.5;vec3 k=vec3(.57735);float cs=cos(hh*f*pk*6.2832),sn=sin(hh*f*pk*6.2832);c=a*cs+cross(k,a)*sn+k*dot(k,a)*(1.-cs);}break;
 case 26: {vec3 a=S(u);float g=pk*f*smoothstep(1.1,0.,length(u-vec2(.1+p*.8,.85)));c=a+vec3(1.,.5,.15)*g*.9;}break;
+case 27: c=S(zm(u,1.+.18*f*(1.-p)));break;
+case 28: {float k=1.+.14*f,e=p*p*(3.-2.*p);c=S(zm(u,k)+vec2(mix(-.06,.06,e)*f,0.));}break;
+case 29: {float k=1.+.14*f,e=p*p*(3.-2.*p);c=S(zm(u,k)+vec2(mix(.06,-.06,e)*f,0.));}break;
+case 30: {float k=1.+.14*f,e=p*p*(3.-2.*p);c=S(zm(u,k)+vec2(0.,mix(-.06,.06,e)*f));}break;
+case 31: c=S(zm(rt(u,mix(-.05,.05,p)*f),1.12+.06*f*p));break;
+case 32: {vec2 o2=vec2(sin(uT*2.1)+.5*sin(uT*5.3),cos(uT*1.7)+.5*sin(uT*4.1))*.006*f;c=S(zm(u,1.06)+o2);}break;
+case 33: {vec3 a=vec3(0);float k=.22*f*ev;for(int i=0;i<10;i++)a+=S(zm(u,1.+k*float(i)/9.));c=a/10.;}break;
+case 34: {float b=floor(u.y*9.+floor(uT*16.)),o3=(hs(b)-.5)*.12*f*pk*step(.4,hs(b+5.));c=S(u+vec2(o3,0.));}break;
 default: c=S(u);}
 o=vec4(clamp(c,0.,1.),1.);}`,
   vfade: () => HEAD + `uniform sampler2D uSrc;uniform float uK;uniform vec3 uC;void main(){vec4 c=texture(uSrc,vUv);o=vec4(mix(uC,c.rgb,uK),1.);}`,

@@ -1,3 +1,12 @@
+**Novedades 1.26.0**
+- Editor de video más fácil: barra fija abajo con 5 botones grandes (Agregar, Editar, Sonido, Texto, Efectos). Cada uno muestra arriba sus secciones, y las herramientas son botones con ícono en cuadrícula
+- El panel de herramientas ya no se achica cuando hay muchas capas: la línea de tiempo se desplaza sola
+- Sin repetidos: la música, la voz y los efectos de sonido están solo en Sonido. Música abre un menú (libre, tuya, sumar otra, quitar) y Voz otro (grabar o leer un texto)
+- Barras deslizantes: solo se mueven si arrastrás de costado desde la bolita. Si deslizás para arriba o abajo, el panel hace scroll
+- Plantillas de video más vivas y variadas: los cortes tienen distinto largo al ritmo, cada foto se mueve distinto (acercar, alejar, paneos, giro), las transiciones y efectos no se repiten seguidos y hay cortes secos al pulso. Cada vez que usás una plantilla sale distinta
+- 4 plantillas nuevas: Fotos al ritmo, Mi día, Falla digital y Resumen del año. 8 efectos nuevos: alejar lento, paneos, subir lento, giro lento, cámara en mano, zoom con estela y franjas
+- Subtítulos de canciones (prueba): opción para sacar la música antes de escuchar la letra con IA (HTDemucs). Viene apagada: tarda unas 6 veces lo que dura la canción y usa mucha memoria
+
 **Novedades 1.25.1**
 - Subtítulos automáticos por elemento: elegís qué escuchar (el sonido de los videos aunque estén en silencio, un video encima, la canción, o cada voz, canción extra o sonido agregado) y se subtitula solo eso
 - Cada elemento tiene su propia pista de subtítulos, con estilo, tamaño, modo y altura propios: por ejemplo tu voz abajo y la letra de la canción arriba. Se pueden ocultar o borrar de a una
