@@ -68,7 +68,7 @@ textarea.nt{height:auto;min-height:64px;resize:none;padding:10px 12px;line-heigh
 
 #vid{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bgi)}#vtop{display:flex;align-items:center;gap:10px;padding:calc(var(--st) + 6px) 10px 6px}#vtop b{font-size:19px;font-weight:800}
 #vtop .ib,#vbar .ib{width:42px;height:42px;background:linear-gradient(var(--k1),var(--k2));color:var(--kt);border:1.5px solid var(--kb);box-shadow:inset 0 1px 0 var(--gs),0 3px 0 var(--kd)}#vundo:disabled{opacity:.35}
-#vbox{flex:1;min-height:22vh;display:grid;place-items:center;overflow:hidden;position:relative;padding:0 8px}#vcv{max-width:100%;max-height:100%;object-fit:contain;touch-action:none;border-radius:6px;box-shadow:0 6px 24px #0007;background:#000}
+#vbox{flex:1;min-height:min(22vh,110px);display:grid;place-items:center;overflow:hidden;position:relative;padding:0 8px}#vcv{max-width:100%;max-height:100%;object-fit:contain;touch-action:none;border-radius:6px;box-shadow:0 6px 24px #0007;background:#000}
 #vzone{position:absolute;display:none;border:2px dashed #fff;background:#fff3;pointer-events:none}
 #vbar{display:flex;align-items:center;gap:12px;padding:6px 14px 2px}#vtime{font-variant-numeric:tabular-nums;font-weight:600;color:var(--t2)}
 #vtl{position:relative;overflow-x:auto;overflow-y:hidden;height:64px;margin:4px 0 8px;scrollbar-width:none}#vtl::-webkit-scrollbar{display:none}
@@ -76,7 +76,7 @@ textarea.nt{height:auto;min-height:64px;resize:none;padding:10px 12px;line-heigh
 #vtrack{display:flex;height:100%;align-items:stretch;gap:2px;width:max-content}
 .vclip{flex:none;height:100%;border-radius:8px;background-color:#333;background-size:auto 100%;background-repeat:repeat-x;border:2px solid transparent;position:relative;padding:0;overflow:hidden}
 .vclip.on{border-color:var(--ac)}.vclip span{position:absolute;left:3px;bottom:2px;font-size:10.5px;font-weight:700;color:#fff;text-shadow:0 1px 3px #000;white-space:nowrap}
-#vdock{background:linear-gradient(var(--p2),var(--p) 46px);border-top:1.5px solid var(--ln);border-radius:26px 26px 0 0;padding:10px 0 0;width:100%;max-width:640px;margin:0 auto;flex:none;height:clamp(210px,34vh,420px);display:flex;flex-direction:column;overflow:hidden}
+#vdock{background:linear-gradient(var(--p2),var(--p) 46px);border-top:1.5px solid var(--ln);border-radius:26px 26px 0 0;padding:10px 0 0;width:100%;max-width:640px;margin:0 auto;flex:none;height:clamp(150px,34vh,420px);display:flex;flex-direction:column;overflow:hidden}
 #vdock>.tabs{flex:none;padding-bottom:4px}#vdock>.cb{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:10px;justify-content:flex-start}
 #vdock .vcap{display:flex;align-items:center;gap:8px;padding:0 12px 6px 20px;font-weight:700;font-size:14px}#vdock .vcap span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #vnav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:640px;margin:0 auto;background:var(--p);border-top:1px solid var(--ln);padding:4px 4px calc(var(--sb) + 6px)}
@@ -102,3 +102,11 @@ textarea.nt{height:auto;min-height:64px;resize:none;padding:10px 12px;line-heigh
 .pct{text-align:center;font-weight:700;font-size:15px;margin-top:6px;opacity:.9;font-variant-numeric:tabular-nums}
 .key .favd{position:absolute;top:4px;left:8px;font-style:normal;font-size:12px}
 .pbar .hq{display:inline-grid;width:18px;height:18px;margin-left:6px;opacity:.75;vertical-align:middle}.pbar .hq svg{width:18px;height:18px}
+
+/* teclado abierto: lugar para el campo que se escribe */
+html.kb #vid{bottom:var(--kbh,0px)}html.kb #vnav,html.kb #vtlw,html.kb #vbar,html.kb #vdock>.tabs,html.kb #vdock .vcap{display:none}html.kb #vbox{min-height:0;flex:0 1 26%}html.kb #vdock{flex:1 1 0;height:auto;min-height:0;padding-top:6px}
+html.kb #sheet{max-height:calc(100% - var(--st) - 8px);bottom:var(--kbh,0px)}html.kb #dock{bottom:var(--kbh,0px)}
+@media (max-height:600px){#vnav button{height:46px;font-size:11px;gap:1px}#vnav button svg{width:21px;height:21px}#vtl{max-height:84px}#vtop{padding-bottom:2px}#vbar .ib,#vtop .ib{width:36px;height:36px}}
+/* teléfono acostado: video a la izquierda, herramientas a la derecha */
+@media (orientation:landscape) and (max-height:560px){#vid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,46%);grid-template-rows:auto minmax(0,1fr) auto auto}#vtop{grid-area:1/1}#vbox{grid-area:2/1;min-height:0}#vbar{grid-area:3/1}#vtlw{grid-area:4/1}#vdock{grid-area:1/2/4/3;height:auto;max-width:none;border-radius:20px 0 0 0;border-left:1.5px solid var(--ln)}#vnav{grid-area:4/2;max-width:none;align-content:end}#vtl{max-height:64px}
+html.kb #vid{grid-template-rows:auto minmax(0,1fr)}html.kb #vdock{grid-area:1/2/3/3}}

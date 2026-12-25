@@ -1,3 +1,11 @@
+**Novedades 1.26.1**
+- Teclado: al escribir un subtítulo o un texto, se esconde lo que sobra y el campo que estás editando queda a la vista, arriba del teclado
+- Deshacer en video: después de mover una barra o corregir un texto, un solo toque vuelve al valor anterior (antes a veces no hacía nada al primer toque)
+- Teléfono acostado: el editor de video se acomoda con el video a la izquierda y las herramientas a la derecha (antes la barra de abajo quedaba fuera de la pantalla)
+- Pantallas chicas: la barra de abajo ya no queda cortada
+- Plantillas con fotos y videos mezclados: una foto ya no queda fija 9 segundos en las plantillas rápidas
+- Botones con nombre más corto donde el texto se cortaba, y ayuda actualizada con los menús nuevos
+
 **Novedades 1.26.0**
 - Editor de video más fácil: barra fija abajo con 5 botones grandes (Agregar, Editar, Sonido, Texto, Efectos). Cada uno muestra arriba sus secciones, y las herramientas son botones con ícono en cuadrícula
 - El panel de herramientas ya no se achica cuando hay muchas capas: la línea de tiempo se desplaza sola

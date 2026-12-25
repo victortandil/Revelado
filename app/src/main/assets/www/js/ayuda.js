@@ -42,14 +42,14 @@ export const HELP = {
 
 export const VHELP = [
   ['Capa', 'Lo elegido en la línea de tiempo: texto, sticker, video encima, voz. Con dos dedos sobre la vista previa lo agrandás y girás; «Punto clave acá» lo anima; «Seguir algo del video» lo pega a algo que se mueve.'],
-  ['Agregar', 'Sumá videos o fotos encima, en otra línea, a pantalla completa o chicos. Pantalla verde y Quitar el fondo con IA se eligen ahí.'],
+  ['Agregar', 'Sumá videos o fotos encima, en otra línea, a pantalla completa o chicos, stickers y filtros. Pantalla verde y Quitar el fondo con IA se eligen al tocar la capa.'],
   ['Collage', 'Varios videos y fotos a la vez en recuadros. Arrastrá los bordes blancos para cambiar el tamaño; doble toque ajusta el recuadro.'],
   ['Cortar', 'Recortá el principio y el final, dividí en la línea y cambiá el orden.'],
   ['Transición', 'El paso de un clip al siguiente (42 estilos).'],
   ['Entrada y salida', 'Cómo empieza y termina cada clip: fundido a negro o blanco, o una transición.'],
   ['Velocidad', 'Cámara lenta o rápida, reversa, velocidad por tramos y congelar un cuadro.'],
   ['Fundidos', 'Fundido de todo el video al principio y al final.'],
-  ['Sonido', 'Música libre, sonidos, grabar tu voz, voz en off, volumen parejo, quitar ruido y efectos de voz.'],
+  ['Sonido', 'Música (libre o tuya), Voz (grabada o leída de un texto), efectos de sonido, volumen parejo, quitar ruido y efectos de voz.'],
   ['Texto', 'Textos animados y cuenta regresiva.'], ['Subtítulos', 'Subtítulos automáticos de lo que se habla (sin internet).'],
   ['Efectos', 'Filtros y efectos de momento: flash, zoom, sacudida, distorsión.'],
   ['Encuadre', 'Formato (vertical, horizontal, redes), mover y hacer zoom con los dedos, estabilizar, y vertical siguiendo a la persona.'],
@@ -59,6 +59,8 @@ export const VHELP = [
 export const TIPS = [
   'Mantené apretada una herramienta para fijarla en ⭐ Favoritos.',
   'Mantené apretado el ojo, abajo a la derecha de la foto, para ver la original y comparar.',
+  'Las barras se mueven arrastrando la bolita de costado; con doble toque en la bolita vuelven a su valor.',
+  'En Video, los cinco botones de abajo (Agregar, Editar, Sonido, Texto, Efectos) agrupan todo; arriba del panel aparecen las secciones de cada uno.',
   'Deshacer y rehacer están arriba; también deshacen cambios de máscara.',
   'Casi todo funciona sin internet: la IA corre en el teléfono. Solo «En la nube» necesita conexión.',
   'Los videos se pueden guardar como proyecto para seguir después (al salir, «Guardar proyecto y salir»).',

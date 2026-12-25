@@ -1,3 +1,4 @@
+import './kb.js';
 import { Engine, hex2rgb, rgb2hex, curveLut } from './engine.js';
 import { M } from './gl.js';
 import { icon } from './icons.js';
@@ -833,7 +834,7 @@ function appSheet() {
 function helpSheet() { /* ayuda: trucos, y qué hace cada herramienta de fotos y cada pestaña de video */
   const sec = (t, items) => h('div', { style: 'margin:10px 0' }, h('b', { textContent: t, style: 'display:block;font-size:17px;margin:6px 0' }), ...items.map(([a, b]) => h('p', { style: 'margin:4px 0;line-height:1.35' }, h('b', { textContent: a + ': ' }), b)));
   const lab = id => T[id] ? T[id].label : id, grp = GROUPS.map(g => [g[1], (g[3] || g[0]).split(' ').flatMap(x => x[0] === '@' ? SUBS[x.slice(1)][2].split(' ') : [x]).filter(id => HELP[id]).map(id => [lab(id), HELP[id]])]).filter(g => g[1].length);
-  sheet('Ayuda', h('div', {}, h('b', { textContent: 'Trucos', style: 'display:block;font-size:17px;margin:6px 0' }), ...TIPS.map(x => h('p', { textContent: '• ' + x, style: 'margin:4px 0' })), ...grp.map(([t, L]) => sec('Fotos › ' + t, L)), sec('Video (pestañas)', VHELP), h('p', { textContent: 'En cada herramienta, tocá su nombre arriba del panel para ver esta ayuda.', style: 'opacity:.8' })));
+  sheet('Ayuda', h('div', {}, h('b', { textContent: 'Trucos', style: 'display:block;font-size:17px;margin:6px 0' }), ...TIPS.map(x => h('p', { textContent: '• ' + x, style: 'margin:4px 0' })), ...grp.map(([t, L]) => sec('Fotos › ' + t, L)), sec('Video', VHELP), h('p', { textContent: 'En cada herramienta, tocá su nombre arriba del panel para ver esta ayuda.', style: 'opacity:.8' })));
 }
 function offlineSheet() { /* sin internet: casi todo viene dentro de la app; acá se ve qué falta y se baja de una vez */
   const has = nat.hasAI && nat.hasModel(), ok = t => h('p', { textContent: '✔ ' + t, style: 'margin:4px 0' }), no = t => h('p', { textContent: '✘ ' + t, style: 'margin:4px 0;opacity:.85' });
