@@ -162,6 +162,7 @@ export class Engine {
       case 'anima': prog = this.P('anima'); u = { uT: p.t, uAmt: p.amt, uMode: p.mode, uDep: p.dep || this.gl.black }; break;
       case 'blendtex': prog = this.P('blendtex'); u = { uT: p.t, uK: p.k }; break;
       case 'recolor': prog = this.P('recolor'); u = { uM: p.m, uTo: p.to, uKeep: p.keep, uK: p.k, uSkin: p.skin ?? 1, uB1: this.blurTex(img, big * .02) }; break;
+      case 'overtex': prog = this.P('overtex'); u = { uT: p.t, uK: p.k ?? 1 }; break;
       case 'skytex': prog = this.P('skytex'); u = { uT: p.t, uO: p.o, uK: p.k, uAmb: p.amb, uTint: p.tint }; break; /* uO: color que tenía el cielo, para sacarlo del borde (sin halo) */
       case 'lightface': { const A = new Float32Array(32); p.f.slice(0, 8).forEach((q, i) => A.set([q.x * img.w, q.y * img.h, q.rx * img.w, q.ry * img.h], i * 4)); prog = this.P('lightface'); u = { uF: A, uN: Math.min(8, p.f.length), uK: p.k, uW: p.w }; break; }
       case 'docfix': prog = this.P('docfix'); u = { uB1: this.blurTex(img, big * .025), uK: p.k, uBw: p.bw, uCt: p.ct }; break;

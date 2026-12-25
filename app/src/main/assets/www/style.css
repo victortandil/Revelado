@@ -95,3 +95,5 @@ textarea.nt{height:auto;min-height:64px;resize:none;padding:10px 12px;line-heigh
 /* las filas de botones nunca se aplastan cuando el panel no alcanza: el panel se desplaza */
 #sheet>*,#sheet .hs,#vdock>*,#vdock .hs,.hs{flex-shrink:0}
 .pct{text-align:center;font-weight:700;font-size:15px;margin-top:6px;opacity:.9;font-variant-numeric:tabular-nums}
+.key .favd{position:absolute;top:4px;left:8px;font-style:normal;font-size:12px}
+.pbar .hq{display:inline-grid;width:18px;height:18px;margin-left:6px;opacity:.75;vertical-align:middle}.pbar .hq svg{width:18px;height:18px}

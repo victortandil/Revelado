@@ -1,3 +1,11 @@
+**Novedades 1.25.0**
+- Memes (Efectos): texto arriba y abajo con letra de meme, en tres estilos
+- Cuenta regresiva (Video › Texto): 3, 5 o 10 números grandes con rebote y un cartel final
+- ⭐ Favoritos: mantené apretada una herramienta para fijarla en un grupo que queda primero en la barra
+- Ayuda: en Opciones › Ayuda están todas las herramientas explicadas y trucos. En cada herramienta, tocá su nombre arriba del panel
+- Sin internet (Opciones): muestra qué funciona sin conexión (casi todo) y baja de una vez la IA de máxima calidad, lo único que falta
+- Borrar algo del video, parche más nítido: se arma a la resolución del video. Además, aprovecha el rastreo para saber dónde está el objeto en cada cuadro, así no quedan restos de sus partes lisas aunque pase despacio. Lo que nunca se vio lo rellena la IA sobre un recorte, con más detalle
+
 **Novedades 1.24.3**
 - Arreglados los íconos rotos de Cielo nuevo, Iluminar caras, Color de ropa y Texto escaneado. Revisé todos los botones de la app y no queda ninguno sin imagen
 
