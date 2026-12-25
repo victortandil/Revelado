@@ -18,4 +18,7 @@ jobs:
       - name: Subir resultados
         if: always()
         run: |
-          mkdir -p salida && cd salida && git init -q && git checkout -q -b recursos-voces-hq && git add -A && git -c user.name=ci -c user.email=ci@x commit -qm "hq $GITHUB_SHA" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" recursos-voces-hq
+          cd salida && git init -q && git checkout -q -b recursos-voces-hq && git -c user.name=ci -c user.email=ci@x commit -q --allow-empty -m base
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          git add htdemucs.json voces && git -c user.name=ci -c user.email=ci@x commit -qm voces && git -c http.postBuffer=524288000 push -qf "$U" recursos-voces-hq
+          for f in voces-hq.onnx.p*; do [ -f "$f" ] || continue; git add "$f" && git -c user.name=ci -c user.email=ci@x commit -qm "$f" && git -c http.postBuffer=524288000 push -q "$U" recursos-voces-hq || true; done
