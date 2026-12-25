@@ -7,7 +7,7 @@ log = []; n = 0
 def add(url, title, lic, page, kind):
     global n
     try:
-        src = f'/tmp/a{n}'; open(src, 'wb').write(get(url)); dst = f'{OUT}/voz{n}.wav'
+        import time; time.sleep(8); src = f'/tmp/a{n}'; open(src, 'wb').write(get(url)); dst = f'{OUT}/voz{n}.wav'
         d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src], capture_output=True, text=True).stdout.strip() or 0)
         if d < 12: log.append({'corto': title, 'd': d}); return
         ss = str(min(15, max(0, d - 30)))
@@ -17,7 +17,7 @@ def add(url, title, lic, page, kind):
 def commons(q, kind, k):
     c = 0
     try:
-        u = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': 'filetype:audio ' + q, 'gsrnamespace': 6, 'gsrlimit': 40, 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|size'})
+        u = 'https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({'action': 'query', 'format': 'json', 'generator': 'search', 'gsrsearch': 'filetype:audio ' + q, 'gsrnamespace': 6, 'gsrlimit': 15, 'prop': 'imageinfo', 'iiprop': 'url|extmetadata|size'})
         pages = json.loads(get(u)).get('query', {}).get('pages', {}); log.append({'busqueda': q, 'hallados': [(p.get('title'), (p.get('imageinfo') or [{}])[0].get('size')) for p in pages.values()][:12]})
     except Exception as e: log.append({'error': str(e), 'q': q}); return
     for p in sorted(pages.values(), key=lambda p: p.get('index', 99)):
@@ -26,6 +26,6 @@ def commons(q, kind, k):
         if not url.lower().endswith(('.ogg', '.oga', '.opus', '.flac', '.wav', '.mp3', '.webm')) or ii.get('size', 0) > 90e6: log.append({'salteado': url or list(ii.keys())}); continue
         lic = ii.get('extmetadata', {}).get('LicenseShortName', {}).get('value', '')
         b = n; add(url, p.get('title'), lic, ii.get('descriptionurl'), kind); c += n - b
-for q, kind, k in [('acapella', 'canto', 4), ('a capella', 'canto', 2), ('spoken wikipedia es', 'habla castellano', 2)]:
+for q, kind, k in [('spoken wikipedia es', 'habla castellano', 3), ('Acapella Himne', 'canto', 1), ('Twinkle Twinkle Little Star sung', 'canto', 1), ('Azerbaijani anthem a capella', 'canto', 1)]:
     commons(q, kind, k)
 json.dump(log, open(f'{OUT}/acapellas.json', 'w'), ensure_ascii=False, indent=1); print(json.dumps(log, ensure_ascii=False, indent=1))
