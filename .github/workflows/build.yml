@@ -7,7 +7,7 @@ concurrency: { group: publicar, cancel-in-progress: true }
 jobs:
   apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 110
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
@@ -40,7 +40,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
           pip install websocket-client pillow
-      - name: Probar en Android emulado
+      - name: Prueba básica en Android emulado (frena la publicación si falla)
         id: emu1
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
@@ -51,7 +51,7 @@ jobs:
           profile: pixel_6
           ram-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: python3 pruebas/emulador.py app
+          script: python3 pruebas/emulador.py basico
       - name: Segundo intento si el emulador se cerró
         id: emu2
         if: steps.emu1.outcome == 'failure'
@@ -63,8 +63,27 @@ jobs:
           profile: pixel_6
           ram-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: grep -q 'SE CERRÓ EL EMULADOR' salida/app.txt && python3 pruebas/emulador.py app
+          script: grep -q 'SE CERRÓ EL EMULADOR' salida/basico.txt && python3 pruebas/emulador.py basico
+      - name: Publicar versión
+        if: env.FIRMA == 'si'
+        run: |
+          if gh release view "v$VER" >/dev/null 2>&1; then echo "v$VER ya existe"; else
+            gh release create "v$VER" "Revelado.apk" --title "Revelado $VER" --notes-file NOVEDADES.md --target "$GITHUB_SHA" --latest; echo "NUEVA=si" >> "$GITHUB_ENV"; fi
+      - name: IA pesada (informativa, después de publicar)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 30
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 pruebas/emulador.py ia
       - name: Video HDR (informativo, no frena la publicación)
+        if: ${{ !cancelled() }}
         continue-on-error: true
         timeout-minutes: 15
         uses: reactivecircus/android-emulator-runner@v2
@@ -76,11 +95,6 @@ jobs:
           ram-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: python3 pruebas/emulador.py hdr
-      - name: Publicar versión
-        if: env.FIRMA == 'si'
-        run: |
-          if gh release view "v$VER" >/dev/null 2>&1; then echo "v$VER ya existe"; else
-            gh release create "v$VER" "Revelado.apk" --title "Revelado $VER" --notes-file NOVEDADES.md --target "$GITHUB_SHA" --latest; echo "NUEVA=si" >> "$GITHUB_ENV"; fi
       - name: Compilar versión vieja para probar la actualización
         if: env.NUEVA == 'si'
         run: |

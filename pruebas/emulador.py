@@ -51,7 +51,7 @@ def elegir(w):
     w.js('__back()'); time.sleep(1); w.js('const b=[...document.querySelectorAll("#sheet button")].find(b=>/Salir|Descartar|sin guardar/i.test(b.textContent));b&&b.click()'); time.sleep(1)
     sh(f'am start -a android.intent.action.VIEW -t image/jpeg -d content://media/external/images/media/{FOTO[0]} --grant-read-uri-permission -n {PKG}/.MainActivity'); time.sleep(7); log('vuelve a la foto', w.js('return [__E.W,__E.H]'))
 FOTO = []
-def app():
+def preparar():  # instala, abre la app y una foto; devuelve la conexión con la página
     adb('install', '-r', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)
     log(sh('dumpsys webviewupdate | grep -i "current webview"').strip())
     sh('mkdir -p /sdcard/Pictures'); adb('push', 'pruebas/foto.jpg', '/sdcard/Pictures/foto.jpg'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(4)
@@ -63,9 +63,9 @@ def app():
     log('abierta', w.js('return [__E.W,__E.H]'))
     log('equipo', w.js('return Nativo.device()'))
     w.js('window.I=await import("/js/log.js")')
-    log('varita', w.js('const t=performance.now();const m=await __E.wand([[__E.W*.52,__E.H*.52,1]]);__E.setMask(m);await new Promise(r=>setTimeout(r,500));return Math.round(performance.now()-t)')); shot('3_varita')
-    log('eliminar', w.js('const t=performance.now();const ok=await __E.inpaint(__E.state.mask.tex);return [ok,Math.round(performance.now()-t)]')); time.sleep(1); shot('4_eliminado')
-    log('sujeto', w.js('await __E.undo();const t=performance.now();const m=await __E.subject();return [!!m,Math.round(performance.now()-t)]'))
+    return w
+def basico():  # lo que frena la publicación: abrir, herramientas livianas, guardar, compartir, collage y editor de video
+    w = preparar()
     w.js('__E.setMask(null);__ui.openTool("noche")'); time.sleep(4); shot('5_noche'); w.js('__back()')
     w.js('__ui.openTool("filtro")'); time.sleep(12); shot('6_filtros'); w.js('__back()')
     w.js('__ui.openTool("texto")'); time.sleep(3); shot('6a_texto'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(2); w.js('__back()'); time.sleep(1)
@@ -86,10 +86,45 @@ def app():
     log('compartir app', act.strip()[:200], sh('logcat -d -s Revelado:E | grep -i "compartir app" | tail -2').strip()[:300]); shot('7b_compartir_app'); sh('input keyevent 4'); time.sleep(2)
     log('buscar', w.js('const n=await import("/js/native.js");try{const u=await n.checkUpdate();return u||"al día"}catch(e){return "error "+e}'))
     sh('input keyevent 3'); time.sleep(4); sh(f'am start -n {PKG}/.MainActivity'); time.sleep(3); log('vuelve', w.js('return [__E.W,!!(await (await import("/js/native.js")).kv("get","draft"))]')); shot('8_vuelve')
-    log('luces', w.js('const t=performance.now();__ui.openTool("luces");while(!(__E.op&&__E.op.kind=="relight")){if(performance.now()-t>120000)throw new Error("no terminó");await new Promise(r=>setTimeout(r,200))}return [Math.round(performance.now()-t),__E.rel.w,__E.rel.h]')); time.sleep(3); shot('6g_reflector')
-    w.js('[...document.querySelectorAll("#panel .cp")].find(b=>b.textContent.trim()=="Neón").click()'); time.sleep(3); shot('6h_neon'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(3); log('luces aplicadas', w.js('const n=__E.undoS.length;await __E.undo();return n'))
     w.js('window.__s=__ui.openTool("formas")'); time.sleep(2); w.js('document.querySelectorAll("#panel .sh")[11].click();await new Promise(r=>setTimeout(r,300));[...document.querySelectorAll("#panel .cp")].find(b=>b.textContent=="Relleno").click()'); time.sleep(2); shot('6f_formas'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(2); log('forma', w.js('return [__E.layer.name,!!__E.layer.shp]')); w.js('__back();await __E.undo()')
     elegir(w)
+    log('licuar y sombra', w.js('__ui.openTool("licuar");await new Promise(r=>setTimeout(r,300));const ok=!!__ui.tool;__back();return [ok, !!__E.shPasses]'))
+    log('video', w.js('if(typeof VideoEncoder==="undefined")return "sin VideoEncoder";const o=[];for(const c of ["avc1.640028","avc1.42e028","vp09.00.10.08"]){try{o.push(c+":"+(await VideoEncoder.isConfigSupported({codec:c,width:1920,height:1080,bitrate:8e6,framerate:30})).supported)}catch(e){o.push(c+":error")}}return o.join(" ")'))
+    log('stickers whatsapp', w.js('const n=await import("/js/native.js");const o=[];for(let i=0;i<3;i++){const c=document.createElement("canvas");c.width=c.height=512;const g=c.getContext("2d");g.fillStyle=["#f00","#0f0","#00f"][i];g.beginPath();g.arc(256,256,200,0,7);g.fill();const b=await new Promise(r=>c.toBlob(r,"image/webp",.9));o.push(await n.waAdd(b,"😀"))}const P=n.waPacks();return [o.map(x=>x.count),P.map(p=>p.stickers.length),n.waApp()]'))
+    try: log('proveedor de stickers', sh(f'content query --uri content://{PKG}.stickers/metadata')[:600])
+    except Exception as e: log('proveedor de stickers (sin permiso desde adb, esperable)', str(e)[:200])
+    log('nube sin cuenta (tiene que pedir la cuenta)', w.js('const n=await import("/js/native.js");try{await n.net("POST","https://api.cloudflare.com/client/v4/accounts/{CUENTA}/ai/run/@cf/black-forest-labs/flux-2-klein-4b",{body:"x"});return "no frenó"}catch(e){return e.message}'))
+    log('red no permitida (tiene que frenar)', w.js('const n=await import("/js/native.js");try{await n.net("GET","https://example.com/");return "no frenó"}catch(e){return e.message}'))
+    try:
+        log('horde modelos', w.js('const x=await import("/js/nube.js");const t=performance.now();const m=await x.hordeModel(/inpaint/i);return [m,Math.round(performance.now()-t)]'))
+    except Exception as e: log('horde: sin respuesta (red de voluntarios, no es falla de la app)', str(e)[:400])
+    w.js('__ui.openTool("perspectiva")'); time.sleep(2); w.js('[...document.querySelectorAll("#panel .cp")].find(b=>b.textContent=="Pared izquierda").click()'); time.sleep(2); shot('6i_perspectiva'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(3); log('perspectiva', w.js('const r=[__E.W,__E.H,__E.state.label];await __E.undo();return r'))
+    # ---- editor de video: el video llega por Compartir, como desde la galería ----
+    try:
+        adb('push', 'pruebas/video.mp4', '/sdcard/Movies/prueba.mp4'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(5)
+        kv = [re.search(r'_id=(\d+)', l).group(1) for l in sh('content query --uri content://media/external/video/media --projection _id:_display_name').splitlines() if 'prueba.mp4' in l][0]
+        sh(f'am start -a android.intent.action.SEND -t video/mp4 -d content://media/external/video/media/{kv} --eu android.intent.extra.STREAM content://media/external/video/media/{kv} --grant-read-uri-permission -n {PKG}/.MainActivity'); time.sleep(14)
+        log('video abierto', w.js('const V=__VID;return [V.shown,V.P&&V.P.clips.length,V.P&&V.P.clips[0].src.meta.video.codec,V.P&&V.P.clips[0].src.meta.video.rot,document.querySelector("#vtime").textContent]')); shot('14_video')
+        log('cuadro como foto', w.js('const x=await __VID.frameCanvas({});return [x.width,x.height]'))
+        log('voz en off', w.js('const n=await import("/js/native.js");if(!n.hasTTS)return "sin voz";const v=await n.ttsVoices();const u=await n.ttsSay("Hola, esto es una prueba","",1,1);if(!u)return ["voces",v.length,"sin archivo"];const r=await fetch(u);return ["voces",v.length,(await r.arrayBuffer()).byteLength]'))
+        log('plantilla', w.js('const {TPL}=await import("/js/vtpl.js"),L=[];for(const c of ["#c55","#5c5","#55c"]){const x=document.createElement("canvas");x.width=800;x.height=600;const g=x.getContext("2d");g.fillStyle=c;g.fillRect(0,0,800,600);L.push(await new Promise(r=>x.toBlob(r,"image/jpeg")))}await __VID.useTpl(TPL[1],L);const P=__VID.P;return [P.clips.length,P.music&&P.music.name,P.layers.length,document.querySelector("#vtime").textContent]')); shot('14c_plantilla')
+        # el decodificador H.264 del emulador cierra el emulador entero; con la plantilla (fotos) se prueba grabar, mezclar música y armar el MP4
+        # grabar video se prueba en el teléfono: en el emulador de GitHub el codificador cierra el emulador entero
+#        log('plantilla grabada', w.js('const V=__VID,P=V.P;P.layers.push({k:"text",id:99,s:"Hola",t0:.2,t1:2,st:"redes",x:.5,y:.5,size:.08,ai:"pop",ao:"fade",lp:""});const t=performance.now(),b=await V.encode("360");const {readMp4,blobReader}=await import("/js/vmp4.js"),m=await readMp4(blobReader(b),b.size);return [b.size,m.video&&m.video.codec,m.audio&&m.audio.codec,+m.dur.toFixed(1),Math.round(performance.now()-t)]'))
+        # desde la 1.20.1 el emulador de GitHub se cierra entero (no la app) al mostrar la transición de la plantilla; en la compu y en el teléfono anda. Se saltea para no frenar las pruebas que siguen
+#        w.js('await __VID.seek(1.2)'); time.sleep(2); shot('14b_video_transicion')
+        log('plantilla: sigue')
+        w.js('__VID.hide()')
+    except Exception as e: log('video: falló', str(e)[:500])
+    log('registro IA', w.js('return I.all().filter(e=>/IA|nativo/.test(e.m)).map(e=>e.t+" "+e.m+(e.n?" x"+e.n:""))')); log('errores', w.js('return I.all().filter(e=>e.t=="error").map(e=>e.m+" | "+e.x.slice(0,200))'))
+    w.js('__back();await new Promise(r=>setTimeout(r,500));const b=[...document.querySelectorAll("#sheet button")].find(b=>/sin guardar/.test(b.textContent));if(b)b.click()'); time.sleep(1); w.js('__ui.openTool("texto");await new Promise(r=>setTimeout(r,1500));[...document.querySelectorAll(".tabs button")].find(b=>b.textContent=="Fondo").click();[...document.querySelectorAll(".tb button")].find(b=>b.textContent=="Redondeado").click()'); time.sleep(3); shot('6e_fondo'); w.js('__back()')
+def ia():  # IA pesada: informativa, corre después de publicar (el emulador de GitHub se queda sin memoria y se cierra entero)
+    w = preparar()
+    log('varita', w.js('const t=performance.now();const m=await __E.wand([[__E.W*.52,__E.H*.52,1]]);__E.setMask(m);await new Promise(r=>setTimeout(r,500));return Math.round(performance.now()-t)')); shot('3_varita')
+    log('eliminar', w.js('const t=performance.now();const ok=await __E.inpaint(__E.state.mask.tex);return [ok,Math.round(performance.now()-t)]')); time.sleep(1); shot('4_eliminado')
+    log('sujeto', w.js('await __E.undo();const t=performance.now();const m=await __E.subject();return [!!m,Math.round(performance.now()-t)]'))
+    log('luces', w.js('const t=performance.now();__ui.openTool("luces");while(!(__E.op&&__E.op.kind=="relight")){if(performance.now()-t>120000)throw new Error("no terminó");await new Promise(r=>setTimeout(r,200))}return [Math.round(performance.now()-t),__E.rel.w,__E.rel.h]')); time.sleep(3); shot('6g_reflector')
+    w.js('[...document.querySelectorAll("#panel .cp")].find(b=>b.textContent.trim()=="Neón").click()'); time.sleep(3); shot('6h_neon'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(3); log('luces aplicadas', w.js('const n=__E.undoS.length;await __E.undo();return n'))
     log('persona (ms, encontrada)', w.js('const t=performance.now();const a=__E.aiImage(1024);const {ai}=await import("/js/ai.js");const q=await ai("subject",{px:a.px,w:a.w,h:a.h});return [Math.round(performance.now()-t),!!q.person,!q.none]')); w.js('__E.setMask(await __E.subject())'); time.sleep(2); shot('6l_sujeto'); w.js('await __E.hairMask()'); time.sleep(2); shot('6m_afinada'); w.js('await __E.undo();await __E.undo()')
     log('quitar fondo', w.js('const t=performance.now();__ui.openTool("fondo");while(!(__E.op&&__E.op.kind=="cutout")){if(performance.now()-t>120000)throw new Error("no terminó");await new Promise(r=>setTimeout(r,200))}return Math.round(performance.now()-t)')); time.sleep(3); shot('6n_fondo')
     x, y = w.js('const q=__E.d2s(__E.W*.5,__E.H*.5),d=devicePixelRatio;[...document.querySelectorAll("#panel .sg button")].find(b=>b.textContent=="Restar").click();return [q[0]*d,q[1]*d]'); sh(f'input swipe {int(x)-120} {int(y)} {int(x)+120} {int(y)} 700'); time.sleep(3); shot('6o_restado'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(4); log('fondo aplicado', w.js('const r=[__E.state.label,!!__E.op];await __E.undo();return r'))
@@ -103,21 +138,10 @@ def app():
     log('ampliar', w.js('const t=performance.now(),a=__E.layerPx(400),{ai}=await import("/js/ai.js"),r=await ai("upscale",a);return [Math.round(performance.now()-t),r.w,r.h]'))
     log('cambiar cara', w.js('const {ai}=await import("/js/ai.js"),t=performance.now(),a=__E.layerPx(1000),r=await ai("faces",a),m=await ai("mesh",{...a,faces:r.faces});if(!m.meshes.length)return "sin caras";const s=await ai("swap",{T:{px:a.px,w:a.w,h:a.h},pairs:[{tp:m.meshes[0],D:{px:a.px,w:a.w,h:a.h},dp:m.meshes[m.meshes.length-1]}],o:{color:.75,feather:.4,grow:0}});let n=0;for(let i=3;i<s.px.length;i+=4)if(s.px[i]>128)n++;return [Math.round(performance.now()-t),m.meshes.length,n]'))
     log('textos', w.js('const {ai}=await import("/js/ai.js"),t=performance.now(),a=__E.layerPx(1280),r=await ai("textos",a);return [Math.round(performance.now()-t),r.boxes.length]'))
-    log('licuar y sombra', w.js('__ui.openTool("licuar");await new Promise(r=>setTimeout(r,300));const ok=!!__ui.tool;__back();return [ok, !!__E.shPasses]'))
     log('anime', w.js('const {ai}=await import("/js/ai.js"),t=performance.now(),a=__E.layerPx(1280),r=await ai("anime",{...a,style:"clasico"});let d=0;for(let i=0;i<Math.min(r.px.length,a.px.length);i+=97)d+=Math.abs(r.px[i]-a.px[i]);return [Math.round(performance.now()-t),r.w,r.h,Math.round(d/(r.px.length/97))]'))
     log('retrato ia', w.js('const {ai}=await import("/js/ai.js"),t=performance.now(),a=__E.layerPx(1024),r=await ai("portrait",{...a,style:"caricatura"});return [Math.round(performance.now()-t),r.w,r.h]'))
     log('boceto ia', w.js('const {ai}=await import("/js/ai.js"),t=performance.now(),a=__E.layerPx(1024),r=await ai("style2",{...a,style:"boceto-lineas"}),q=await ai("style2",{...a,style:"pint-caramelo"});return [Math.round(performance.now()-t),r.w,r.h,q.w]'))
     log('arreglar caras (modelo partido, puntos simulados)', w.js('const {ai}=await import("/js/ai.js"),t=performance.now(),a=__E.layerPx(800),P=[];for(let i=0;i<468;i++)P.push([a.w*.5,a.h*.45]);const s=a.w*.12,set=(I,x,y)=>I.forEach(i=>P[i]=[a.w*.5+x*s,a.h*.45+y*s]);set([33,133,130,243,159,145,468],-1,0);set([362,263,359,463,386,374,473],1,0);set([1,4],0,.8);set([61,78],-.8,1.6);set([291,308],.8,1.6);const o=await ai("restore",{px:a.px,w:a.w,h:a.h,faces:[P]});let n=0;for(let i=3;i<o.px.length;i+=4)if(o.px[i]>128)n++;return [Math.round(performance.now()-t),o.w,o.h,n]'))
-    log('video', w.js('if(typeof VideoEncoder==="undefined")return "sin VideoEncoder";const o=[];for(const c of ["avc1.640028","avc1.42e028","vp09.00.10.08"]){try{o.push(c+":"+(await VideoEncoder.isConfigSupported({codec:c,width:1920,height:1080,bitrate:8e6,framerate:30})).supported)}catch(e){o.push(c+":error")}}return o.join(" ")'))
-    log('stickers whatsapp', w.js('const n=await import("/js/native.js");const o=[];for(let i=0;i<3;i++){const c=document.createElement("canvas");c.width=c.height=512;const g=c.getContext("2d");g.fillStyle=["#f00","#0f0","#00f"][i];g.beginPath();g.arc(256,256,200,0,7);g.fill();const b=await new Promise(r=>c.toBlob(r,"image/webp",.9));o.push(await n.waAdd(b,"😀"))}const P=n.waPacks();return [o.map(x=>x.count),P.map(p=>p.stickers.length),n.waApp()]'))
-    try: log('proveedor de stickers', sh(f'content query --uri content://{PKG}.stickers/metadata')[:600])
-    except Exception as e: log('proveedor de stickers (sin permiso desde adb, esperable)', str(e)[:200])
-    log('nube sin cuenta (tiene que pedir la cuenta)', w.js('const n=await import("/js/native.js");try{await n.net("POST","https://api.cloudflare.com/client/v4/accounts/{CUENTA}/ai/run/@cf/black-forest-labs/flux-2-klein-4b",{body:"x"});return "no frenó"}catch(e){return e.message}'))
-    log('red no permitida (tiene que frenar)', w.js('const n=await import("/js/native.js");try{await n.net("GET","https://example.com/");return "no frenó"}catch(e){return e.message}'))
-    try:
-        log('horde modelos', w.js('const x=await import("/js/nube.js");const t=performance.now();const m=await x.hordeModel(/inpaint/i);return [m,Math.round(performance.now()-t)]'))
-    except Exception as e: log('horde: sin respuesta (red de voluntarios, no es falla de la app)', str(e)[:400])
-    w.js('__ui.openTool("perspectiva")'); time.sleep(2); w.js('[...document.querySelectorAll("#panel .cp")].find(b=>b.textContent=="Pared izquierda").click()'); time.sleep(2); shot('6i_perspectiva'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(3); log('perspectiva', w.js('const r=[__E.W,__E.H,__E.state.label];await __E.undo();return r'))
     w.js('__E.setMask(await __E.wand([[__E.W*.52,__E.H*.52,1]]))'); time.sleep(3); log('línea en la pantalla principal (0 = oculta)', w.js('return __E.showMask')); shot('6j_mascara'); w.js('document.querySelector("[aria-label=\\"Invertir máscara\\"]").click()'); time.sleep(1); shot('6k_invertida'); w.js('await __E.undo();await __E.undo()')
     from PIL import Image
     Image.open('pruebas/foto.jpg').resize((4000, 3000)).save('/tmp/grande.jpg', quality=92); adb('push', '/tmp/grande.jpg', '/sdcard/Pictures/grande.jpg'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(5)
@@ -125,29 +149,11 @@ def app():
     sh(f'am start -a android.intent.action.VIEW -t image/jpeg -d content://media/external/images/media/{k} --grant-read-uri-permission -n {PKG}/.MainActivity'); time.sleep(12)
     log('12 megapíxeles', w.js('return [__E.W,__E.H]')); log('varita 12 MP', w.js('const m=await __E.wand([[__E.W*.52,__E.H*.52,1]]);__E.setMask(m);const ok=await __E.inpaint(__E.state.mask.tex);return ok')); time.sleep(2); shot('8b_12mp')
     log('guardar 12 MP', w.js('const n=await import("/js/native.js");const c=await __E.exportCanvas(__E.W,__E.H,true);const b=await n.encode(c,"jpg",.92);return [b.size,await n.save(b,"grande.jpg","gallery")]'))
-    # ---- editor de video: el video llega por Compartir, como desde la galería ----
-    try:
-        adb('push', 'pruebas/video.mp4', '/sdcard/Movies/prueba.mp4'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(5)
-        kv = [re.search(r'_id=(\d+)', l).group(1) for l in sh('content query --uri content://media/external/video/media --projection _id:_display_name').splitlines() if 'prueba.mp4' in l][0]
-        sh(f'am start -a android.intent.action.SEND -t video/mp4 -d content://media/external/video/media/{kv} --eu android.intent.extra.STREAM content://media/external/video/media/{kv} --grant-read-uri-permission -n {PKG}/.MainActivity'); time.sleep(14)
-        log('video abierto', w.js('const V=__VID;return [V.shown,V.P&&V.P.clips.length,V.P&&V.P.clips[0].src.meta.video.codec,V.P&&V.P.clips[0].src.meta.video.rot,document.querySelector("#vtime").textContent]')); shot('14_video')
-        log('cuadro como foto', w.js('const x=await __VID.frameCanvas({});return [x.width,x.height]'))
-        log('voz en off', w.js('const n=await import("/js/native.js");if(!n.hasTTS)return "sin voz";const v=await n.ttsVoices();const u=await n.ttsSay("Hola, esto es una prueba","",1,1);if(!u)return ["voces",v.length,"sin archivo"];const r=await fetch(u);return ["voces",v.length,(await r.arrayBuffer()).byteLength]'))
-        log('subtítulos (modelo)', w.js('const t=performance.now(),a=new Float32Array(16000*3);for(let i=0;i<a.length;i++)a[i]=Math.sin(i*.05)*.05;const w=new Worker("/js/vsub.js",{type:"module"});const r=await new Promise((ok,no)=>{w.onmessage=e=>{if(!e.data.step)ok(e.data)};w.onerror=e=>no(new Error(e.message||"worker"));w.postMessage({audio:a,lang:"spanish"});setTimeout(()=>no(new Error("tardó")),400000)});w.terminate();return [r.ok,r.error||"",(r.text||"").slice(0,60),Math.round(performance.now()-t)]'))
-        log('plantilla', w.js('const {TPL}=await import("/js/vtpl.js"),L=[];for(const c of ["#c55","#5c5","#55c"]){const x=document.createElement("canvas");x.width=800;x.height=600;const g=x.getContext("2d");g.fillStyle=c;g.fillRect(0,0,800,600);L.push(await new Promise(r=>x.toBlob(r,"image/jpeg")))}await __VID.useTpl(TPL[1],L);const P=__VID.P;return [P.clips.length,P.music&&P.music.name,P.layers.length,document.querySelector("#vtime").textContent]')); shot('14c_plantilla')
-        # el decodificador H.264 del emulador cierra el emulador entero; con la plantilla (fotos) se prueba grabar, mezclar música y armar el MP4
-        # grabar video se prueba en el teléfono: en el emulador de GitHub el codificador cierra el emulador entero
-#        log('plantilla grabada', w.js('const V=__VID,P=V.P;P.layers.push({k:"text",id:99,s:"Hola",t0:.2,t1:2,st:"redes",x:.5,y:.5,size:.08,ai:"pop",ao:"fade",lp:""});const t=performance.now(),b=await V.encode("360");const {readMp4,blobReader}=await import("/js/vmp4.js"),m=await readMp4(blobReader(b),b.size);return [b.size,m.video&&m.video.codec,m.audio&&m.audio.codec,+m.dur.toFixed(1),Math.round(performance.now()-t)]'))
-        # desde la 1.20.1 el emulador de GitHub se cierra entero (no la app) al mostrar la transición de la plantilla; en la compu y en el teléfono anda. Se saltea para no frenar las pruebas que siguen
-#        w.js('await __VID.seek(1.2)'); time.sleep(2); shot('14b_video_transicion')
-        log('plantilla: sigue')
-        w.js('__VID.hide()')
-    except Exception as e: log('video: falló', str(e)[:500])
-    log('registro IA', w.js('return I.all().filter(e=>/IA|nativo/.test(e.m)).map(e=>e.t+" "+e.m+(e.n?" x"+e.n:""))')); log('errores', w.js('return I.all().filter(e=>e.t=="error").map(e=>e.m+" | "+e.x.slice(0,200))'))
-    w.js('__back();await new Promise(r=>setTimeout(r,500));const b=[...document.querySelectorAll("#sheet button")].find(b=>/sin guardar/.test(b.textContent));if(b)b.click()'); time.sleep(1); w.js('__ui.openTool("texto");await new Promise(r=>setTimeout(r,1500));[...document.querySelectorAll(".tabs button")].find(b=>b.textContent=="Fondo").click();[...document.querySelectorAll(".tb button")].find(b=>b.textContent=="Redondeado").click()'); time.sleep(3); shot('6e_fondo'); w.js('__back()')
+    log('subtítulos (modelo)', w.js('const t=performance.now(),a=new Float32Array(16000*3);for(let i=0;i<a.length;i++)a[i]=Math.sin(i*.05)*.05;const w=new Worker("/js/vsub.js",{type:"module"});const r=await new Promise((ok,no)=>{w.onmessage=e=>{if(!e.data.step)ok(e.data)};w.onerror=e=>no(new Error(e.message||"worker"));w.postMessage({audio:a,lang:"spanish"});setTimeout(()=>no(new Error("tardó")),400000)});w.terminate();return [r.ok,r.error||"",(r.text||"").slice(0,60),Math.round(performance.now()-t)]'))
     log('descarga del modelo', w.js('const n=await import("/js/native.js");let u=0;const e=await n.getModel(v=>u=v);return [e||"bien",u,n.hasModel()]'))
     try: log('máxima calidad', w.js('await __E.undo();await __E.undo();const m=await __E.wand([[__E.W*.52,__E.H*.52,1]]);const t=performance.now();const ok=await __E.inpaint(m,{best:true});return [ok,Math.round(performance.now()-t)]')); time.sleep(2); shot('8c_maxima')
     except Exception as e: log('máxima calidad: no pudo en el emulador', str(e)[:300])
+def app(): basico(); ia()  # todo junto, para correrlo a mano
 def hdr():  # video HEVC HDR de 10 bits: el WebView no lo abre y el teléfono lo convierte a H.264
     adb('install', '-r', '-g', 'app/build/outputs/apk/debug/app-debug.apk', t=300)
     adb('push', 'pruebas/hdr.mp4', '/sdcard/Movies/hdr.mp4'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(5)
