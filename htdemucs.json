@@ -1,0 +1,97 @@
+{
+ "size": 316446953,
+ "sha256": "8c5d5e2da1f27050240bb80236673307ee3b40d4b064066d9350f4d64bfd544d",
+ "ops": [
+  "ai.onnx:Add",
+  "ai.onnx:Cast",
+  "ai.onnx:Clip",
+  "ai.onnx:Concat",
+  "ai.onnx:Constant",
+  "ai.onnx:ConstantOfShape",
+  "ai.onnx:Conv",
+  "ai.onnx:ConvTranspose",
+  "ai.onnx:Cos",
+  "ai.onnx:Div",
+  "ai.onnx:Equal",
+  "ai.onnx:Erf",
+  "ai.onnx:Expand",
+  "ai.onnx:Gather",
+  "ai.onnx:InstanceNormalization",
+  "ai.onnx:LayerNormalization",
+  "ai.onnx:MatMul",
+  "ai.onnx:Mod",
+  "ai.onnx:Mul",
+  "ai.onnx:Pad",
+  "ai.onnx:Pow",
+  "ai.onnx:Range",
+  "ai.onnx:ReduceMean",
+  "ai.onnx:ReduceProd",
+  "ai.onnx:Reshape",
+  "ai.onnx:ScatterND",
+  "ai.onnx:Shape",
+  "ai.onnx:Sigmoid",
+  "ai.onnx:Sin",
+  "ai.onnx:Slice",
+  "ai.onnx:Softmax",
+  "ai.onnx:Split",
+  "ai.onnx:Sqrt",
+  "ai.onnx:Sub",
+  "ai.onnx:Tile",
+  "ai.onnx:Transpose",
+  "ai.onnx:Unsqueeze",
+  "ai.onnx:Where"
+ ],
+ "inputs": [
+  [
+   "mix",
+   [
+    1,
+    2,
+    343980
+   ]
+  ]
+ ],
+ "outputs": [
+  [
+   "stems",
+   [
+    "Addstems_dim_0",
+    "Addstems_dim_1",
+    "Addstems_dim_2",
+    "Addstems_dim_3"
+   ]
+  ]
+ ],
+ "ext_data": false,
+ "ops_raros": [],
+ "segundos": {
+  "accion_1.8.wav": 14.3,
+  "accion_3.wav": 13.9,
+  "frase.wav": 9.1,
+  "m0_accion_0.5.wav": 14.8,
+  "m0_accion_1.wav": 14.7,
+  "m0_accion_2.wav": 14.7,
+  "m0_rock_0.5.wav": 16.7,
+  "m0_rock_1.wav": 23.2,
+  "m0_rock_2.wav": 14.7,
+  "m1_accion_0.5.wav": 14.7,
+  "m1_accion_1.wav": 14.7,
+  "m1_accion_2.wav": 14.7,
+  "m1_rock_0.5.wav": 14.8,
+  "m1_rock_1.wav": 14.8,
+  "m1_rock_2.wav": 14.7,
+  "m2_accion_0.5.wav": 14.7,
+  "m2_accion_1.wav": 14.7,
+  "m2_accion_2.wav": 14.7,
+  "m2_rock_0.5.wav": 14.7,
+  "m2_rock_1.wav": 14.8,
+  "m2_rock_2.wav": 14.7,
+  "mix_accion-chase.wav": 8.8,
+  "mix_rock.wav": 8.8,
+  "rock_1.8.wav": 8.7,
+  "rock_3.wav": 8.7,
+  "v0.wav": 14.7,
+  "v1.wav": 14.6,
+  "v2.wav": 14.8
+ }
+}
