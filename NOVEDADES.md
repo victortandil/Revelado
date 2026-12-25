@@ -1,3 +1,8 @@
+**Novedades 1.25.1**
+- Subtítulos automáticos por elemento: elegís qué escuchar (el sonido de los videos aunque estén en silencio, un video encima, la canción, o cada voz, canción extra o sonido agregado) y se subtitula solo eso
+- Cada elemento tiene su propia pista de subtítulos, con estilo, tamaño, modo y altura propios: por ejemplo tu voz abajo y la letra de la canción arriba. Se pueden ocultar o borrar de a una
+- Los proyectos con subtítulos viejos pasan solos a una pista «Videos»
+
 **Novedades 1.25.0**
 - Memes (Efectos): texto arriba y abajo con letra de meme, en tres estilos
 - Cuenta regresiva (Video › Texto): 3, 5 o 10 números grandes con rebote y un cartel final
