@@ -50,6 +50,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           ram-size: 4096M
+          disk-size: 12G
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: python3 pruebas/emulador.py basico
       - name: Segundo intento si el emulador se cerró
@@ -62,6 +63,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           ram-size: 4096M
+          disk-size: 12G
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: grep -q 'SE CERRÓ EL EMULADOR' salida/basico.txt && python3 pruebas/emulador.py basico
       - name: Publicar versión
@@ -80,6 +82,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           ram-size: 4096M
+          disk-size: 12G
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: python3 pruebas/emulador.py ia
       - name: Video HDR (informativo, no frena la publicación)
@@ -93,6 +96,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           ram-size: 4096M
+          disk-size: 12G
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: python3 pruebas/emulador.py hdr
       - name: Compilar versión vieja para probar la actualización
@@ -109,6 +113,7 @@ jobs:
           arch: x86_64
           profile: pixel_6
           ram-size: 4096M
+          disk-size: 12G
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: python3 pruebas/emulador.py actualizar
       - name: Subir capturas e informe

@@ -1,3 +1,9 @@
+**Novedades 1.28.0**
+- Subtítulos automáticos mucho más precisos: modo Preciso (Whisper large-v3-turbo, sin internet). En un video de prueba con voces bajas pasó de entender 28 % de las palabras a 67-69 %. Tarda unas 4 veces más que el modo Rápido; se elige en Texto › Subtítulos y queda recordado. Si no entra en la memoria del teléfono, sigue solo con el Rápido
+- Tapar caras en video: ahora encuentra caras cortadas por el borde de la imagen (media cara) y caras lejanas (hasta unas 3 veces más chicas que antes). Sigue de cerca a cada cara ya vista y rellena huecos cortos, para que no queden momentos sin tapar. Tarda unas 3 veces lo que dura el video
+- Tapar caras y patentes en fotos usa la misma búsqueda a fondo
+- Atención: por el modelo nuevo de voz, la app pasa a pesar cerca de 1,9 GB
+
 **Novedades 1.27.0**
 - Nuevo: Texto con tu letra (Retoque). Marcá palabras, números o fechas escritas a mano y decí qué dicen: la app aprende cada trazo. Después escribí un texto nuevo y marcá dónde va: lo arma con esas mismas letras (mismo color, tamaño y forma), tapa lo que había con el color del papel y lo deja como objeto para mover. Ideal para cambiar una fecha en una carta
 - Stickers y objetos recortados: ya no aparece un borde claro alrededor al pegarlos (los bordes suaves se subían mal a la placa de video). Mejora también el borde de textos, marcos y textos de video

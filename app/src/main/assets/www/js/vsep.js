@@ -3,7 +3,7 @@
 // Recibe {L, R} a 44100 Hz y devuelve {ok, voz} (un canal a 44100 Hz).
 let ort = null;
 const S = {};
-async function bytes(name) { const r = await fetch(new URL(`../ai/${name}.onnx`, import.meta.url)); if (r.ok) return r.arrayBuffer(); const P = []; for (let i = 0; ; i++) { const q = await fetch(new URL(`../ai/${name}.onnx.p${i}`, import.meta.url)); if (!q.ok) break; P.push(await q.arrayBuffer()); } if (!P.length) throw new Error('falta el modelo de voces'); return new Blob(P).arrayBuffer(); }
+async function bytes(name) { let r = null; try { r = await fetch(new URL(`../ai/${name}.onnx`, import.meta.url)); } catch (_) { } if (r && r.ok) return r.arrayBuffer(); const P = []; for (let i = 0; ; i++) { let q = null; try { q = await fetch(new URL(`../ai/${name}.onnx.p${i}`, import.meta.url)); } catch (_) { } if (!q || !q.ok) break; P.push(await q.arrayBuffer()); } if (!P.length) throw new Error('falta el modelo de voces'); return new Blob(P).arrayBuffer(); }
 async function load(name = 'voces') {
   if (S[name]) return S[name];
   const o = ort ||= await import('../ai/ort.wasm.min.mjs'); o.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1; o.env.wasm.wasmPaths = new URL('../ai/', import.meta.url).href; o.env.logLevel = 'error';

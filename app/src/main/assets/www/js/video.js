@@ -453,6 +453,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
       note('Cada texto tiene estilo, lugar, tiempo y animación de entrada y salida. Los stickers, formas y marcos se arman en el editor de fotos sobre este cuadro.')],
     'Subtítulos': () => { const T2 = tracks(), SS = subSources(); if (!T2.some(k => k.id === stk)) stk = T2.length ? T2[T2.length - 1].id : null; const tk = T2.find(k => k.id === stk), v = tk ? { size: Math.round(tk.size * 1000), y: Math.round(tk.y * 100) } : {};
       return [h('b.lb', { textContent: '¿Qué querés subtitular?' }), SS.length ? h('div', {}, ...SS.map(q => { const has = T2.find(k => srcKey(k.src) === q.key); return row(B((has ? '↻ ' : '') + q.name, 'captions', () => autoSubs(q.key), !has)); })) : note('No hay nada que suene en el proyecto. Agregá música, una voz o un video con sonido.'),
+        SS.length ? h('div', {}, h('b.lb', { textContent: 'Calidad al escuchar (Preciso entiende mucho mejor, pero tarda unas 4 veces más)' }), seg([['Preciso', 'best'], ['Rápido', 'fast']], PREF.subQ || 'best', m => { PREF.subQ = m; try { localStorage.setItem('rvv', JSON.stringify(PREF)); } catch (_) { } })) : null,
         SS.length ? h('div', {}, h('b.lb', { textContent: 'Quitar la música antes de escuchar (prueba: tarda unas 6 veces lo que dura la canción)' }), seg([['No', 'no'], ['En canciones', 'auto'], ['Siempre', 'si']], P.subSep || 'no', m => { P.subSep = m; })) : null,
         T2.length ? h('div', {}, h('b.lb', { textContent: 'Pistas de subtítulos (cada una con su estilo y su altura)' }), chips(T2.map(k => [(k.off ? '🙈 ' : '') + k.name + ' (' + k.subs.length + ')', k.id]), stk, id => { stk = id; ui(); })) : null,
         row(B('Agregar a mano', 'plus', () => { snap(); let k = tk; if (!k) { k = newTrack({ k: 'mano' }, 'Mis textos'); } k.subs.push({ id: uid(), s: 'Escribí acá', t0: t, t1: Math.min(total(), t + 2) }); k.subs.sort((a, b) => a.t0 - b.t0); stk = k.id; ui(); draw(); }), tk ? B(tk.off ? 'Mostrar esta pista' : 'Ocultar esta pista', tk.off ? 'eye' : 'eye-off', () => { snap(); tk.off = !tk.off; ui(); draw(); }) : null, tk ? B('Borrar esta pista', 'trash-2', () => { snap(); T2.splice(T2.indexOf(tk), 1); stk = null; ui(); draw(); }) : null),
@@ -476,6 +477,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
       row(B('Buscar y seguir caras', 'scan-face', trackFaces, true), B(pmode === 'zone' ? 'Arrastrá en la vista…' : 'Tapar una zona', 'square-dashed', () => { pmode = pmode === 'zone' ? null : 'zone'; ui(); })), note('Las caras se buscan en todo el video y la mancha las sigue. Para una patente o un cartel, tocá «Tapar una zona» y arrastrá un rectángulo sobre la vista previa.')],
   };
   // barra fija de abajo: 5 categorías; cada una con sus secciones arriba del panel
+  const PREF = (() => { try { return JSON.parse(localStorage.getItem('rvv') || '{}'); } catch (_) { return {}; } })(); // preferencias que se recuerdan (calidad de subtítulos)
   const CATS = [['Agregar', 'plus', ['Agregar']], ['Editar', 'scissors', ['Cortar', 'Velocidad', 'Transición', 'Entrada y salida', 'Fundidos', 'Encuadre', 'Collage']], ['Sonido', 'music', ['Sonido']], ['Texto', 'type', ['Texto', 'Subtítulos']], ['Efectos', 'sparkles', ['Efectos', 'Tapar']]];
   const catOf = k => (CATS.find(c => c[2].includes(k)) || [])[0], lastTab = {}; let backTab = null, mini = false; /* mini: herramientas contraídas, queda solo la barra de abajo */
   const tileRows = L => { const out = []; for (const e of L) { const tile = e && e.classList && e.classList.contains('hs') && e.children.length && [...e.children].every(b => b.matches('button.cp') && b.querySelector('svg')); if (tile) { const prev = out[out.length - 1]; if (prev && prev.classList.contains('tiles')) prev.append(...e.children); else { e.className = 'tiles'; e.removeAttribute('style'); out.push(e); } } else out.push(e); } const ti = out.findIndex(e => e.classList && e.classList.contains('tiles')), li = out.findIndex(e => e.querySelector && e.querySelector(':scope > .ly, :scope > div > .ly')); if (ti > 0 && li >= 0 && li < ti) out.splice(li, 0, out.splice(ti, 1)[0]); /* primero agregar, después la lista de lo que ya hay */ return out; };
@@ -831,6 +833,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   async function autoSubs(key = 'clips') {
     if (playing) pause(); let res = null; const q = subSources().find(x => x.key === key); if (!q) return D.toast('Eso ya no está en el proyecto');
     const song = key === 'music' || (q.src.k === 'v' && (P.voices.find(v => v.id === q.src.id) || {}).ic === '🎵'), sep = (P.subSep || 'no') === 'si' || ((P.subSep || 'no') === 'auto' && song);
+    const best = (PREF.subQ || 'best') === 'best';
     const opt = { rate: sep ? 44100 : 16000, clips: key === 'clips', music: key === 'music', voices: q.src.k === 'v' ? P.voices.find(v => v.id === q.src.id) : false, pvs: q.src.k === 'pv' ? P.layers.find(l => l.id === q.src.id) : false, force: true };
     await D.busy(async () => {
       const pcm = await mixAudio(opt); if (!pcm) throw new Error('eso no tiene sonido'); { let pk = 0; for (let i = 0; i < pcm.N; i += 7) pk = Math.max(pk, Math.abs(pcm.L[i]), Math.abs(pcm.R[i])); if (pk < .003) throw new Error('eso está en silencio'); }
@@ -842,9 +845,13 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
         const oc = new OfflineAudioContext(1, Math.ceil(voz.length * 16000 / 44100), 16000), bf = oc.createBuffer(1, voz.length, 44100); bf.getChannelData(0).set(voz); const sn = oc.createBufferSource(); sn.buffer = bf; sn.connect(oc.destination); sn.start(); mono = (await oc.startRendering()).getChannelData(0).slice();
         D.step && D.step('Escuchando la letra…');
       } else { mono = new Float32Array(pcm.N); for (let i = 0; i < pcm.N; i++) mono[i] = (pcm.L[i] + pcm.R[i]) * .5; }
-      const w = new Worker(new URL('vsub.js', import.meta.url), { type: 'module' }); let iv = 0;
-      try { res = await new Promise((ok, no) => { w.onmessage = e => { if (e.data.step) return; e.data.ok ? ok(e.data) : no(new Error(e.data.error)); }; w.onerror = e => no(new Error(e.message || 'el modelo de voz no cargó')); w.postMessage({ audio: mono, lang: 'spanish' }, [mono.buffer]); iv = setInterval(() => { if (D.cancelled && D.cancelled()) no(new Error('cancelado')); }, 300); }); } finally { clearInterval(iv); w.terminate(); }
-    }, 'Escuchando: ' + q.name + '…', '💬', 'subtitulos', Math.max(8000, total() * (sep ? 2600 : 900)));
+      const raw = best ? mono.slice() : null; if (best) { /* voces bajas: se quita el zumbido grave y se sube el volumen al máximo sin saturar (al modelo rápido esto lo confunde: va tal cual) */
+        let lp = 0, pv2 = 0; for (let i = 0; i < mono.length; i++) { const x = mono[i]; lp = .965 * (lp + x - pv2); pv2 = x; mono[i] = lp; }
+        let pk = 0; for (let i = 0; i < mono.length; i++) pk = Math.max(pk, Math.abs(mono[i])); if (pk > 1e-4) { const g = Math.min(20, .9 / pk); for (let i = 0; i < mono.length; i++) mono[i] *= g; } }
+      const run1 = model => { const w = new Worker(new URL('vsub.js', import.meta.url), { type: 'module' }), au = (model === 'whisper-base_timestamped' && raw ? raw : mono).slice(); let iv = 0; return new Promise((ok, no) => { w.onmessage = e => { if (e.data.step) return; e.data.ok ? ok(e.data) : no(new Error(e.data.error)); }; w.onerror = e => no(new Error(e.message || 'el modelo de voz no cargó')); w.postMessage({ audio: au, lang: 'spanish', model }, [au.buffer]); iv = setInterval(() => { if (D.cancelled && D.cancelled()) no(new Error('cancelado')); }, 300); }).finally(() => { clearInterval(iv); w.terminate(); }); };
+      if (best) { try { res = await run1('whisper-large-v3-turbo_timestamped'); } catch (e) { if (String(e.message) === 'cancelado') throw e; D.toast('El modo preciso no entró en la memoria: sigo con el rápido'); D.step && D.step('Escuchando (modo rápido)…'); res = await run1('whisper-base_timestamped'); } }
+      else res = await run1('whisper-base_timestamped');
+    }, 'Escuchando: ' + q.name + '…', '💬', best ? 'subtitulos2' : 'subtitulos', Math.max(8000, total() * (sep ? 2600 : 900) * (best ? 4 : 1)));
     if (!res) return; const W = res.chunks.filter(c => c.timestamp && c.text.trim()).map(c => ({ s: c.text.trim(), t0: c.timestamp[0], t1: c.timestamp[1] ?? c.timestamp[0] + .3 }));
     if (!W.length) return D.toast(res.text && res.text.trim() ? 'No pude ubicar las palabras en el tiempo' : 'No se entendió ninguna palabra');
     const lines = []; let L = []; const flush = () => { if (L.length) lines.push({ id: uid(), sub: 1, s: L.map(w => w.s).join(' '), t0: L[0].t0, t1: Math.max(L[L.length - 1].t1, L[0].t0 + .6), w: L }); L = []; };
@@ -856,7 +863,14 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   // ---------- caras ----------
   async function trackFaces() {
     if (playing) pause(); const z = { track: [], mode: 0, f: .5, t0: 0, t1: total(), n: 0 };
-    await D.busy(async () => { await walk({ fps: 5, Q: 640, o: { hides: false, ov: false, fade: false }, each: async (a, W, H, i, tt) => { const r = await ai('faces', readTex(a, W, H)); z.track.push({ t: tt, r: r.faces.map(f => ({ x: f.x / W, y: (f.y - f.h * .05) / H, rx: f.w * .7 / W, ry: f.h * .85 / H })) }); } }); rest(); }, 'Buscando caras en el video…', '🙈', 'carasvideo', Math.max(3000, total() * 1200));
+    await D.busy(async () => { let prev = [], n = 0; // cada 3 muestras se busca a fondo (caras lejanas y cortadas por el borde); en las demás se sigue de cerca a las ya vistas
+      await walk({ fps: 5, Q: 1280, o: { hides: false, ov: false, fade: false }, each: async (a, W, H, i, tt) => { const r = await ai('faces', { ...readTex(a, W, H), deep: n % 3 === 0, near: prev }); n++; prev = r.faces.map(f => ({ x: f.x, y: f.y, w: f.w, h: f.h })); z.track.push({ t: tt, r: r.faces.map(f => ({ x: f.x / W, y: (f.y - f.h * .05) / H, rx: Math.max(f.w * .7 / W, .012), ry: Math.max(f.h * .85 / H, .012 * W / H), v: f.v })) }); } });
+      // limpieza: una cara que aparece en una sola muestra y con poca confianza es un falso; un hueco de una o dos muestras entre dos apariciones se rellena
+      const T = z.track, nearF = (L, f) => L.find(g => Math.abs(g.x - f.x) < (g.rx + f.rx) * 1.6 && Math.abs(g.y - f.y) < (g.ry + f.ry) * 1.6);
+      for (let i = 0; i < T.length; i++) T[i].r = T[i].r.filter(f => f.v >= .8 || (i > 0 && nearF(T[i - 1].r, f)) || (i + 1 < T.length && nearF(T[i + 1].r, f)));
+      for (let gap = 1; gap <= 2; gap++) for (let i = 0; i + gap + 1 < T.length; i++) for (const f of T[i].r) { const g = nearF(T[i + gap + 1].r, f); if (!g) continue; for (let k = 1; k <= gap; k++) if (!nearF(T[i + k].r, f)) { const u = k / (gap + 1); T[i + k].r.push({ x: f.x + (g.x - f.x) * u, y: f.y + (g.y - f.y) * u, rx: Math.max(f.rx, g.rx), ry: Math.max(f.ry, g.ry), v: .8 }); } }
+      for (const q of T) q.r.sort((a, b) => a.x - b.x);
+      rest(); }, 'Buscando caras en el video…', '🙈', 'carasvideo', Math.max(3000, total() * 3500));
     z.n = z.track.filter(q => q.r.length).length; if (!z.n) return D.toast('No encontré caras en el video'); snap(); z.k = 'hide'; z.id = uid(); P.layers.push(z); ui(); draw(); D.toast(`Caras encontradas en ${z.n} momentos`);
   }
 
