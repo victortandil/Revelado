@@ -1,3 +1,8 @@
+**Novedades 1.31.0**
+- 67 transiciones de video nuevas (ahora son 109): zoom cruzado, barrido y giro veloz, fallas digitales, cinta de video, estática y apagado de tele, holograma, caleidoscopios, destellos y rayos de luz, relámpago, hiperespacio, vidrio roto, papel rasgado, libro, cubo, rompecabezas, cartelera, foto instantánea y más. Vienen de la colección abierta gl-transitions (licencia MIT); los autores figuran en los créditos
+- 20 efectos de momento nuevos (ahora son 55): espejo, espejo en cuatro, caleidoscopio, ojo de pez, remolino, onda, blanco y negro, negativo, dos tonos, póster, píxeles, bordes de neón, eco, zoom en golpes, vuelta entera, temblor con color, tele vieja, túnel de sombra, franjas de luz y mosaico
+- Las plantillas ya mezclan algunas de las transiciones y efectos nuevos
+
 **Novedades 1.30.0**
 - Menús más cortos. Se quitaron 14 herramientas: Cielo nuevo, Luces, Iluminar caras, Noche, Color de ropa, Texto escaneado, Texto con tu letra, Arreglar caras, Licuar, Cambiar cara, Probador de ropa, Rellenar gratis (Horde), Sticker de una foto y la máscara Sujeto
 - El recurso «IA de fotos y video» pesa 164 MB menos (ya no lleva el modelo de Arreglar caras)

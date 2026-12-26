@@ -9,6 +9,7 @@ import { ai, rest } from './ai.js';
 import * as PK from './packs.js';
 import { TSTYLES, ANIM_IN, ANIM_OUT, ANIM_LOOP, textCanvas, animAt, wordTimes, fontsReady } from './vtext.js';
 import { TPL, TRANS, MOM, beatOf } from './vtpl.js';
+const TRP = k => k >= 42 ? 'glt' + (k - 42) : k >= 32 ? 'vtrans2' : 'vtrans', MP = e => e >= 35 ? 'vmom3' : e >= 18 ? 'vmom2' : 'vmom'; // qué programa dibuja cada transición y cada efecto
 import { FILTERS } from './presets.js';
 import { denoise } from './vdenoise.js';
 import { VFX, voiceFx } from './vvoice.js';
@@ -150,7 +151,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   function drawLayer(l0, a, W, H, tt, o) { // dibuja una capa sobre a y devuelve el resultado
     const l = l0.kf && l0.kf.length ? kfAt(l0, tt) : l0;
       if (l.k === 'fx') { if (o.fx !== false) a = op1(l.op.kind === 'art' ? { ...l.op, p: { ...l.op.p, t: tt } } : l.op, a, W, H); }
-      else if (l.k === 'mo') { if (o.fx !== false) a = pass(a, W, H, l.e >= 18 ? 'vmom2' : 'vmom', { uE: l.e, uP: Math.min(1, Math.max(0, (tt - l.t0) / Math.max(.05, l.t1 - l.t0))), uF: l.f ?? .8, uT: tt, uAsp: W / H }); }
+      else if (l.k === 'mo') { if (o.fx !== false) a = pass(a, W, H, MP(l.e), { uE: l.e, uP: Math.min(1, Math.max(0, (tt - l.t0) / Math.max(.05, l.t1 - l.t0))), uF: l.f ?? .8, uT: tt, uAsp: W / H }); }
       else if (l.k === 'hide' && l.mode === 3) { if (l.fill && l.fill.c) { const F = l.fill, pt = patchTex(F), r = F.r; if (F.ib) { const M = F.mv && simAt(F.mv, tt); let fw = [1, 0, 0], fv = [0, 1, 0], iw2 = [1, 0, 0], iv = [0, 1, 0]; if (M) { const mw = F.mv.mw || 1, mh = F.mv.mh || 1, d = M[0] * M[0] + M[1] * M[1], a2 = M[0] / d, b2 = -M[1] / d, tx2 = -(a2 * M[2] - b2 * M[3]), ty2 = -(b2 * M[2] + a2 * M[3]); fw = [M[0], -M[1] * mh / mw, M[2] / mw]; fv = [M[1] * mw / mh, M[0], M[3] / mh]; iw2 = [a2, -b2 * mh / mw, tx2 / mw]; iv = [b2 * mw / mh, a2, ty2 / mh]; } /* el parche se mueve, gira y se acerca con el paisaje */ let ib = F.ib; if (F.tb) { const T = F.tb, n = T.c.length, q = clamp((tt - T.t0) / T.dt, 0, n - 1), i = Math.floor(q), f = q - i, j = Math.min(n - 1, i + 1), cx = T.c[i][0] * (1 - f) + T.c[j][0] * f, cy = T.c[i][1] * (1 - f) + T.c[j][1] * f, sk = (T.c[i][2] || 1) * (1 - f) + (T.c[j][2] || 1) * f, hw = T.hw * sk, hh = T.hh * sk; ib = [(cx - hw - r[0]) / r[2], (cy - hh - r[1]) / r[3], 2 * hw / r[2], 2 * hh / r[3]]; } /* solo se borra donde está el objeto en este momento */ a = pass(a, W, H, 'vpatch', { uO: pt, uR: r, uI: ib, uF: F.fe, uA: iw2, uB: iv, uC: fw, uD: fv }); } else a = drawItem(a, W, H, pt, pt.w, pt.h, (r[0] + r[2] / 2) * W, (r[1] + r[3] / 2) * H, pt.w / 2, pt.h / 2, { s: r[2] * W / pt.w, r: 0, k: 1, dx: 0, dy: 0, rev: 1 }); } } /* borrar objeto: se pega el fondo calculado */
       else if (l.k === 'hide') { if (o.hides !== false) { const r = zoneBoxes(l, tt); if (r.length) a = op1({ kind: 'privado', p: { r: r.slice(0, 16), mode: l.mode, px: .006 + l.f * .03, blur: .004 + l.f * .02 } }, a, W, H); } }
       else if (o.ov !== false && l.k === 'ov') { const an = animAt(l, tt), [px, py] = l.piv || [.5, .5]; a = drawItem(a, W, H, ovTex(l0), W, H, (px + (l.ox || 0)) * W, (py + (l.oy || 0)) * H, px * W, py * H, l.osc || l.orot ? { ...an, s: an.s * (l.osc || 1), r: an.r + (l.orot || 0) * Math.PI / 180 } : an); }
@@ -163,15 +164,15 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     const cfade = (x, c, lt) => { if (!c) return x; const d = clen(c); let kc = 1; if (c.fi > 0) kc = Math.min(kc, lt / c.fi); if (c.fo > 0) kc = Math.min(kc, (d - 1 / 30 - lt) / c.fo); kc = clamp(kc, 0, 1); return kc < 1 ? pass(x, W, H, 'vfade', { uK: kc, uC: c.fcol === 'w' ? [1, 1, 1] : [0, 0, 0] }) : x; }; /* cada clip hace su fundido antes de mezclarse con el otro en una transición */
     if (Lf) a = cfade(a, Lf.c, Lf.lt);
     if (Lf && (Lf.c.tin || Lf.c.tout)) { /* entrada y salida del clip: una transición desde o hacia un color */ const c = Lf.c, d = clen(c), mk = () => { const q = G.tmp(W, H); G.draw(VE.P('vfill'), q, { uC: c.tcol === 'w' ? [1, 1, 1] : [0, 0, 0] }); return q; };
-      const tw = (A2, B2, p2, k2) => { const r = G.tmp(W, H); G.draw(VE.P(k2 >= 32 ? 'vtrans2' : 'vtrans'), r, { uA: A2, uB: B2, uP: p2, uK: k2, uAsp: W / H }); return r; };
+      const tw = (A2, B2, p2, k2) => { const r = G.tmp(W, H); G.draw(VE.P(TRP(k2)), r, { uA: A2, uB: B2, uP: p2, uK: k2, uAsp: W / H }); return r; };
       if (c.tin && Lf.lt < c.tin.d && !Lf.prev) { const q = mk(), r = tw(q, a, clamp(Lf.lt / c.tin.d, 0, 1), c.tin.k); G.rel(q, a); a = r; }
       if (c.tout && d - Lf.lt < c.tout.d) { const q = mk(), r = tw(a, q, clamp(1 - (d - 1 / 30 - Lf.lt) / c.tout.d, 0, 1), c.tout.k); G.rel(q, a); a = r; } }
-    if (tr) { let b = G.tmp(W, H); G.draw(VE.P('vwarp'), b, { uSrc: tr.src, uA: tr.A }); if (Lf && Lf.prev) b = cfade(b, Lf.prev.c, Lf.prev.lt); const c = G.tmp(W, H); G.draw(VE.P(tr.k >= 32 ? 'vtrans2' : 'vtrans'), c, { uA: b, uB: a, uP: tr.p, uK: tr.k, uAsp: W / H }); G.rel(a, b); a = c; }
+    if (tr) { let b = G.tmp(W, H); G.draw(VE.P('vwarp'), b, { uSrc: tr.src, uA: tr.A }); if (Lf && Lf.prev) b = cfade(b, Lf.prev.c, Lf.prev.lt); const c = G.tmp(W, H); G.draw(VE.P(TRP(tr.k)), c, { uA: b, uB: a, uP: tr.p, uK: tr.k, uAsp: W / H }); G.rel(a, b); a = c; }
     for (const l of P.layers) { // capas en orden: cada una se dibuja sobre lo de abajo (un filtro afecta a todo lo que tiene debajo)
       if (tt < l.t0 - 1e-3 || tt > l.t1 + 1e-3) continue;
       const inA = l.tin && tt < l.t0 + l.tin.d, outA = l.tout && tt > l.t1 - l.tout.d; let bef = null; if (inA || outA) { bef = G.tmp(W, H); G.draw(VE.P('vwarp'), bef, { uSrc: a, uA: M.id() }); } /* entrada y salida de la capa: una transición entre lo de abajo sin la capa y con la capa */
       a = drawLayer(l, a, W, H, tt, o);
-      if (bef) { const k2 = inA ? l.tin.k : l.tout.k, p2 = inA ? clamp((tt - l.t0) / l.tin.d, 0, 1) : clamp(1 - (l.t1 - tt) / l.tout.d, 0, 1), r = G.tmp(W, H); G.draw(VE.P(k2 >= 32 ? 'vtrans2' : 'vtrans'), r, inA ? { uA: bef, uB: a, uP: p2, uK: k2, uAsp: W / H } : { uA: a, uB: bef, uP: p2, uK: k2, uAsp: W / H }); G.rel(a, bef); a = r; }
+      if (bef) { const k2 = inA ? l.tin.k : l.tout.k, p2 = inA ? clamp((tt - l.t0) / l.tin.d, 0, 1) : clamp(1 - (l.t1 - tt) / l.tout.d, 0, 1), r = G.tmp(W, H); G.draw(VE.P(TRP(k2)), r, inA ? { uA: bef, uB: a, uP: p2, uK: k2, uAsp: W / H } : { uA: a, uB: bef, uP: p2, uK: k2, uAsp: W / H }); G.rel(a, bef); a = r; }
     }
 
     if (o.ov !== false) {
@@ -369,7 +370,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     const im = await new Promise(r => { if (!c || !c.th) return r(null); const q = new Image(); q.onload = () => r(q); q.onerror = () => r(null); q.src = c.th; }), w = 132, hh = 88;
     const cv0 = h('canvas', { width: w, height: hh }), x0 = cv0.getContext('2d'); x0.fillStyle = '#4f74d0'; x0.fillRect(0, 0, w, hh); if (im) { const k = Math.max(w / im.width, hh / im.height); x0.drawImage(im, (w - im.width * k) / 2, (hh - im.height * k) / 2, im.width * k, im.height * k); }
     const ta = G.tex(w, hh, cv0), out = G.tmp(w, hh), cc = h('canvas', { width: w, height: hh }), cx = cc.getContext('2d'), urls = [], PK = [.05, .05, .5, .5, .1, .05, .9, .5, .5, .1, .17, .12, .5, .5, .1, .1, .5, .5, .5, .5, .5, .5, .25, .5, .5, .5, .5];
-    for (let k = 0; k < MOM.length; k++) { G.draw(VE.P(k >= 18 ? 'vmom2' : 'vmom'), out, { uSrc: ta, uE: k, uP: PK[k], uF: 1, uT: .4, uAsp: w / hh }); cx.putImageData(new ImageData(new Uint8ClampedArray(G.read(out).buffer), w, hh), 0, 0); urls.push(cc.toDataURL('image/jpeg', .82)); }
+    for (let k = 0; k < MOM.length; k++) { G.draw(VE.P(MP(k)), out, { uSrc: ta, uE: k, uP: PK[k] ?? (k === 48 ? .6 : .5), uF: 1, uT: .4, uAsp: w / hh }); cx.putImageData(new ImageData(new Uint8ClampedArray(G.read(out).buffer), w, hh), 0, 0); urls.push(cc.toDataURL('image/jpeg', .82)); }
     G.del(ta); G.rel(out); moCache = { key, urls }; return urls;
   }
   async function trPreviews(i) {
@@ -378,7 +379,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     const [ia, ib] = await Promise.all([load(a.th), load(b.th)]), w = 132, hh = 88;
     const mk = (im, col) => { const c = h('canvas', { width: w, height: hh }), x = c.getContext('2d'); x.fillStyle = col; x.fillRect(0, 0, w, hh); if (im) { const k = Math.max(w / im.width, hh / im.height); x.drawImage(im, (w - im.width * k) / 2, (hh - im.height * k) / 2, im.width * k, im.height * k); } return c; };
     const ta = G.tex(w, hh, mk(ia, '#d0574f')), tb = G.tex(w, hh, mk(ib, '#4f74d0')), out = G.tmp(w, hh), cc = h('canvas', { width: w, height: hh }), cx = cc.getContext('2d'), urls = [];
-    for (let k = 0; k < TRANS.length; k++) { G.draw(VE.P(k >= 32 ? 'vtrans2' : 'vtrans'), out, { uA: ta, uB: tb, uP: k === 1 || k === 2 || k === 24 ? .32 : .45, uK: k, uAsp: w / hh }); cx.putImageData(new ImageData(new Uint8ClampedArray(G.read(out).buffer), w, hh), 0, 0); urls.push(cc.toDataURL('image/jpeg', .82)); }
+    for (let k = 0; k < TRANS.length; k++) { G.draw(VE.P(TRP(k)), out, { uA: ta, uB: tb, uP: k === 1 || k === 2 || k === 24 ? .32 : .45, uK: k, uAsp: w / hh }); cx.putImageData(new ImageData(new Uint8ClampedArray(G.read(out).buffer), w, hh), 0, 0); urls.push(cc.toDataURL('image/jpeg', .82)); }
     G.del(ta); G.del(tb); G.rel(out); trCache = { key, urls }; return urls;
   }
 
@@ -945,7 +946,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
       let plan2 = plan; if (T.ramp) { plan2 = []; for (const c of plan) { if (c.k !== 'v' || c.b - c.a < 1.2) { plan2.push(c); continue; } const L3 = c.b - c.a, m1 = c.a + L3 * .55; plan2.push({ ...c, b: m1, sp: 2 }, { ...c, a: m1, b: m1 + L3 * .2, sp: .5, tr: null, nocut: 1, src: { ...c.src, el: lazyEl(), lazy: true } }); } } /* velocidad: rápido y después lento */
       if (T.slow) for (const c of plan2) if (c.k === 'v') { c.b = c.a + (c.b - c.a) * T.slow; c.sp = T.slow; }
       const pick = (L, avoid = []) => { const ok2 = L.filter(x => !avoid.includes(x)); const A = ok2.length ? ok2 : L; return A[Math.floor(Math.random() * A.length)]; };
-      const dry = T.labels ? 0 : T.dry ?? (fast ? .45 : .15), TP = [...new Set([...T.t, ...T.t, ...(T.labels ? [] : fast ? [24, 29, 39, 7, 40] : [0, 17, 31, 38, 26])])]; let lastT = [];
+      const dry = T.labels ? 0 : T.dry ?? (fast ? .45 : .15), TX = L => L.map(n => TRANS.indexOf(n)).filter(k => k >= 0), TP = [...new Set([...T.t, ...T.t, ...(T.labels ? [] : fast ? [24, 29, 39, 7, 40, ...TX(['Zoom cruzado', 'Barrido veloz', 'Giro veloz', 'Falla de píxeles', 'Sobreexpuesto', 'Líneas de velocidad', 'Sacudón'])] : [0, 17, 31, 38, 26, ...TX(['Ensueño', 'Ola diagonal', 'Estelas de luz', 'Rayos de luz', 'Metamorfosis', 'Destello de lente'])])])]; let lastT = [];
       P.clips = plan2; P.clips.forEach((c, i) => { if (c.k !== 'v') c.d = Math.min(Math.max(5, per * 4), Math.max(minCut, (photoD || per) * (c._f || 1))) + (i ? td : 0); delete c._f; if (i && !c.nocut) { if (Math.random() < dry && i % 4) c.tr = null; /* corte seco al pulso */ else { const k2 = Math.random() < .55 ? pick(T.t, lastT) : pick(TP, lastT); lastT = [k2, ...lastT].slice(0, 2); c.tr = { k: k2, d: Math.min(td, clen(c) * .45) }; } } delete c.nocut; });
       for (const c of P.clips) if (!c.th) thumb(c);
       const fx = T.f && filterOp(T.f); if (fx) addL({ k: 'fx', op: fx, label: 'Filtro ' + T.f }); if (T.grain) addL({ k: 'fx', op: { kind: 'adjust', p: { gra: T.grain, vig: .3 } }, label: 'Grano' });
@@ -954,7 +955,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
       const mf = T.mf ?? .8, M0 = (e, t0, d, f = mf) => { if (t0 >= Tt - .05) return; addL({ k: 'mo', e, f, label: MOM[e][0], t0: Math.max(0, t0), t1: Math.min(Tt, t0 + d) }); };
       const CAM = T.cam || [6, 27, 28, 29, 30, 31]; let lastC = []; if (T.cont != null && T.cont !== 6 && T.cont !== 32) P.clips.forEach((c, i) => M0(T.cont, S[i], clen(c), mf * .8)); /* estilos que duran todo (video viejo) */
       P.clips.forEach((c, i) => { if (T.cont == null && c.k === 'v') return; if (c.k === 'v' && Math.random() < .5) return; const e = pick(T.cont === 32 ? [32] : CAM, lastC); lastC = [e, ...lastC].slice(0, 2); M0(e, S[i], clen(c), mf * (c.k === 'v' ? .5 : .85)); }); /* cada foto se mueve distinto: acercar, alejar, paneos, giro */
-      const MOP = [...new Set([...(T.mo || []), ...(fast ? [5, 33, 0, 34] : [7, 26])])]; let lastM = [];
+      const MOP = [...new Set([...(T.mo || []), ...(fast ? [5, 33, 0, 34, 47, 48, 50] : [7, 26])])]; let lastM = [];
       if (T.mo) P.clips.forEach((c, i) => { if (!i || (!c.tr && !fast) || Math.random() < (fast ? .2 : .35)) return; const e = pick(MOP, lastM); lastM = [e, ...lastM].slice(0, 2); M0(e, S[i] + trd(i) * .85, MOM[e][1]); });
       if (T.bt != null) { const b0 = P.music ? (beat - P.music.from % beat) % beat : 0, BP = [...new Set([T.bt, 5, 0, 4, 3, 33, 34])], every = beat < .45 ? 4 : 2; let n2 = 0, lastB = []; /* solo en los tiempos fuertes, alternando efectos y con respiros */
         for (let x = b0 + beat * every; x < Tt - .3; x += beat * every) { n2++; if (n2 % 8 === 5 || n2 % 8 === 6) continue; if (S.some((s, i) => i && Math.abs(x - (s + trd(i))) < .3)) continue; const e = n2 % 4 === 0 ? T.bt : pick(BP, lastB); lastB = [e, ...lastB].slice(0, 2); M0(e, x, Math.min(MOM[e][1], beat * .9), mf * .7); } }

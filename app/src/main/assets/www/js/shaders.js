@@ -120,6 +120,7 @@ export const ART = {
   sumie: () => wrapArt(EDGE, `vec2 p=vec2(D/1200.*(1.+uA*2.))/uSize;float e=length(sob(uv,p));float l=luma(B(uB1,uv));float w=floor(smoothstep(.1,.9,l)*3.+vn(pt/D*60.)*.6)/3.;float ink=1.-w;ink=max(ink*.75,smoothstep(.25,.7,e)*(.8+uC*.2));ink*=.85+.3*vn(pt/D*500.);c=mix(vec3(.96,.94,.89),vec3(.08,.08,.1),clamp(ink,0.,1.));`),
 };
 
+import { GLT, gltShader } from './vglt.js';
 export const SH = {
   vwarp: () => HEAD + `uniform sampler2D uSrc;uniform mat3 uA;void main(){vec4 c=texture(uSrc,(uA*vec3(vUv,1)).xy);o=vec4(c.rgb,1.);}`,
   vover: () => HEAD + `uniform sampler2D uSrc,uO;uniform float uK;void main(){vec4 b=texture(uSrc,vUv),a=texture(uO,vUv)*uK;o=vec4(a.rgb+b.rgb*(1.-a.a),1.);}`,
@@ -223,6 +224,38 @@ case 16: {vec2 q=fract((u-.5)*(1.+f*pk)+.5);c=S(mix(u,q,f*pk));}break;
 case 17: {vec2 m=(u-.5)*vec2(uAsp,1.);float r=length(m),a=atan(m.y,m.x)+f*pk*1.6*(.6-r)*step(r,.6);c=S(vec2(cos(a),sin(a))*r/vec2(uAsp,1.)+.5);}break;
 default: c=S(u);}
 o=vec4(clamp(c,0.,1.),1.);}`,
+  vmom3: () => HEAD + `uniform sampler2D uSrc;uniform float uP,uF,uT,uAsp;uniform int uE;
+float hs(float n){return fract(sin(n*91.345)*47453.5453);}
+float h2(vec2 c){return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}
+vec3 S(vec2 q){return texture(uSrc,clamp(q,0.,1.)).rgb;}
+vec3 Sm(vec2 q){q=abs(mod(q,2.)-1.);return texture(uSrc,1.-q).rgb;}
+vec2 zm(vec2 u,float k){return (u-.5)/k+.5;}
+vec2 rt(vec2 u,float a){vec2 m=(u-.5)*vec2(uAsp,1.);float c=cos(a),s=sin(a);m=vec2(c*m.x-s*m.y,s*m.x+c*m.y);return m/vec2(uAsp,1.)+.5;}
+float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
+void main(){vec2 u=vUv;float p=clamp(uP,0.,1.),f=uF,ev=exp(-p*5.),pk=sin(3.14159*p);vec3 c=S(u);
+switch(uE){
+case 35: {float k=pk*f;vec2 q=u;q.x=mix(q.x,q.x<.5?q.x:1.-q.x,step(.01,k));c=mix(S(u),S(q),smoothstep(0.,.25,k));}break;
+case 36: {float k=smoothstep(0.,.25,pk*f);vec2 q=abs(u-.5)+.0;q=vec2(.5)-q;c=mix(S(u),S(q*1.+vec2(.0)),k);}break;
+case 37: {vec2 m=(u-.5)*vec2(uAsp,1.);float a=atan(m.y,m.x),r=length(m),n=6.;a=abs(mod(a+uT*.6,6.2832/n)-3.14159/n);vec2 q=vec2(cos(a),sin(a))*r/vec2(uAsp,1.)+.5;c=mix(S(u),Sm(q),smoothstep(0.,.25,pk*f));}break;
+case 38: {vec2 m=(u-.5)*vec2(uAsp,1.);float r=length(m),k=1.+pk*f*1.6*r*r;c=S(m/k/vec2(uAsp,1.)*(1.+pk*f*.35)+.5);}break;
+case 39: {vec2 m=(u-.5)*vec2(uAsp,1.);float r=length(m),a=pk*f*4.*exp(-r*3.);c=S(rt(u,a));}break;
+case 40: {float w=sin(u.y*40.+uT*9.)*.012*pk*f;c=S(u+vec2(w,0.));}break;
+case 41: {vec3 g=vec3(lum(c));c=mix(c,g,smoothstep(0.,.2,pk)*f);c=mix(c,vec3(1.),ev*f*.5);}break;
+case 42: c=mix(c,1.-c,smoothstep(.0,.15,pk)*f);break;
+case 43: {float l=lum(c);vec3 a=vec3(.1,.05,.35),b=vec3(1.,.55,.3);c=mix(c,mix(a,b,smoothstep(.1,.9,l)),smoothstep(0.,.2,pk)*f);}break;
+case 44: {float n=mix(64.,5.,pk*f);c=mix(c,floor(c*n+.5)/n,step(.02,pk));}break;
+case 45: {float n=mix(220.,26.,pk*f);vec2 g=vec2(n*uAsp,n);c=S((floor(u*g)+.5)/g);}break;
+case 46: {vec2 d=vec2(1./uAsp,1.)*.0025;float gx=lum(S(u+vec2(d.x,0.)))-lum(S(u-vec2(d.x,0.))),gy=lum(S(u+vec2(0.,d.y)))-lum(S(u-vec2(0.,d.y))),e=smoothstep(.04,.25,length(vec2(gx,gy))*3.);vec3 h=.5+.5*cos(6.2832*(uT*.5+u.y+vec3(0.,.33,.67)));c=mix(c,c*.25+h*e*1.6,smoothstep(0.,.2,pk)*f);}break;
+case 47: {vec3 a=vec3(0.);for(int i=0;i<6;i++){float k=float(i)/5.;a+=S(zm(u,1.+k*.16*pk*f)+vec2(k*.03*pk*f,0.))*(1.-k*.12);}c=a/5.1;}break;
+case 48: {float t=floor(p*4.),q=fract(p*4.),k=1.+(.1+.06*t)*f*(1.-exp(-q*9.));c=S(zm(u,k));}break;
+case 49: {float e=p*p*(3.-2.*p);c=S(zm(rt(u,6.2832*e*sign(f)),1.+.45*pk*abs(f)));}break;
+case 50: {vec2 o2=vec2(hs(floor(uT*40.))-.5,hs(floor(uT*40.)+7.)-.5)*.07*ev*f;float sp=.02*ev*f;c=vec3(S(u+o2+vec2(sp,0.)).r,S(u+o2).g,S(u+o2-vec2(sp,0.)).b);}break;
+case 51: {float l=sin(u.y*700.)*.5+.5,n=h2(u*vec2(900.,600.)+uT*37.)-.5,roll=smoothstep(.0,.03,abs(fract(u.y-uT*.35)-.5)-.47);c=S(u+vec2((hs(floor(u.y*90.)+floor(uT*24.))-.5)*.006*f,0.));c=mix(c,c*(.82+.18*l)+n*.12,f);c+=roll*.12*f;c*=1.-.35*f*pow(length(u-.5)*1.35,3.);}break;
+case 52: {float v=1.-smoothstep(.25,.9,length((u-.5)*vec2(uAsp,1.))*1.2/(1.-.45*pk*f));c*=mix(1.,v,smoothstep(0.,.15,pk));}break;
+case 53: {float b=step(.5,fract(u.x*3.-p*1.5)),k=pk*f;c=mix(c,mix(c*1.25+.06,c*.55,b),k);}break;
+case 54: {vec2 q=u;float s2=3.;q=fract(q*mix(1.,s2,step(.05,pk*f)));c=S(q);}break;
+}
+o=vec4(c,1.);}`,
   vmom2: () => HEAD + `uniform sampler2D uSrc;uniform float uP,uF,uT,uAsp;uniform int uE;
 float hs(float n){return fract(sin(n*91.345)*47453.5453);}
 vec3 S(vec2 q){return texture(uSrc,clamp(q,0.,1.)).rgb;}
@@ -387,3 +420,5 @@ vec4 effect(vec4 s,vec2 uv,vec2 d){vec3 L=toLin(s.rgb);vec3 bg=B(uB2,uv);float D
  if(uN[5]>0.){vec2 g=d*uDoc/D*190.;vec2 c=floor(g);float h=h21(c);float th=1.-.16*uN[5];if(h>th){vec2 q=c+.25+.5*h22(c+5.);float m=(h-th)/(1.-th);float r=length(g-q);n+=vec3(.9,.95,1.1)*exp(-r*r*mix(90.,28.,m*m))*(.15+m*m)*sky*sky*smoothstep(.7,.25,d.y);}}
  vec3 c=toS(clamp(n,0.,4.)/(1.+max(n-.7,0.)*.6));float gv=length((d-.5));c*=1.-.35*smoothstep(.35,.8,gv);return vec4(c,s.a);}`),
 };
+
+GLT.forEach((t, i) => { SH['glt' + i] = () => gltShader(HEAD, t[3]); }); // transiciones de gl-transitions (MIT): un programa por cada una, se compila recién al usarla
