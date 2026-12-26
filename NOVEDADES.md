@@ -1,3 +1,7 @@
+**Novedades 1.31.1**
+- Videos en capa: al agregar un filtro o ajuste, el cuadro de muestra ahora incluye los videos y fotos que están en capas (antes se veía solo el clip principal, por ejemplo un fondo negro)
+- Lo mismo para Tapar caras, Borrar algo del video, el texto que sigue a un objeto y las miniaturas de los efectos: ahora también trabajan sobre los videos en capa
+
 **Novedades 1.31.0**
 - 67 transiciones de video nuevas (ahora son 109): zoom cruzado, barrido y giro veloz, fallas digitales, cinta de video, estática y apagado de tele, holograma, caleidoscopios, destellos y rayos de luz, relámpago, hiperespacio, vidrio roto, papel rasgado, libro, cubo, rompecabezas, cartelera, foto instantánea y más. Vienen de la colección abierta gl-transitions (licencia MIT); los autores figuran en los créditos
 - 20 efectos de momento nuevos (ahora son 55): espejo, espejo en cuatro, caleidoscopio, ojo de pez, remolino, onda, blanco y negro, negativo, dos tonos, póster, píxeles, bordes de neón, eco, zoom en golpes, vuelta entera, temblor con color, tele vieja, túnel de sombra, franjas de luz y mosaico
