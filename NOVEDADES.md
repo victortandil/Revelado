@@ -1,3 +1,8 @@
+**Novedades 1.35.0**
+- Generar efectos en todo el video: al final de Efectos, elegís cada cuánto (de 1 a 10 segundos) y se agregan efectos de momento al azar, de 1 a 2 segundos, sin pisarse ni pasarse del final
+- Si hay música, cada efecto se corre hasta el punto más alto cerca de su lugar. También se puede pedir a intervalos exactos
+- Los generados son efectos comunes: se mueven, cambian, estiran o borran como cualquiera. «Generar otros» los renueva y «Quitar los generados» los borra; los que pusiste o cambiaste a mano no se tocan
+
 **Novedades 1.34.0**
 - Animaciones de texto: ahora son 74 de entrada, 58 de salida y 36 de movimiento (antes 10, 7 y 5). Las hay del texto entero, letra por letra, palabra por palabra y por renglón: dominó, se descifra, explota, se hace humo, falla digital, persianas, arcoíris, brillo que pasa, ola, neón que falla y muchas más
 - Se eligen viéndolas moverse, con su propio botón «Animaciones», y se puede ajustar cuánto duran la entrada y la salida y la velocidad del movimiento. «Sorpresa» elige una al azar. Los stickers, fotos y videos encima también suman animaciones nuevas

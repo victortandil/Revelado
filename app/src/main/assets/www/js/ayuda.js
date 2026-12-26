@@ -51,7 +51,7 @@ export const VHELP = [
   ['Fundidos', 'Fundido de todo el video al principio y al final.'],
   ['Sonido', 'Música (libre o tuya), Voz (grabada o leída de un texto), efectos de sonido, volumen parejo y quitar ruido. «Capa de efecto» pone eco, voz gruesa, más rápido, más volumen, voz sola, música sola y otros sobre todo lo que suena debajo de su barra, en el tramo que elijas.'],
   ['Texto', 'Textos animados y cuenta regresiva. En «Animaciones» se ven moviéndose las de entrada, salida y movimiento, por letra, por palabra o del texto entero.'], ['Subtítulos', 'Subtítulos automáticos de lo que se habla (sin internet).'],
-  ['Efectos', 'Filtros y efectos de momento: flash, zoom, sacudida, distorsión.'],
+  ['Efectos', 'Filtros y efectos de momento: flash, zoom, sacudida, distorsión. Al final se pueden generar solos cada tantos segundos, siguiendo la música.'],
   ['Encuadre', 'Formato (vertical, horizontal, redes), mover y hacer zoom con los dedos, estabilizar, y vertical siguiendo a la persona.'],
   ['Tapar', 'Tapar caras y patentes (siguen solas), o Borrar algo del video, con zona fija o que sigue al objeto.'],
 ];
