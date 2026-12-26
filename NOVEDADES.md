@@ -1,3 +1,6 @@
+**Novedades 1.28.1**
+- Contraer y desplegar las herramientas ahora es animado: el panel se desliza y la vista previa, la línea de tiempo y las capas acompañan el movimiento (video, fotos y collage)
+
 **Novedades 1.28.0**
 - Subtítulos automáticos mucho más precisos: modo Preciso (Whisper large-v3-turbo, sin internet). En un video de prueba con voces bajas pasó de entender 28 % de las palabras a 67-69 %. Tarda unas 4 veces más que el modo Rápido; se elige en Texto › Subtítulos y queda recordado. Si no entra en la memoria del teléfono, sigue solo con el Rápido
 - Tapar caras en video: ahora encuentra caras cortadas por el borde de la imagen (media cara) y caras lejanas (hasta unas 3 veces más chicas que antes). Sigue de cerca a cada cara ya vista y rellena huecos cortos, para que no queden momentos sin tapar. Tarda unas 3 veces lo que dura el video

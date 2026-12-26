@@ -41,3 +41,11 @@ export function colorPicker(val, on) { // hex
   drag(sv, (e, r) => { s = clamp((e.clientX - r.left) / r.width, 0, 1); v = 1 - clamp((e.clientY - r.top) / r.height, 0, 1); out(1); }); drag(hu, (e, r) => { H = clamp((e.clientX - r.left) / r.width, 0, .9999) * 360; out(1); });
   const set = (c, f) => { [H, s, v] = tohsv(hex2rgb(c)); out(f); }; inp.oninput = () => { if (/^#[0-9a-f]{6}$/i.test(inp.value)) set(inp.value, 'in'); }; for (const c of SW) sw.append(h('button.sw', { style: 'background:' + c, 'aria-label': 'Color ' + c, onclick: () => set(c, 1) })); out(); return [sv, hu, sw, inp];
 }
+
+// Abre o cierra un panel deslizándolo (el resto de la pantalla acompaña el movimiento)
+export function slide(el, open, done) {
+  if (open) el.style.display = ''; const fin = () => { el.style.overflow = ''; if (!open) el.style.display = 'none'; done && done(); };
+  if (!el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return fin();
+  const hh = open ? el.scrollHeight : el.offsetHeight; el.style.overflow = 'hidden'; if (el._sl) el._sl.cancel();
+  const a = el._sl = el.animate([{ height: (open ? 0 : hh) + 'px', opacity: open ? 0 : 1 }, { height: (open ? hh : 0) + 'px', opacity: open ? 1 : 0 }], { duration: 280, easing: 'cubic-bezier(.3,.75,.3,1)', fill: 'forwards' }); a.onfinish = () => { el._sl = null; fin(); a.cancel(); }; /* fill: sin esto hay un cuadro a tamaño completo antes de ocultarse */
+}

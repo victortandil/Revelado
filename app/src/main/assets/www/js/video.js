@@ -3,7 +3,7 @@
 import { Engine } from './engine.js';
 import { M } from './gl.js';
 import { readMp4, blobReader, urlReader } from './vmp4.js';
-import { h, clamp, params, seg, chips } from './widgets.js';
+import { h, clamp, params, seg, chips, slide } from './widgets.js';
 import { icon } from './icons.js';
 import { ai, rest } from './ai.js';
 import { TSTYLES, ANIM_IN, ANIM_OUT, ANIM_LOOP, textCanvas, animAt, wordTimes, fontsReady } from './vtext.js';
@@ -481,15 +481,16 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   const CATS = [['Agregar', 'plus', ['Agregar']], ['Editar', 'scissors', ['Cortar', 'Velocidad', 'Transición', 'Entrada y salida', 'Fundidos', 'Encuadre', 'Collage']], ['Sonido', 'music', ['Sonido']], ['Texto', 'type', ['Texto', 'Subtítulos']], ['Efectos', 'sparkles', ['Efectos', 'Tapar']]];
   const catOf = k => (CATS.find(c => c[2].includes(k)) || [])[0], lastTab = {}; let backTab = null, mini = false; /* mini: herramientas contraídas, queda solo la barra de abajo */
   const tileRows = L => { const out = []; for (const e of L) { const tile = e && e.classList && e.classList.contains('hs') && e.children.length && [...e.children].every(b => b.matches('button.cp') && b.querySelector('svg')); if (tile) { const prev = out[out.length - 1]; if (prev && prev.classList.contains('tiles')) prev.append(...e.children); else { e.className = 'tiles'; e.removeAttribute('style'); out.push(e); } } else out.push(e); } const ti = out.findIndex(e => e.classList && e.classList.contains('tiles')), li = out.findIndex(e => e.querySelector && e.querySelector(':scope > .ly, :scope > div > .ly')); if (ti > 0 && li >= 0 && li < ti) out.splice(li, 0, out.splice(ti, 1)[0]); /* primero agregar, después la lista de lo que ya hay */ return out; };
+  const fold = () => { mini = true; nav.querySelectorAll('.on').forEach(b => { b.classList.remove('on'); b.classList.add('was'); }); slide(dock, false, () => { dock.style.display = ''; ui(); }); }; // contraer con deslizamiento
   function ui() {
     if (!P) return; if (root.classList.contains('vmin') !== mini) root.classList.toggle('vmin', mini); fitBase(); if (tab === 'Capa' && !lsel) tab = backTab || (P.auto ? 'Agregar' : 'Cortar'); if (!TABS[tab]) tab = 'Cortar'; if (tab !== 'Tapar' && pmode === 'zone') pmode = null; if (tab === 'Encuadre') pmode = 'pan'; else if (pmode === 'pan') pmode = null;
     const cat = tab === 'Capa' ? null : catOf(tab); if (cat) { lastTab[cat] = tab; backTab = tab; }
     const avail = k => TABS[k] && (k !== 'Collage' || (cur() && cur().k === 'g'));
     let head = null, tb = null;
     if (tab === 'Capa') head = h('div.vcap', {}, h('span', { textContent: 'Capa: ' + (lsel ? (lsel.k ? lname(lsel) : (lsel.name || lsel.s || 'sonido')) : '') }), h('button.ib', { html: icon('x'), 'aria-label': 'Cerrar la capa', onclick: () => { lsel = null; tab = backTab || 'Cortar'; ui(); drawRows && drawRows(); } }));
-    else { const subs = CATS.find(c => c[0] === cat)[2].filter(avail); if (subs.length > 1) tb = chips(subs.map(k => [k, k]), tab, k => { if (k === tab) { mini = true; ui(); return; } tab = k; lsel = null; ui(); }); }
+    else { const subs = CATS.find(c => c[0] === cat)[2].filter(avail); if (subs.length > 1) tb = chips(subs.map(k => [k, k]), tab, k => { if (k === tab) return fold(); tab = k; lsel = null; ui(); }); }
     dock.replaceChildren(...[head, tb && h('div.tabs', {}, tb), h('div.cb', {}, ...tileRows(TABS[tab]().filter(Boolean)))].filter(Boolean)); drawTrack(); showTime();
-    nav.replaceChildren(...CATS.map(([n, ic, L]) => h('button' + (n === cat && !mini ? '.on' : n === cat ? '.was' : ''), { 'aria-label': n, 'aria-pressed': n === cat && !mini, 'aria-expanded': !mini, onclick: () => { if (mini) { mini = false; if (tab === 'Capa' && lsel) { ui(); return; } } else if (n === cat) { mini = true; ui(); return; } /* tocar de nuevo la categoría abierta contrae las herramientas */ lsel = null; const k = lastTab[n] && avail(lastTab[n]) ? lastTab[n] : L.find(avail); if (k) { tab = k; ui(); dock.querySelector('.cb').scrollTop = 0; } } }, h('span', { html: icon(ic, 25) }), h('b', { textContent: n }))));
+    nav.replaceChildren(...CATS.map(([n, ic, L]) => h('button' + (n === cat && !mini ? '.on' : n === cat ? '.was' : ''), { 'aria-label': n, 'aria-pressed': n === cat && !mini, 'aria-expanded': !mini, onclick: () => { const was = mini; if (mini) { mini = false; if (tab === 'Capa' && lsel) { ui(); slide(dock, true); return; } } else if (n === cat) return fold(); if (was) queueMicrotask(() => slide(dock, true)); /* tocar de nuevo la categoría abierta contrae las herramientas */ lsel = null; const k = lastTab[n] && avail(lastTab[n]) ? lastTab[n] : L.find(avail); if (k) { tab = k; ui(); dock.querySelector('.cb').scrollTop = 0; } } }, h('span', { html: icon(ic, 25) }), h('b', { textContent: n }))));
     if (tb) { const o = tb.querySelector('.on'); if (o) tb.scrollLeft = o.offsetLeft - tb.clientWidth / 2 + o.offsetWidth / 2; }
   }
 
