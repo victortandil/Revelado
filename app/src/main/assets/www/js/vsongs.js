@@ -1,0 +1,34 @@
+// Canciones del teléfono: lista, buscador, carpetas y reproductor para escuchar antes de agregar.
+// Con miles de canciones no se traba: llegan de a tandas y solo se dibujan las filas que se ven.
+import { h, chips, fmtT } from './widgets.js';
+import { icon } from './icons.js';
+let cache = []; const RH = 58; // alto de cada fila
+const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const top = p => /whatsapp/i.test(p) ? 'WhatsApp' : p.split('/')[0] || 'Otras';
+const conv = L => L.map(([id, title, artist, ms, path, file, added]) => ({ id, n: title || file.replace(/\.[^.]+$/, ''), a: artist, d: ms / 1000, path: path.replace(/\/$/, ''), dir: top(path), added, k: plain([title, artist, file, path].join(' ')) })).filter(q => !/voice notes/i.test(q.path));
+
+// D: hoja y avisos del editor. pick(canción) se llama al tocar Agregar. other(): abrir el explorador de Android.
+export function songSheet(D, { title, pick, other }) {
+  let all = cache, fresh = [], view = [], sel = null, dir = '', sort = 'n', q = '', drag = false, raf = 0, open = true, done = false; const au = new Audio(); au.preload = 'auto';
+  const st = h('p', { style: 'font-size:13px' }), dirs = h('div'), inner = h('div', { style: 'position:relative' }), box = h('div', { id: 'songs', style: 'height:44vh;overflow-y:auto;overscroll-behavior:contain;contain:strict;flex:0 1 auto;min-height:150px' }, inner);
+  const inp = h('input.nt', { type: 'search', placeholder: 'Buscar por título, artista o carpeta', style: 'margin:0 20px;width:calc(100% - 40px);flex:none', autocomplete: 'off', oninput: () => { q = plain(inp.value.trim()); clearTimeout(inp._t); inp._t = setTimeout(() => filter(true), 120); } });
+  const name = h('b', { style: 'display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis' }), pp = h('button.ib', { 'aria-label': 'Escuchar o pausar', onclick: () => au.paused ? au.play().catch(bad) : au.pause() }), tm = h('span', { style: 'font-size:12.5px;flex:none;font-variant-numeric:tabular-nums' }), rg = h('input', { type: 'range', min: 0, max: 1000, value: 0, 'aria-label': 'Posición de la canción', style: 'flex:1;min-width:0;height:34px;accent-color:var(--ac)', oninput: () => { drag = true; tm.textContent = `${fmtT(rg.value / 1000 * dur())} / ${fmtT(dur())}`; }, onchange: () => { au.currentTime = rg.value / 1000 * dur(); drag = false; } });
+  const add = D.bt('Agregar', () => { const s = sel; D.closeSheet(); pick(s); }, true), player = h('div', { hidden: true, style: 'padding:0 20px' }, name, h('div', { style: 'display:flex;align-items:center;gap:8px' }, pp, rg, tm));
+  const dur = () => isFinite(au.duration) && au.duration > 0 ? au.duration : sel ? sel.d : 0, bad = e => { if (open && e && e.name !== 'AbortError') D.toast('Esa canción no se puede reproducir'); };
+  const tick = () => { pp.innerHTML = icon(au.paused ? 'play' : 'pause'); if (!drag) { rg.value = dur() ? au.currentTime / dur() * 1000 : 0; tm.textContent = `${fmtT(Math.floor(au.currentTime))} / ${fmtT(dur())}`; } };
+  for (const ev of ['play', 'pause', 'timeupdate', 'loadedmetadata', 'ended']) au.addEventListener(ev, () => { tick(); if (ev !== 'timeupdate') rows(); }); au.addEventListener('error', () => { if (open && sel) bad({}); });
+  const tap = s => { if (sel === s) { au.paused ? au.play().catch(bad) : au.pause(); return; } sel = s; name.textContent = s.n + (s.a ? ' · ' + s.a : ''); player.hidden = false; add.disabled = false; add.style.opacity = ''; au.src = D.nat.songURL(s.id); au.play().catch(bad); tick(); rows(); };
+  const rows = () => { const a = Math.max(0, Math.floor(box.scrollTop / RH) - 4), b = Math.min(view.length, Math.ceil((box.scrollTop + (box.clientHeight || 400)) / RH) + 4); inner.style.height = view.length * RH + 'px';
+    inner.replaceChildren(...view.slice(a, b).map((s, i) => h('button.sg1' + (s === sel ? '.on' : ''), { style: `position:absolute;left:0;right:0;top:${(a + i) * RH}px;height:${RH}px;display:flex;align-items:center;gap:12px;padding:0 20px;border:0;text-align:left;color:inherit;font:inherit;background:${s === sel ? 'var(--p2)' : 'none'}`, onclick: () => tap(s) }, h('span', { html: icon(s === sel && !au.paused ? 'pause' : 'play', 20), style: 'flex:none;opacity:.9' }), h('span', { style: 'flex:1;min-width:0' }, h('b', { textContent: s.n, style: 'display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600' }), h('small', { textContent: [s.a, s.path].filter(Boolean).join(' · '), style: 'display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--t2)' })), h('span', { textContent: fmtT(s.d), style: 'flex:none;font-size:13px;color:var(--t2)' })))); };
+  const filter = up => { const W = q.split(/\s+/).filter(Boolean); view = all.filter(s => (!dir || s.dir === dir) && W.every(w => s.k.includes(w))); if (sort === 'r') view.sort((x, y) => y.added - x.added); if (up) box.scrollTop = 0; st.textContent = (view.length === all.length ? `${all.length} canciones` : `${view.length} de ${all.length} canciones`) + (done ? (all.length ? '. Tocá una para escucharla.' : ': no encontré música en el teléfono.') : ' · buscando…'); rows(); };
+  const folders = () => { const c = {}; for (const s of all) c[s.dir] = (c[s.dir] || 0) + 1; const L = Object.entries(c).sort((x, y) => y[1] - x[1]).slice(0, 14); dirs.replaceChildren(chips([['Todas', ''], ['Recientes', '*'], ...L.map(([d, k]) => [`${d} (${k})`, d])], sort === 'r' ? '*' : dir, v => { sort = v === '*' ? 'r' : 'n'; dir = v === '*' ? '' : v; filter(true); })); };
+  box.onscroll = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; rows(); }); }; add.disabled = true; add.style.opacity = .45;
+  D.sheet(title, st, inp, dirs, box, player, h('div.act', {}, D.bt('Otro archivo', () => { D.closeSheet(); other(); }), D.bt('Cerrar', () => D.closeSheet()), add));
+  D.onSheetClose(() => { open = false; au.pause(); au.removeAttribute('src'); au.load(); D.nat.songsStop(); cancelAnimationFrame(raf); });
+  if (cache.length) folders(); filter();
+  D.nat.songs((k, v) => { if (!open) return;
+    if (k === 'part') { const L = conv(JSON.parse(v)); fresh.push(...L); if (!cache.length) { all = fresh; filter(); } } /* la primera vez se van viendo a medida que llegan */
+    else if (k === 'end') { const id = sel && sel.id; done = true; all = cache = fresh; if (id) sel = all.find(s => s.id === id) || sel; folders(); filter(); }
+    else if (k === 'denied') { st.textContent = 'Para listar tu música hace falta permitir el acceso a la música y el audio del teléfono.'; box.hidden = inp.hidden = true; dirs.replaceChildren(h('div.act', {}, v ? D.bt('Abrir los permisos', () => { D.closeSheet(); D.nat.appSettings(); }, true) : D.bt('Permitir', () => { D.closeSheet(); songSheet(D, { title, pick, other }); }, true))); }
+    else if (k === 'error') { done = true; st.textContent = 'No se pudo leer la música del teléfono. Probá con «Otro archivo».'; } });
+}

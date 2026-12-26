@@ -2,7 +2,11 @@
 const N = window.Nativo; export const REPO = 'victortandil/revelado';
 export const version = N ? N.version() : '0.0.0'; export const isApp = !!N;
 const wait = {}; let seq = 1; let updCb = null, inCb = null;
-window.__nat = (k, a, b) => { if (k === 'pk') { window.__pk && window.__pk(a, b); return; } if (k === 'dl') dlCb && dlCb(a, b); else if (k === 'upd') updCb && updCb(a, b); else if (k === 'in') inCb && inCb(a); else if (wait[a]) { const f = wait[a]; delete wait[a]; f(b); } };
+window.__nat = (k, a, b) => { if (k === 'pk') { window.__pk && window.__pk(a, b); return; } if (k === 'dl') dlCb && dlCb(a, b); else if (k === 'upd') updCb && updCb(a, b); else if (k === 'mus') musCb && musCb(a, b); else if (k === 'in') inCb && inCb(a); else if (wait[a]) { const f = wait[a]; delete wait[a]; f(b); } };
+// canciones del teléfono: llegan de a tandas. cb(tipo, dato): part (lista), end, denied, error
+let musCb = null; export const hasSongs = !!(N && N.songs);
+export function songs(cb) { musCb = cb; N.songs(); } export function songsStop() { musCb = null; N && N.songsStop && N.songsStop(); }
+export const songURL = id => '/song/' + id + '?vid'; export const appSettings = () => N && N.appSettings && N.appSettings();
 export const onIncoming = f => { inCb = f; const p = N && N.pending(); if (p) f(p); };
 const call = fn => new Promise(r => { const id = String(seq++); wait[id] = r; fn(id); });
 export async function pickFile(mime, accept) { if (N) { const u = await call(id => N.pickType(id, mime)); return u ? loadUrl(u + '?raw') : null; } return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); }); }

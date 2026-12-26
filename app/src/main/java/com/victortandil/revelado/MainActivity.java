@@ -184,6 +184,7 @@ public class MainActivity extends Activity {
             try {
                 if (p.startsWith("aiout/")) { byte[] b = blobs.remove(p.substring(6)); if (b == null) throw new IOException("sin datos"); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, new ByteArrayInputStream(b)); }
                 if (p.startsWith("tts/")) { File f = ttsFiles.get(p.substring(4)); if (f == null || !f.exists()) throw new IOException("sin voz"); return new WebResourceResponse("audio/wav", null, 200, "OK", h, new java.io.FileInputStream(f)); }
+                if (p.matches("song/\\d+")) return ranged(songUri(p.substring(5)), true, r, h); /* canción del teléfono: se lee directo, sin copiarla */
                 if (p.startsWith("media/") || p.startsWith("keep/")) { Uri m = p.startsWith("keep/") ? keepUri(p.substring(5)) : media.get(p.substring(6)); if (m == null) throw new IOException("sin permiso"); if ("size".equals(u.getQuery())) { long n = vidFile(m).length(); return new WebResourceResponse("text/plain", "utf-8", 200, "OK", h, new ByteArrayInputStream(String.valueOf(n).getBytes())); }
                     if (u.getQuery() != null && u.getQuery().startsWith("r=")) { /* pedazo pedido por la app, sin encabezado Range: el WebView no lo toca */
                         String[] q = u.getQuery().substring(2).split("-"); File vf = vidFile(m); long a0 = Long.parseLong(q[0]), b0 = Math.min(vf.length() - 1, Long.parseLong(q[1])); int n = (int) Math.max(0, b0 - a0 + 1); byte[] buf = new byte[n];
@@ -344,6 +345,9 @@ public class MainActivity extends Activity {
                 if (Build.VERSION.SDK_INT >= 30) { WindowInsetsController c = getWindow().getInsetsController(); int m = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS; if (c != null) c.setSystemBarsAppearance(dark ? 0 : m, m); }
             });
         }
+        @JavascriptInterface public void songs() { runOnUiThread(() -> { if (audioOk()) listSongs(); else requestPermissions(new String[] { audioPerm() }, 78); }); }
+        @JavascriptInterface public void songsStop() { songRun++; }
+        @JavascriptInterface public void appSettings() { runOnUiThread(() -> { try { startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (Exception e) { Log.e("Revelado", "ajustes", e); } }); }
         @JavascriptInterface public void pick(String id) { pickType(id, "image/*"); }
         @JavascriptInterface public void pickMedia(String id) { /* fotos y videos juntos, para las plantillas */
             pickId = id; runOnUiThread(() -> { Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType("*/*").putExtra(Intent.EXTRA_MIME_TYPES, new String[] { "image/*", "video/*" }).addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true); try { startActivityForResult(i, PICK_MANY); } catch (ActivityNotFoundException e) { js("r", id, null); } });
@@ -434,10 +438,12 @@ public class MainActivity extends Activity {
             t.start(comp, out.getAbsolutePath());
         } catch (Exception e) { Log.e("Revelado", "convertir video", e); if (k + 1 < HDR_MODES.length * 2) convertTry(id, m, k + 1); else js("r", id, null); }
     }
-    private WebResourceResponse ranged(Uri m, WebResourceRequest r, Map<String, String> h) throws IOException {
+    private Uri songUri(String id) { return android.content.ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, Long.parseLong(id)); }
+    private WebResourceResponse ranged(Uri m, WebResourceRequest r, Map<String, String> h) throws IOException { return ranged(m, false, r, h); }
+    private WebResourceResponse ranged(Uri m, boolean direct, WebResourceRequest r, Map<String, String> h) throws IOException {
         String rg = r.getRequestHeaders().get("Range"); if (rg == null) rg = r.getRequestHeaders().get("range");
-        /* se sirve desde la copia en caché: un archivo común, donde saltar a cualquier parte es confiable */ final File vf = vidFile(m); final android.os.ParcelFileDescriptor pfd = android.os.ParcelFileDescriptor.open(vf, android.os.ParcelFileDescriptor.MODE_READ_ONLY);
-        long len = vf.length(); long a = 0, b = len - 1;
+        /* se sirve desde la copia en caché: un archivo común, donde saltar a cualquier parte es confiable */ final android.os.ParcelFileDescriptor pfd = direct ? getContentResolver().openFileDescriptor(m, "r") : android.os.ParcelFileDescriptor.open(vidFile(m), android.os.ParcelFileDescriptor.MODE_READ_ONLY); if (pfd == null) throw new IOException("sin archivo");
+        long len = pfd.getStatSize(); long a = 0, b = len - 1;
         if (rg != null && rg.startsWith("bytes=")) { String[] q = rg.substring(6).split("-", 2); try { if (!q[0].isEmpty()) a = Long.parseLong(q[0].trim()); if (q.length > 1 && !q[1].trim().isEmpty()) b = Math.min(len - 1, Long.parseLong(q[1].trim())); } catch (NumberFormatException e) { a = 0; b = len - 1; } }
         if (a > b || a >= len) { pfd.close(); h.put("Content-Range", "bytes */" + len); return new WebResourceResponse("text/plain", null, 416, "Range Not Satisfiable", h, new ByteArrayInputStream(new byte[0])); }
         /* el WebView saltea él mismo hasta el byte pedido: se entrega desde el principio y se corta en b (si saltáramos acá, se saltaría dos veces) */ java.io.FileInputStream fin = new java.io.FileInputStream(pfd.getFileDescriptor()); final long n = b - a + 1;
@@ -446,7 +452,7 @@ public class MainActivity extends Activity {
             @Override public int read() throws IOException { if (left <= 0) return -1; int c = super.read(); if (c >= 0) left--; return c; }
             @Override public int read(byte[] x, int o, int l) throws IOException { if (left <= 0) return -1; int c = super.read(x, o, (int) Math.min(l, left)); if (c > 0) left -= c; return c; }
             @Override public void close() throws IOException { try { super.close(); } finally { pfd.close(); } } };
-        String mt = getContentResolver().getType(m); if (mt == null) mt = "video/mp4";
+        String mt = getContentResolver().getType(m); if (mt == null) mt = direct ? "audio/mpeg" : "video/mp4";
         h.put("Accept-Ranges", "bytes"); h.put("Content-Length", String.valueOf(n));
         if (rg == null) return new WebResourceResponse(mt, null, 200, "OK", h, in);
         h.put("Content-Range", "bytes " + a + "-" + b + "/" + len); return new WebResourceResponse(mt, null, 206, "Partial Content", h, in);
@@ -508,7 +514,23 @@ public class MainActivity extends Activity {
     }
 
     private android.webkit.PermissionRequest micReq;
-    @Override public void onRequestPermissionsResult(int q, String[] p, int[] g) { super.onRequestPermissionsResult(q, p, g); if (q == 77 && micReq != null) { if (g.length > 0 && g[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) micReq.grant(new String[] { android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE }); else micReq.deny(); micReq = null; } }
+    // ---------- canciones del teléfono ----------
+    private String audioPerm() { return android.os.Build.VERSION.SDK_INT >= 33 ? android.Manifest.permission.READ_MEDIA_AUDIO : android.Manifest.permission.READ_EXTERNAL_STORAGE; }
+    private boolean audioOk() { return checkSelfPermission(audioPerm()) == android.content.pm.PackageManager.PERMISSION_GRANTED; }
+    private volatile int songRun;
+    private void listSongs() { /* fuera del hilo principal y de a tandas: con miles de canciones la pantalla no se traba */
+        final int run = ++songRun; io.execute(() -> {
+            String[] c = { MediaStore.Audio.Media._ID, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST, MediaStore.Audio.Media.DURATION, MediaStore.Audio.Media.RELATIVE_PATH, MediaStore.Audio.Media.DISPLAY_NAME, MediaStore.Audio.Media.DATE_ADDED };
+            try (android.database.Cursor q = getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, c, MediaStore.Audio.Media.IS_MUSIC + "!=0", null, MediaStore.Audio.Media.TITLE + " COLLATE NOCASE")) {
+                org.json.JSONArray a = new org.json.JSONArray();
+                while (q != null && q.moveToNext()) { if (run != songRun) return; org.json.JSONArray e = new org.json.JSONArray(); e.put(q.getLong(0)); e.put(q.getString(1) == null ? "" : q.getString(1)); String ar = q.getString(2); e.put(ar == null || ar.equals("<unknown>") ? "" : ar); e.put(q.getLong(3)); e.put(q.getString(4) == null ? "" : q.getString(4)); e.put(q.getString(5) == null ? "" : q.getString(5)); e.put(q.getLong(6)); a.put(e);
+                    if (a.length() >= 250) { js("mus", "part", a.toString()); a = new org.json.JSONArray(); } }
+                if (a.length() > 0) js("mus", "part", a.toString()); js("mus", "end", null);
+            } catch (Exception e) { Log.e("Revelado", "canciones", e); js("mus", "error", String.valueOf(e.getMessage())); }
+        });
+    }
+
+    @Override public void onRequestPermissionsResult(int q, String[] p, int[] g) { super.onRequestPermissionsResult(q, p, g); if (q == 78) { if (audioOk()) listSongs(); else js("mus", "denied", shouldShowRequestPermissionRationale(audioPerm()) ? "" : "ajustes"); return; } if (q == 77 && micReq != null) { if (g.length > 0 && g[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) micReq.grant(new String[] { android.webkit.PermissionRequest.RESOURCE_AUDIO_CAPTURE }); else micReq.deny(); micReq = null; } }
     @Override protected void onActivityResult(int q, int r, Intent d) {
         super.onActivityResult(q, r, d);
         if (q == PICK) { String id = pickId; pickId = null; if (id != null) js("r", id, r == RESULT_OK && d != null && d.getData() != null ? expose(d.getData()) : null); }

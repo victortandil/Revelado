@@ -1,3 +1,10 @@
+**Novedades 1.32.0**
+- Tu música dentro de la app: Sonido › Música muestra todas las canciones del teléfono (también las de carpetas en la raíz, como Música). Se puede buscar por título, artista o carpeta, ver las recientes, escucharlas y adelantarlas antes de agregarlas. Está pensada para miles de canciones: la lista se carga de a poco y no traba la app. La primera vez pide permiso para leer la música
+- Se pueden sumar varias canciones propias, no solo de la música libre
+- Los botones de música libre aparecen solo si está bajada (se baja o se borra en Opciones › Sin internet › Recursos guardados)
+- Todos los tiempos se muestran igual: MM:SS, o HH:MM:SS si pasa de una hora. Lo que dura menos de un segundo lleva decimales (00:00.50), igual que los controles de inicio, final y duración cuando no caen en un segundo exacto
+- Al salir de Música libre o de Efectos de sonido con Atrás, lo que estaba sonando se detiene
+
 **Novedades 1.31.2**
 - Capas más largas que el video: si acortás el video, los filtros, textos, música y demás capas ya no quedan con el final fuera de la pantalla. La barra termina junto con el video y se puede volver a ajustar, tanto con la bolita como tirando de la punta en la línea de tiempo
 - Las barras deslizantes nunca dejan la bolita fuera de la pantalla

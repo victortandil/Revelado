@@ -115,3 +115,5 @@ html.kb #vid{grid-template-rows:auto minmax(0,1fr)}html.kb #vdock{grid-area:1/2/
 #panel .grip{display:block;width:100%;height:20px;border:0;background:none;padding:0;position:relative}#panel .grip::after{content:'';position:absolute;left:50%;top:8px;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:var(--t2);opacity:.55}#panel.mini .grip::after{background:var(--ac);opacity:1}#panel .grip+.pc{padding-top:0}
 #cdock.mini .tabs .cp.on{background:none;color:var(--t);box-shadow:none;border-color:var(--ac)}
 #vtl{transition:max-height .28s cubic-bezier(.3,.75,.3,1)}
+.lb output.tm{width:auto;min-width:62px}
+#sheet [hidden]{display:none!important}

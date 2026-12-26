@@ -71,6 +71,12 @@ def preparar():  # instala, abre la app y una foto; devuelve la conexión con la
     return w
 def basico():  # lo que frena la publicación: abrir, herramientas livianas, guardar, compartir, collage y editor de video
     w = preparar()
+    try: # música del teléfono: una canción en la carpeta Música de la raíz, listada y escuchada desde la app
+        import wave, struct, math
+        with wave.open('/tmp/tema.wav', 'wb') as f: f.setnchannels(1); f.setsampwidth(2); f.setframerate(22050); f.writeframes(b''.join(struct.pack('<h', int(9000 * math.sin(i * .12))) for i in range(22050 * 20)))
+        sh("mkdir -p '/sdcard/Música/Pruebas'"); adb('push', '/tmp/tema.wav', '/sdcard/Música/Pruebas/Mi tema.wav'); sh('content call --uri content://media --method scan_volume --arg external_primary'); time.sleep(4)
+        log('canciones del teléfono', w.js('const N=await import("/js/native.js");const L=[];const e=await new Promise(r=>{setTimeout(()=>r("tiempo"),15000);N.songs((k,v)=>{if(k=="part")L.push(...JSON.parse(v));else r(k+":"+v)})});const q=L.find(x=>/Mi tema/.test(x[5]));if(!q)return {e,n:L.length,L:L.slice(0,5)};const u=N.songURL(q[0]);const b=await N.loadUrl(u);const a=new Audio(u);const d=await new Promise(r=>{a.onloadedmetadata=()=>r(a.duration);a.onerror=()=>r("error "+(a.error&&a.error.message));setTimeout(()=>r("sin datos"),8000)});a.currentTime=12;await new Promise(r=>setTimeout(r,1200));return {e,n:L.length,q,bytes:b.size,dur:d,salto:a.currentTime}'))
+    except Exception as e: log('canciones FALLÓ', str(e)[:400])
     w.js('__E.setMask(null);__ui.openTool("curvas")'); time.sleep(4); shot('5_curvas'); w.js('__back()')
     w.js('__ui.openTool("filtro")'); time.sleep(12); shot('6_filtros'); w.js('__back()')
     w.js('__ui.openTool("texto")'); time.sleep(3); shot('6a_texto'); w.js('document.querySelector("[aria-label=Aplicar]").click()'); time.sleep(2); w.js('__back()'); time.sleep(1)
