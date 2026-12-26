@@ -1,3 +1,13 @@
+**Novedades 1.33.0**
+- Proyectos que no abrían: si a un proyecto le falta un video o tiene un elemento dañado, ahora se abre igual, se repara solo y avisa qué pasó. Un filtro que falla se saltea, sin impedir editar lo demás
+- Nada puede terminar después de la línea de tiempo de los videos: filtros, efectos, textos, música, voces y subtítulos se ajustan solos al cortar, borrar, cambiar la velocidad o reemplazar. Si el video se vuelve a alargar, lo que se había recortado recupera su largo
+- Reemplazar: un video o foto por otro (en la línea principal o encima), la música, un sonido, un filtro, un efecto de momento o un sticker, sin perder su lugar ni sus ajustes
+- Mantener apretado y arrastrar: los clips cambian de orden, y hacia arriba pasan a otra línea; las capas se mueven en el tiempo o cambian de línea, y un video encima puede volver a la línea principal. Reemplaza a los botones Subir, Bajar, Mover y Pasar a otra línea
+- Pellizcar la línea de tiempo la acerca o la aleja; la lupa muestra todo el video de una
+- Al tocar un elemento aparecen sus opciones; al tocar un lugar vacío se esconden y crece la vista previa
+- La música, las voces y los sonidos muestran su onda dentro de la barra, con su volumen y sus fundidos
+- Las puntas para estirar aparecen en la barra elegida, más grandes y por fuera. Al mover, los bordes se pegan a la línea blanca, a los clips y a las otras barras
+
 **Novedades 1.32.0**
 - Tu música dentro de la app: Sonido › Música muestra todas las canciones del teléfono (también las de carpetas en la raíz, como Música). Se puede buscar por título, artista o carpeta, ver las recientes, escucharlas y adelantarlas antes de agregarlas. Está pensada para miles de canciones: la lista se carga de a poco y no traba la app. La primera vez pide permiso para leer la música
 - Se pueden sumar varias canciones propias, no solo de la música libre
