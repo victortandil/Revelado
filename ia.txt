@@ -1,0 +1,35 @@
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)
+inicio {'gl': True, 'ver': '1.35.1', 'max': 4096, 'st': '48.761906px', 'ua': 'Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36'}
+media 1000000016
+abierta [640, 427]
+equipo Google sdk_gphone64_x86_64, Android 14 (API 34), RAM 3922 MB (libre 2462), 2 núcleos, WebView 113.0.5672.136
+primera vez (lista de recursos) ¿Bajamos los recursos ahora? La app viene liviana. Los modelos de IA y la música se bajan una sola vez y quedan guardados (no se vuelven a bajar al actualizar). Lo que no bajes ahora se puede bajar después desde Opciones, o cuando una herramienta lo necesite. ☐ Subtítulos precisos Entiende mucho mejor, pero tarda más 1,0 GB ☑ Subtítulos rápidos Subtítulos automáticos en video 127 MB ☐ Quitar la música de una canción 
+recursos {'antes': ['voz-precisa:false:1035', 'voz:false:127', 'voces:false:302', 'ia:false:287', 'musica:false:213'], 'voz': True, 'ia': True, 's': 56, 'servido': [200, 23159167, 200], 'despues': ['voz-precisa:false', 'voz:true', 'voces:false', 'ia:true', 'musica:false']}
+varita 10794
+eliminar [True, 17053]
+sujeto [True, 3353]
+persona (ms, encontrada) [2840, True, True]
+quitar fondo 20228
+fondo aplicado ['Quitar fondo', False]
+varita con el dedo 4160
+expandir 40 px 455
+punto deshecho [True, 'mobjeto']
+caras [1307, 2]
+revivir 184412
+revivida Revivir foto
+retrato 36015
+limpiar 223583
+ampliar [14123, 1600, 1068]
+cambiar cara sin caras
+textos [739, 0]
+anime [2900, 640, 424, 9]
+retrato ia [5601, 640, 424]
+boceto ia [5673, 640, 424, 640]
+línea en la pantalla principal (0 = oculta) 2
+12 megapíxeles [4000, 3000]
+varita 12 MP True
+guardar 12 MP [518108, 'ok']
+subtítulos (modelo) [True, '', ' y', 21615]
+descarga del modelo ['bien', 100, True]
+máxima calidad [True, 18712]

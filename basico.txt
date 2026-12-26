@@ -1,0 +1,56 @@
+Current WebView Update Service state
+  Current WebView package (name, version): (com.google.android.webview, 113.0.5672.136)
+inicio {'gl': True, 'ver': '1.35.1', 'max': 4096, 'st': '48.761906px', 'ua': 'Mozilla/5.0 (Linux; Android 14; sdk_gphone64_x86_64 Build/UE1A.230829.050; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/113.0.5672.136 Mobile Safari/537.36'}
+media 1000000015
+abierta [640, 427]
+equipo Google sdk_gphone64_x86_64, Android 14 (API 34), RAM 3922 MB (libre 2474), 2 núcleos, WebView 113.0.5672.136
+primera vez (lista de recursos) ¿Bajamos los recursos ahora? La app viene liviana. Los modelos de IA y la música se bajan una sola vez y quedan guardados (no se vuelven a bajar al actualizar). Lo que no bajes ahora se puede bajar después desde Opciones, o cuando una herramienta lo necesite. ☐ Subtítulos precisos Entiende mucho mejor, pero tarda más 1,0 GB ☑ Subtítulos rápidos Subtítulos automáticos en video 127 MB ☐ Quitar la música de una canción 
+recursos {'antes': ['voz-precisa:false:1035', 'voz:false:127', 'voces:false:302', 'ia:false:287', 'musica:false:213'], 'voz': True, 'ia': True, 's': 52, 'servido': [200, 23159167, 200], 'despues': ['voz-precisa:false', 'voz:true', 'voces:false', 'ia:true', 'musica:false']}
+canciones del teléfono {'e': 'end:null', 'n': 1, 'q': [1000000021, 'Mi tema', '', 20000, 'Música/Pruebas/', 'Mi tema.wav', 1798308354], 'bytes': 882044, 'dur': 20, 'salto': 12}
+grilla de stickers (ms, visibles) [104, 24, 60]
+capas ['Foto', 'Tu texto', 'Caras']
+marco [704, 491, 4]
+guardar jpg [50404, 'ok']
+guardar png [433693, 'ok']
+guardar webp [40180, 'ok']
+guardar pdf [51051, 'ok']
+guardar tiff [820008, 'ok']
+/sdcard/Download/Revelado:
+total 864
+-rwxrwx--- 1 u0_a190 media_rw  51051 2026-12-26 18:07 prueba.pdf
+-rwxrwx--- 1 u0_a190 media_rw 820008 2026-12-26 18:07 prueba.tiff
+
+/sdcard/Pictures/Revelado:
+total 528
+-rwxrwx--- 1 u0_a190 media_rw  50404 2026-12-26 18:07 prueba.jpg
+-rwxrwx--- 1 u0_a190 media_rw 433693 2026-12-26 18:07 prueba.png
+-rwxrwx--- 1 u0_a190 media_rw  40180 2026-12-26 18:07 prueba.webp
+
+compartir topResumedActivity=ActivityRecord{dd0f703 u0 com.android.intentresolver/.ChooserActivity t8}
+  ResumedActivity: ActivityRecord{dd0f703 u0 com.android.intentresolver/.ChooserActivity t8}
+compartir app topResumedActivity=ActivityRecord{bae7291 u0 com.android.intentresolver/.ChooserActivity t8}
+  ResumedActivity: ActivityRecord{bae7291 u0 com.android.intentresolver/.ChooserActivity t8} 
+buscar al día
+vuelve [640, True]
+forma ['Estrella', True]
+selector ['com.google.android.providers.media.module']
+fotos a la vista 6
+fotos recibidas 3
+collage abierto [2121, 3000]
+collage a PDF [595430, 'ok']
+errores collage []
+vuelve a la foto [640, 427]
+pixelar y sombra [True, True]
+video avc1.640028:false avc1.42e028:false vp09.00.10.08:true
+stickers whatsapp [[1, 2, 3], [3], '']
+proveedor de stickers 
+nube sin cuenta (tiene que pedir la cuenta) Falta el ID de cuenta de Cloudflare en Opciones
+red no permitida (tiene que frenar) Dirección no permitida
+horde modelos ['Deliberate Inpainting', 826]
+perspectiva [640, 427, 'Perspectiva']
+video abierto [True, 1, 'avc1.64001e', 90, '00:00:00.0 / 00:00:04.0']
+cuadro como foto [360, 640]
+voz en off ['voces', 17, 185660]
+video: falló Connection timed out
+registro IA []
+errores []

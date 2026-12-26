@@ -1,0 +1,513 @@
+12-26 18:36:59.091     0     0 I dyndbg  : Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build
+12-26 18:37:00.037     0     0 I pstore  : Using crash dump compression: deflate
+12-26 18:37:03.866     0     0 I init    : Parsing file /system/etc/init/lmkd.rc...
+12-26 18:37:04.584     0     0 I init    : starting service 'lmkd'...
+12-26 18:37:04.585     0     0 I init    : Created socket '/dev/socket/lmkd', mode 660, user 1000, group 1000
+12-26 18:37:04.587     0     0 I init    : ... started service 'lmkd' has pid 134
+12-26 18:37:04.823   159   159 W keystore2: system/security/keystore2/src/metrics_store.rs:577 - In update_keystore_crash_sysprop: Failed to read the existing system property due to: system/security/keystore2/src/metrics_store.rs:608: Property not set..Therefore, keystore crashes will not be logged.
+12-26 18:37:06.434     0     0 I init    : Created socket '/dev/socket/tombstoned_crash', mode 666, user 1000, group 1000
+12-26 18:37:09.716     0     0 I init    : service 'lmkd' requested start, but it is already running (flags: 36)
+12-26 18:37:10.583   468   468 I libc    : malloc_limit: Allocation limit enabled, max size 822584100 bytes
+12-26 18:37:10.594   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(1): syscall read redefined here
+12-26 18:37:10.594   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(2): syscall write redefined here
+12-26 18:37:10.594   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(3): syscall exit redefined here
+12-26 18:37:10.594   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(4): syscall rt_sigreturn redefined here
+12-26 18:37:10.594   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(5): syscall exit_group redefined here
+12-26 18:37:10.594   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(6): syscall clock_gettime redefined here
+12-26 18:37:10.594   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(8): syscall futex redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(9): syscall getrandom redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(10): syscall getpid redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(11): syscall gettid redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(14): syscall openat redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(15): syscall dup redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(16): syscall close redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(17): syscall lseek redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(18): syscall getdents64 redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(19): syscall faccessat redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(28): syscall prctl redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(29): syscall madvise redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(30): syscall mprotect redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(31): syscall munmap redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(32): syscall getuid redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(33): syscall fstat redefined here
+12-26 18:37:10.595   468   468 W mediaextractor: libminijail[468]: compile_file: /apex/com.android.media/etc/seccomp_policy/crash_dump.x86_64.policy(34): syscall mmap redefined here
+12-26 18:37:10.596   470   470 I libc    : malloc_limit: Allocation limit enabled, max size 134217728 bytes
+12-26 18:37:10.676   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(1): syscall read redefined here
+12-26 18:37:10.676   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(2): syscall write redefined here
+12-26 18:37:10.676   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(3): syscall exit redefined here
+12-26 18:37:10.676   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(4): syscall rt_sigreturn redefined here
+12-26 18:37:10.676   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(5): syscall exit_group redefined here
+12-26 18:37:10.676   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(8): syscall futex redefined here
+12-26 18:37:10.676   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(10): syscall getpid redefined here
+12-26 18:37:10.677   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(11): syscall gettid redefined here
+12-26 18:37:10.677   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(14): syscall openat redefined here
+12-26 18:37:10.677   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(15): syscall dup redefined here
+12-26 18:37:10.677   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(16): syscall close redefined here
+12-26 18:37:10.677   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(17): syscall lseek redefined here
+12-26 18:37:10.677   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(19): syscall faccessat redefined here
+12-26 18:37:10.677   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(28): syscall prctl redefined here
+12-26 18:37:10.677   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(29): syscall madvise redefined here
+12-26 18:37:10.677   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(30): syscall mprotect redefined here
+12-26 18:37:10.677   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(31): syscall munmap redefined here
+12-26 18:37:10.677   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(32): syscall getuid redefined here
+12-26 18:37:10.677   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(33): syscall fstat redefined here
+12-26 18:37:10.677   480   480 W mediaswcodec: libminijail[480]: compile_file: /apex/com.android.media.swcodec/etc/seccomp_policy/crash_dump.x86_64.policy(34): syscall mmap redefined here
+12-26 18:37:11.827   338   338 D nativeloader: InitDefaultPublicLibraries for_preload=0: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libclang_rt.hwasan-aarch64-android.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 18:37:14.039   522   522 I PackageManager: /system/priv-app/GooglePackageInstaller changed; collecting certs
+12-26 18:37:19.409   522   522 V UserSystemPackageInstaller: Checking that all system packages are whitelisted.
+12-26 18:37:19.411   522   522 W UserSystemPackageInstaller: checkWhitelistedSystemPackages(mode=d) has 60 warnings:
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.color.amethyst is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon.pebble is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.color.sand is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon.vessel is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.color.cinnamon is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.settings is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.systemui is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon.taperedrect is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.documentsui is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.quicksearchbox is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.messaging is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.android is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.internal.systemui.onehanded.gestural is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.systemui is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.themepicker is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.color.tangerine is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.color.aquamarine is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.color.black is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.color.green is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.color.ocean is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.color.space is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.contacts is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.launcher is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.settings is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.settings is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.calendar is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.themepicker is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.launcher is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.settings is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.systemui is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.settings is allowlisted but not present.
+12-26 18:37:19.412   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.systemui is allowlisted but not present.
+12-26 18:37:19.413   522   522 W UserSystemPackageInstaller: com.android.theme.icon.teardrop is allowlisted but not present.
+12-26 18:37:19.415   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.themepicker is allowlisted but not present.
+12-26 18:37:19.415   522   522 W UserSystemPackageInstaller: com.android.dialer is allowlisted but not present.
+12-26 18:37:19.415   522   522 W UserSystemPackageInstaller: com.android.gallery3d is allowlisted but not present.
+12-26 18:37:19.415   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.systemui is allowlisted but not present.
+12-26 18:37:19.415   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.android is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.android is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.systemui is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.inputmethod.latin is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.android is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.launcher is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.launcher is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon.squircle is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.android is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.color.palette is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.launcher is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.color.carbon is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.launcher is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.themepicker is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.themepicker is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.color.orchid is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.deskclock is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.color.purple is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.themepicker is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.wallpaperpicker is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon.roundedrect is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.settings is allowlisted but not present.
+12-26 18:37:19.416   522   522 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.android is allowlisted but not present.
+12-26 18:37:19.416   522   522 I UserSystemPackageInstaller: Reviewing whitelisted packages due to [firstBoot]
+12-26 18:37:19.442   522   553 I ActivityManager: Connection with lmkd established
+12-26 18:37:19.442   134   134 I lowmemorykiller: lmkd data connection established
+12-26 18:37:19.968   522   522 D SystemServerTiming: OnBootPhase_200_com.android.server.pm.PackageInstallerService$Lifecycle
+12-26 18:37:19.968   522   522 V SystemServerTiming: OnBootPhase_200_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-26 18:37:25.036   522   640 I ArtService: Dexopt result: [packageName = com.google.android.packageinstaller] DexContainerFileDexoptResult{dexContainerFile=/system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify, status=SKIPPED, dex2oatWallTimeMillis=0, dex2oatCpuTimeMillis=0, sizeBytes=0, sizeBeforeBytes=0}
+12-26 18:37:28.295   522   522 I ContentCaptureHelper: Setting logging level to DEBUG
+12-26 18:37:28.635   522   522 D SystemServerTiming: OnBootPhase_480_com.android.server.pm.PackageInstallerService$Lifecycle
+12-26 18:37:28.635   522   522 V SystemServerTiming: OnBootPhase_480_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-26 18:37:28.666   522   522 D SystemServerTiming: OnBootPhase_500_com.android.server.pm.PackageInstallerService$Lifecycle
+12-26 18:37:28.666   522   522 V SystemServerTiming: OnBootPhase_500_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-26 18:37:28.958   522   522 D SystemServerTiming: OnBootPhase_520_com.android.server.pm.PackageInstallerService$Lifecycle
+12-26 18:37:28.959   522   522 V SystemServerTiming: OnBootPhase_520_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-26 18:37:29.029   522   522 D SystemServerTiming: OnBootPhase_550_com.android.server.pm.PackageInstallerService$Lifecycle
+12-26 18:37:29.029   522   522 V SystemServerTiming: OnBootPhase_550_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-26 18:37:29.848   522   522 D SystemServerTiming: OnBootPhase_600_com.android.server.pm.PackageInstallerService$Lifecycle
+12-26 18:37:29.848   522   522 V SystemServerTiming: OnBootPhase_600_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-26 18:37:29.870   961   961 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-26 18:37:29.886   522   596 I ActivityManager: Process WebViewLoader-x86_64 (pid 961) has died: psvc PER 
+12-26 18:37:29.968   522   522 D SystemServerTimingAsync: ssm.onStartUser-0_com.android.server.pm.PackageInstallerService$Lifecycle
+12-26 18:37:29.968   522   522 V SystemServerTimingAsync: ssm.onStartUser-0_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-26 18:37:33.893   522   544 D ActivityManagerTiming: OnBootPhase_1000_com.android.server.pm.PackageInstallerService$Lifecycle
+12-26 18:37:33.893   522   544 V ActivityManagerTiming: OnBootPhase_1000_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-26 18:37:34.324  1566  1566 I CrashDataStore: CrashDataStore.getNativeCrashFileInLastStartup():204 Not found file for native crash.
+12-26 18:37:34.508   522   551 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.pm.PackageInstallerService$Lifecycle
+12-26 18:37:34.508   522   551 V SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-26 18:37:35.604  1729  1729 I UserRestrictionsPolicyHandler: Build type DEBUG = true
+12-26 18:37:37.052  1566  1694 I cr_CronetLibraryLoader: Cronet version: 113.0.5672.51, arch: x86_64
+12-26 18:37:37.713  1660  1891 I AiAiAdaptiveAudio: AdaptiveAudio config updated, new config=AdaptiveAudioConfig{shouldEnableAdaptiveAudio=false, shouldBypassQprCheck=false, shouldLimitCalibration=true, shouldShowDebugNotification=false, userSettingDefaultValue=false, crashOnError=true, shouldShowPromoNotification=false, useSilenceDetectorStateBugFix=false}
+12-26 18:37:39.754  1749  2587 I A       : Loaded shared library: nativecrashreporter
+12-26 18:37:39.777   522   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-26 18:37:39.777   522   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-26 18:37:39.777   522   550 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-26 18:37:40.147  1751  2509 W chromium: [1226/183740.147444:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-26 18:37:41.098  1749  2247 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-26 18:37:41.289  1749  2631 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed_new"
+12-26 18:37:41.289  1749  2631 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed"
+12-26 18:37:41.290  1749  2631 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+12-26 18:37:41.466  1749  2247 I cr_LibraryLoader: Successfully loaded native library
+12-26 18:37:41.467  1749  2247 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-26 18:37:41.555   522   552 I ActivityManager: Start proc 2666:com.google.android.webview:webview_service/u0a134 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-26 18:37:42.006   522   552 I ActivityManager: Start proc 2709:com.android.chrome/u0a150 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-26 18:37:42.237  1749  2248 I cr_CronetLibraryLoader: Cronet version: 113.0.5672.51, arch: x86_64
+12-26 18:37:42.249   196   196 I tombstoned: received crash request for pid 1091
+12-26 18:37:42.713  1749  2310 W A       : 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-26 18:37:42.783  2709  2709 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome isIsolated=false
+12-26 18:37:42.824  2666  2666 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_service
+12-26 18:37:43.050  2709  2928 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~U_GSDGEnQCGMOBMRKesK_w==/com.android.chrome-yEFHLX5Lt-naeSE3S-7e5Q==/Chrome.apk
+12-26 18:37:43.051  2709  2928 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=1
+12-26 18:37:43.138   196   196 I tombstoned: received crash request for pid 522
+12-26 18:37:43.172  2709  2928 I cr_LibraryLoader: Successfully loaded native library
+12-26 18:37:43.173  2709  2928 I cr_CachingUmaRecorder: Flushed 21 samples from 21 histograms.
+12-26 18:37:43.226   196   196 I tombstoned: received crash request for pid 1727
+12-26 18:37:43.863   196   196 I tombstoned: received crash request for pid 1053
+12-26 18:37:44.404  2666  3012 I cr_VariationsUtils: Scheduling seed download job
+12-26 18:37:45.308   196   196 I tombstoned: received crash request for pid 1035
+12-26 18:37:45.367   196   196 I tombstoned: received crash request for pid 1000
+12-26 18:37:46.058  1575  1632 E AndroidFutures: Timeout exceeded waiting on crashApplicationOnFailure future. Waited 6000 MILLISECONDS. Allowing future npd@93033c8[status=PENDING, delegate=[lmz@dfd2c61[status=PENDING]]] to continue anyway.
+12-26 18:37:46.536   196   196 I tombstoned: received crash request for pid 838
+12-26 18:37:46.541   149   149 I libc    : Requested dump for pid 149 (binder:149_2)
+12-26 18:37:46.707  3217  3217 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-26 18:37:46.708   196   196 I tombstoned: received crash request for pid 149
+12-26 18:37:46.708  3217  3217 I crash_dump64: performing dump of process 149 (target tid = 149)
+12-26 18:37:46.732   159   159 I libc    : Requested dump for pid 159 (binder:159_2)
+12-26 18:37:46.777  3228  3228 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-26 18:37:46.777   196   196 I tombstoned: received crash request for pid 159
+12-26 18:37:46.777  3228  3228 I crash_dump64: performing dump of process 159 (target tid = 159)
+12-26 18:37:46.846   336   336 I libc    : Requested dump for pid 336 (binder:336_2)
+12-26 18:37:46.961  3238  3238 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-26 18:37:46.961   196   196 I tombstoned: received crash request for pid 336
+12-26 18:37:46.961  3238  3238 I crash_dump64: performing dump of process 336 (target tid = 336)
+12-26 18:37:47.030   337   337 I libc    : Requested dump for pid 337 (binder:337_3)
+12-26 18:37:47.088  3248  3248 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-26 18:37:47.088   196   196 I tombstoned: received crash request for pid 337
+12-26 18:37:47.089  3248  3248 I crash_dump64: performing dump of process 337 (target tid = 337)
+12-26 18:37:47.102   398   398 I libc    : Requested dump for pid 398 (audioserver)
+12-26 18:37:47.105   522   575 I ActivityManager: Killing 1424:com.google.android.gms.persistent/u0a131 (adj 0): change com.google.android.gms
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService in 12654ms for start-requested
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 22654ms for start-requested
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentDirectBootAwareApiService in 1000ms for connection
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.fused.FusedLocationService in 32654ms for connection
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.geotimezone.GeoTimeZoneService in 42654ms for connection
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.gcm.GcmService in 52654ms for start-requested
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 62654ms for start-requested
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService in 72654ms for connection
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.PendingIntentCallbackService in 82654ms for start-requested
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.gcm.PushMessagingRegistrarProxy in 92654ms for connection
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiService in 102654ms for connection
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.location.geocode.GeocodeService in 112654ms for connection
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.network.NetworkLocationService in 122653ms for connection
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentBoundBrokerService in 132653ms for connection
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.gcm.nts.SchedulerService in 142653ms for start-requested
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiServiceNoInstantApps in 152653ms for connection
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 162653ms for start-requested
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.setup.devicesignals.LockScreenService in 172653ms for start-requested
+12-26 18:37:47.108   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 182653ms for start-requested
+12-26 18:37:47.109   522   575 I ActivityManager: Killing 2614:com.google.android.gms.unstable/u0a131 (adj 0): change com.google.android.gms
+12-26 18:37:47.111   522   575 I ActivityManager: Killing 1476:com.google.android.gms/u0a131 (adj 0): change com.google.android.gms
+12-26 18:37:47.111   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.ads.identifier.service.AdvertisingIdService in 192650ms for connection
+12-26 18:37:47.111   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 202650ms for start-requested
+12-26 18:37:47.111   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.icing.service.IndexWorkerService in 212650ms for start-requested
+12-26 18:37:47.111   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.container.FileApkService in 222650ms for start-requested
+12-26 18:37:47.111   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.measurement.service.MeasurementBrokerService in 232650ms for connection
+12-26 18:37:47.111   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.icing.service.IndexService in 242650ms for connection
+12-26 18:37:47.111   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.ads.identifier.service.AdvertisingIdNotificationService in 252650ms for start-requested
+12-26 18:37:47.111   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.sharing.SharingTileService in 262650ms for connection
+12-26 18:37:47.112   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 272650ms for connection
+12-26 18:37:47.112   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.gass.GassService in 282650ms for connection
+12-26 18:37:47.112   522   575 I ActivityManager: Killing 1734:com.google.android.apps.youtube.music/u0a156 (adj 905): change com.google.android.gms
+12-26 18:37:47.244  3255  3255 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-26 18:37:47.251   196   196 I tombstoned: received crash request for pid 398
+12-26 18:37:47.251  3255  3255 I crash_dump64: performing dump of process 398 (target tid = 398)
+12-26 18:37:47.386   401   401 I libc    : Requested dump for pid 401 (surfaceflinger)
+12-26 18:37:47.418  3275  3275 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-26 18:37:47.419   196   196 I tombstoned: received crash request for pid 401
+12-26 18:37:47.419  3275  3275 I crash_dump64: performing dump of process 401 (target tid = 401)
+12-26 18:37:47.478   431   431 I libc    : Requested dump for pid 431 (drmserver)
+12-26 18:37:47.563  3300  3300 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-26 18:37:47.563   196   196 I tombstoned: received crash request for pid 431
+12-26 18:37:47.563  3300  3300 I crash_dump64: performing dump of process 431 (target tid = 431)
+12-26 18:37:47.594   463   463 I libc    : Requested dump for pid 463 (binder:463_2)
+12-26 18:37:47.739  1749  2247 I cr_CronetLibraryLoader: Cronet version: 102.0.4973.2, arch: x86_64
+12-26 18:37:47.934  3339  3339 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-26 18:37:47.934   196   196 I tombstoned: received crash request for pid 463
+12-26 18:37:47.934  3339  3339 I crash_dump64: performing dump of process 463 (target tid = 463)
+12-26 18:37:47.944   196   196 I tombstoned: received crash request for pid 468
+12-26 18:37:48.053   470   470 I libc    : Requested dump for pid 470 (mediametrics)
+12-26 18:37:48.277   522   551 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.PackageInstallerService$Lifecycle
+12-26 18:37:48.277   522   551 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-26 18:37:48.349  3397  3397 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-26 18:37:48.349   196   196 I tombstoned: received crash request for pid 470
+12-26 18:37:48.350  3397  3397 I crash_dump64: performing dump of process 470 (target tid = 470)
+12-26 18:37:48.368   472   472 I libc    : Requested dump for pid 472 (mediaserver)
+12-26 18:37:48.564  2666  2958 I cr_VariationsUtils: Downloading new seed
+12-26 18:37:48.587  3450  3450 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-26 18:37:48.590   196   196 I tombstoned: received crash request for pid 472
+12-26 18:37:48.594  3450  3450 I crash_dump64: performing dump of process 472 (target tid = 472)
+12-26 18:37:48.687  2666  2958 I cr_VariationsSeedFetch: Fetched first run seed in 123 ms
+12-26 18:37:49.147   196   196 I tombstoned: received crash request for pid 480
+12-26 18:37:49.174  2976  3245 I org.webrtc.Logging: CrashStartupListener: Checking conference crashes for 0 account(s).
+12-26 18:37:49.211  1149  1149 I libc    : Requested dump for pid 1149 (droid.bluetooth)
+12-26 18:37:49.241  3504  3504 I crash_dump64: obtaining output fd from tombstoned, type: kDebuggerdNativeBacktrace
+12-26 18:37:49.243   196   196 I tombstoned: received crash request for pid 1149
+12-26 18:37:49.244  3504  3504 I crash_dump64: performing dump of process 1149 (target tid = 1149)
+12-26 18:37:49.667   196   196 I tombstoned: received crash request for pid 1675
+12-26 18:37:50.259   522   542 I ActivityManager: Killing 1091:com.google.android.apps.nexuslauncher/u0a169 (adj 0): user request after error
+12-26 18:37:50.349   522  2588 W ActivityManager: Scheduling restart of crashed service com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener in 1000ms for connection
+12-26 18:37:50.349   522  2588 W ActivityManager: Scheduling restart of crashed service com.google.android.apps.nexuslauncher/com.android.quickstep.TouchInteractionService in 11000ms for connection
+12-26 18:37:51.326   522   575 I ActivityManager: Killing 3610:com.android.intentresolver/u0a92 (adj 0): change com.android.intentresolver
+12-26 18:37:52.066   522   575 I ActivityManager: Killing 2976:com.google.android.gm/u0a141 (adj 0): change com.google.android.gm
+12-26 18:37:52.067   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gm/com.android.email.job.UpgradeJob$UpgradeJobService in 1000ms for connection
+12-26 18:37:52.067   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gm/com.android.email.job.BootCompletedJob$BootCompletedJobService in 11000ms for connection
+12-26 18:37:52.067   522   575 W ActivityManager: Scheduling restart of crashed service com.google.android.gm/com.android.email.job.MigrateDaJob$MigrateDaJobService in 20999ms for connection
+12-26 18:37:52.324   522   575 I ActivityManager: Killing 3683:com.android.nfc/1027 (adj 905): change com.android.nfc
+12-26 18:37:52.518  3570  3570 I ContentCaptureHelper: Setting logging level to DEBUG
+12-26 18:37:52.842  1566  1644 I Environment: Environment.isPackageInstalled():237 com.bitstrips.imoji is not installed
+12-26 18:37:53.370   522  3769 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.pm.PackageInstallerService$Lifecycle
+12-26 18:37:53.370   522  3769 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-26 18:37:54.112  1749  1749 I ContentCaptureHelper: Setting logging level to DEBUG
+12-26 18:37:54.216  3892  3892 D nativeloader: Configuring clns-shared-6 for other apk /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk. target_sdk_version=34, uses_libraries=, library_path=/system/priv-app/GooglePackageInstaller/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.packageinstaller:/system/priv-app/GooglePackageInstaller:/system/lib64:/system_ext/lib64
+12-26 18:37:55.376  3928  4071 I org.webrtc.Logging: CrashStartupListener: Checking conference crashes for 0 account(s).
+12-26 18:37:56.102   522   575 I ActivityManager: Killing 4000:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-26 18:37:57.494  1076  1088 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-26 18:37:57.562  1076  1088 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-26 18:37:57.582  1076  1088 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-26 18:37:57.592  1076  1088 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: Exception in upload method
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:17)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.cd.g.a.f.e(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 18:37:57.719  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: Exception in upload method
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.p(PG:11)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.dx.e(PG:2)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.cv.run(PG:8)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.dz.run(PG:1)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.i.k.run(PG:2)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.i.p.run(PG:4)
+12-26 18:37:57.754  1749  2310 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 18:37:58.337  1076  1088 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-26 18:37:58.419  1076  1088 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-26 18:37:59.019  1076  1088 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-26 18:38:12.101   522   575 D PackageInstallerSession: Marking session 1846058956 as applied
+12-26 18:38:13.019  4466  4466 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-26 18:38:13.036  4466  4466 I cr_LibraryLoader: Successfully loaded native library
+12-26 18:38:13.037  4466  4466 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-26 18:38:13.038  4466  4496 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.victortandil.revelado/app_webview/variations_seed_new"
+12-26 18:38:13.038  4466  4496 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.victortandil.revelado/app_webview/variations_seed"
+12-26 18:38:13.041  4466  4496 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+12-26 18:38:13.046  4466  4466 W cr_PlatformSer-Internal: GMS is installed but not enabled
+12-26 18:38:13.078   522   552 I ActivityManager: Start proc 4498:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.victortandil.revelado/org.chromium.content.app.SandboxedProcessService0:0}
+12-26 18:38:13.106  4498  4498 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-26 18:38:13.107  4498  4498 I cr_ChildProcessService: Creating new ChildProcessService pid=4498
+12-26 18:38:13.136   522   552 I ActivityManager: Start proc 4530:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-26 18:38:13.262  4530  4530 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_apk
+12-26 18:38:13.264  4466  4516 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-26 18:38:13.270  4466  4516 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-26 18:38:13.277  4498  4521 I cr_LibraryLoader: Successfully loaded native library
+12-26 18:38:13.277  4498  4521 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms.
+12-26 18:38:13.287  4530  4530 I cr_LibraryLoader: Successfully loaded native library
+12-26 18:38:13.373  2666  3012 I cr_VariationsUtils: Throttling seed download job
+12-26 18:38:13.373  2666  3012 I cr_VariationsUtils: Writing new seed to app's data directory
+12-26 18:38:13.504  4530  4568 W cr_AWNetworkFetcherTask: IOException during downloadToFile.
+12-26 18:38:13.504  4530  4568 W cr_AWNetworkFetcherTask: java.io.IOException: Cleartext HTTP traffic to edgedl.me.gvt1.com not permitted
+12-26 18:38:13.504  4530  4568 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+12-26 18:38:13.504  4530  4568 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+12-26 18:38:13.504  4530  4568 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-26 18:38:13.504  4530  4568 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-26 18:38:13.504  4530  4568 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: Exception in upload method
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: com.google.android.apps.gsa.shared.r.d: Error code: 262182
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.ab.bk.d(PG:5)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.ar.d(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.bo.b(PG:5)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.e.a(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.libraries.gsa.c.a.a.run(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bu.cancel(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:17)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.bk.b.h.run(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.bf.execute(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.i(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:12)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.j.a(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.aj.a(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.m(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.c.a(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.l(PG:3)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.common.util.concurrent.d.cancel(PG:8)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.c(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.r.a(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.e(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.c.c(PG:3)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:5)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.cd.g.a.f.e(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 18:38:13.943  1749  2319 E cr_CronetUrlRequestContext: 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-26 18:38:29.963  4807  4807 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 18:38:29.977  4807  4807 I AndroidRuntime: Using default boot image
+12-26 18:38:29.977  4807  4807 I AndroidRuntime: Leaving lock profiling enabled
+12-26 18:38:30.190  4807  4807 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 18:38:30.259  4807  4807 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-26 18:38:30.259  4807  4807 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-26 18:38:30.261  4807  4807 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-26 18:38:30.262  4807  4807 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 18:38:32.001  4807  4807 D AndroidRuntime: Shutting down VM
+12-26 18:38:38.875   522   551 I ActivityManager: Killing 4466:com.victortandil.revelado/u0a192 (adj 0): stop com.victortandil.revelado due to installPackageLI
+12-26 18:38:38.884  4498  4498 I cr_ChildProcessService: Destroying ChildProcessService pid=4498
+12-26 18:38:38.884  4498  4498 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-26 18:38:38.886   522   551 I ActivityManager: Killing 4498:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i0 (adj 0): isolated not needed
+12-26 18:38:40.410   522   575 D PackageInstallerSession: Marking session 2081274679 as applied
+12-26 18:38:40.413   522   594 W BroadcastLoopers: Found previously unknown looper Thread[PackageInstaller,5,main]
+12-26 18:38:41.067  4922  4922 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-26 18:38:41.070  4922  4922 I AndroidRuntime: Using default boot image
+12-26 18:38:41.070  4922  4922 I AndroidRuntime: Leaving lock profiling enabled
+12-26 18:38:41.119  4922  4922 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-26 18:38:41.142  4922  4922 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-26 18:38:41.142  4922  4922 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-26 18:38:41.142  4922  4922 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-26 18:38:41.143  4922  4922 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-26 18:38:42.186  4922  4922 D AndroidRuntime: Shutting down VM

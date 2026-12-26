@@ -1,0 +1,5 @@
+antes versionName=0.0.1
+aviso Hay una versión nueva: 1.35.1
+Se descarga e instala desde acá (32.3 MB)
+Actualizar
+después versionName=1.35.1

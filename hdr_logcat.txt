@@ -1,0 +1,1527 @@
+612  4660 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-26 18:35:35.481  4675  4675 I cr_LibraryLoader: Successfully loaded native library
+12-26 18:35:35.518  3286  3434 I cr_VariationsUtils: Throttling seed download job
+12-26 18:35:35.518  3286  3434 I cr_VariationsUtils: Writing new seed to app's data directory
+12-26 18:35:36.200  4675  4706 W cr_AWNetworkFetcherTask: IOException during downloadToFile.
+12-26 18:35:36.200  4675  4706 W cr_AWNetworkFetcherTask: java.io.IOException: Cleartext HTTP traffic to edgedl.me.gvt1.com not permitted
+12-26 18:35:36.200  4675  4706 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+12-26 18:35:36.200  4675  4706 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+12-26 18:35:36.200  4675  4706 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-26 18:35:36.200  4675  4706 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-26 18:35:36.200  4675  4706 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-26 18:35:41.977  4612  4612 I Revelado: WARNING video: se convierte video HDR de 10 bits @https://appassets.androidplatform.net/js/log.js:7
+12-26 18:35:42.126  4612  4612 I Revelado: convertir achicando 640x360
+12-26 18:35:42.954   196   196 I tombstoned: received crash request for pid 350
+--------- beginning of crash
+12-26 18:35:43.107   350  4797 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-26 18:35:43.107   350  4797 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+12-26 18:35:43.107   350  4797 F DEBUG   : Revision: '0'
+12-26 18:35:43.107   350  4797 F DEBUG   : ABI: 'x86_64'
+12-26 18:35:43.107   350  4797 F DEBUG   : Timestamp: 2026-12-26 18:35:42.956852551+0000
+12-26 18:35:43.107   350  4797 F DEBUG   : Process uptime: 79s
+12-26 18:35:43.107   350  4797 F DEBUG   : Cmdline: /vendor/bin/hw/android.hardware.media.c2@1.0-service-goldfish
+12-26 18:35:43.107   350  4797 F DEBUG   : pid: 350, tid: 4797, name: sh.hevc.decoder  >>> /vendor/bin/hw/android.hardware.media.c2@1.0-service-goldfish <<<
+12-26 18:35:43.107   350  4797 F DEBUG   : uid: 1013
+12-26 18:35:43.107   350  4797 F DEBUG   : signal 0 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr --------
+12-26 18:35:43.107   350  4797 F DEBUG   : Cause: null pointer dereference
+12-26 18:35:43.107   350  4797 F DEBUG   :     rax 0000000000000016  rbx 0000710fe3077938  rcx 0000000000000000  rdx 0000000000000002
+12-26 18:35:43.107   350  4797 F DEBUG   :     r8  e6a0000000010001  r9  00007fff321370a0  r10 000000000000a6c8  r11 0000000000000202
+12-26 18:35:43.107   350  4797 F DEBUG   :     r12 0000000000000000  r13 0000710fe13e1aa0  r14 0000711126751ae8  r15 00007111c6751248
+12-26 18:35:43.107   350  4797 F DEBUG   :     rdi 0000000000000000  rsi 00000000000000c0
+12-26 18:35:43.107   350  4797 F DEBUG   :     rbp 0000000000000000  rsp 0000710fe13e1800  rip 000071127dc84594
+12-26 18:35:43.107   350  4797 F DEBUG   : 11 total frames
+12-26 18:35:43.107   350  4797 F DEBUG   : backtrace:
+12-26 18:35:43.107   350  4797 F DEBUG   :       #00 pc 0000000000058594  /vendor/lib64/libcodec2_vndk.so (C2Block2D::handle() const+4) (BuildId: 63977ef83c8875ce12cf2ebb0ac580d4)
+12-26 18:35:43.107   350  4797 F DEBUG   :       #01 pc 00000000000261d1  /vendor/lib64/libcodec2_goldfish_common.so (getClientUsage(std::__1::shared_ptr<C2BlockPool> const&) (.cfi)+81) (BuildId: e771c370572c9b01341addfa796814e6)
+12-26 18:35:43.107   350  4797 F DEBUG   :       #02 pc 0000000000028535  /vendor/lib64/libcodec2_goldfish_hevcdec.so (android::C2GoldfishHevcDec::process(std::__1::unique_ptr<C2Work, std::__1::default_delete<C2Work> > const&, std::__1::shared_ptr<C2BlockPool> const&)+757) (BuildId: 378fa3d23eab1daca0d0476146b78f3d)
+12-26 18:35:43.107   350  4797 F DEBUG   :       #03 pc 000000000000fba8  /vendor/lib64/libcodec2_goldfish_common.so (android::SimpleC2Component::processQueue()+2888) (BuildId: e771c370572c9b01341addfa796814e6)
+12-26 18:35:43.107   350  4797 F DEBUG   :       #04 pc 000000000000ebc4  /vendor/lib64/libcodec2_goldfish_common.so (android::SimpleC2Component::WorkHandler::onMessageReceived(android::sp<android::AMessage> const&)+180) (BuildId: e771c370572c9b01341addfa796814e6)
+12-26 18:35:43.107   350  4797 F DEBUG   :       #05 pc 00000000000188cd  /apex/com.android.vndk.v34/lib64/libstagefright_foundation.so (android::AHandler::deliverMessage(android::sp<android::AMessage> const&)+109) (BuildId: 8549e4639a5f4230904927b6768a38d4)
+12-26 18:35:43.107   350  4797 F DEBUG   :       #06 pc 000000000001cba9  /apex/com.android.vndk.v34/lib64/libstagefright_foundation.so (android::AMessage::deliver()+105) (BuildId: 8549e4639a5f4230904927b6768a38d4)
+12-26 18:35:43.107   350  4797 F DEBUG   :       #07 pc 0000000000019532  /apex/com.android.vndk.v34/lib64/libstagefright_foundation.so (android::ALooper::loop()+690) (BuildId: 8549e4639a5f4230904927b6768a38d4)
+12-26 18:35:43.107   350  4797 F DEBUG   :       #08 pc 00000000000105b2  /apex/com.android.vndk.v34/lib64/libutils.so (android::Thread::_threadLoop(void*)+210) (BuildId: 507fbd4774e51fbcc417742ea65624f4)
+12-26 18:35:43.107   350  4797 F DEBUG   :       #09 pc 00000000000cd06a  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: fa337969c798946280caa45e2d71a2e7)
+12-26 18:35:43.107   350  4797 F DEBUG   :       #10 pc 0000000000062d88  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+56) (BuildId: fa337969c798946280caa45e2d71a2e7)
+12-26 18:35:43.287  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(1): syscall read redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(2): syscall write redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(3): syscall exit redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(4): syscall rt_sigreturn redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(5): nonexistent syscall 'sigreturn'
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(6): syscall exit_group redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(9): syscall futex redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(11): syscall getpid redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(12): syscall gettid redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(15): syscall openat redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(16): syscall dup redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(17): syscall close redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(18): syscall lseek redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(20): syscall faccessat redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(29): syscall prctl redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(30): syscall madvise redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(31): syscall mprotect redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(32): syscall munmap redefined here
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(33): nonexistent syscall 'getuid32'
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(34): nonexistent syscall 'fstat64'
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(35): nonexistent syscall 'mmap2'
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(36): nonexistent syscall 'geteuid32'
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(37): nonexistent syscall 'getgid32'
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(38): nonexistent syscall 'getegid32'
+12-26 18:35:43.288  4804  4804 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4804]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(39): nonexistent syscall 'getgroups32'
+12-26 18:35:43.413  4612  4612 E Revelado: convertir video, modo 0
+12-26 18:35:43.413  4612  4612 E Revelado: androidx.media3.transformer.ExportException: Video frame processing error
+12-26 18:35:43.413  4612  4612 E Revelado: 	at androidx.media3.transformer.VideoSampleExporter$VideoGraphWrapper.onError(VideoSampleExporter.java:541)
+12-26 18:35:43.413  4612  4612 E Revelado: 	at androidx.media3.effect.SingleInputVideoGraph$1.lambda$onError$2$androidx-media3-effect-SingleInputVideoGraph$1(SingleInputVideoGraph.java:136)
+12-26 18:35:43.413  4612  4612 E Revelado: 	at androidx.media3.effect.SingleInputVideoGraph$1$$ExternalSyntheticLambda3.run(D8$$SyntheticClass:0)
+12-26 18:35:43.413  4612  4612 E Revelado: 	at com.google.common.util.concurrent.DirectExecutor.execute(DirectExecutor.java:31)
+12-26 18:35:43.413  4612  4612 E Revelado: 	at androidx.media3.effect.SingleInputVideoGraph$1.onError(SingleInputVideoGraph.java:136)
+12-26 18:35:43.413  4612  4612 E Revelado: 	at androidx.media3.effect.DefaultVideoFrameProcessor$Factory$$ExternalSyntheticLambda0.onError(D8$$SyntheticClass:0)
+12-26 18:35:43.413  4612  4612 E Revelado: 	at androidx.media3.effect.VideoFrameProcessingTaskExecutor.handleException(VideoFrameProcessingTaskExecutor.java:306)
+12-26 18:35:43.413  4612  4612 E Revelado: 	at androidx.media3.effect.VideoFrameProcessingTaskExecutor.lambda$wrapTaskAndSubmitToExecutorService$3$androidx-media3-effect-VideoFrameProcessingTaskExecutor(VideoFrameProcessingTaskExecutor.java:292)
+12-26 18:35:43.413  4612  4612 E Revelado: 	at androidx.media3.effect.VideoFrameProcessingTaskExecutor$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-26 18:35:43.413  4612  4612 E Revelado: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-26 18:35:43.413  4612  4612 E Revelado: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-26 18:35:43.413  4612  4612 E Revelado: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 18:35:43.413  4612  4612 E Revelado: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 18:35:43.413  4612  4612 E Revelado: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 18:35:43.413  4612  4612 E Revelado: Caused by: androidx.media3.common.VideoFrameProcessingException: androidx.media3.common.util.GlUtil$GlException: ERROR: 0:35: 'GL_EXT_YUV_target' : extension is not supported
+12-26 18:35:43.413  4612  4612 E Revelado: ERROR: 0:37: 'uTexSampler' : syntax error 
+12-26 18:35:43.413  4612  4612 E Revelado: , source: 
+12-26 18:35:43.413  4612  4612 E Revelado: #version 300 es
+12-26 18:35:43.413  4612  4612 E Revelado: // Copyright 2022 The Android Open Source Project
+12-26 18:35:43.413  4612  4612 E Revelado: //
+12-26 18:35:43.413  4612  4612 E Revelado: // Licensed under the Apache License, Version 2.0 (the "License");
+12-26 18:35:43.413  4612  4612 E Revelado: // you may not use this file except in compliance with the License.
+12-26 18:35:43.413  4612  4612 E Revelado: // You may obtain a copy of the License at
+12-26 18:35:43.413  4612  4612 E Revelado: //
+12-26 18:35:43.413  4612  4612 E Revelado: //      http://www.apache.org/licenses/LICENSE-2.0
+12-26 18:35:43.413  4612  4612 E Revelado: //
+12-26 18:35:43.413  4612  4612 E Revelado: // Unless required by applicable law or agreed to in writing, software
+12-26 18:35:43.413  4612  4612 E Revelado: // distributed under the License is distributed on an "AS IS" BASIS,
+12-26 18:35:43.413  4612  4612 E Revelado: // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+12-26 18:35:43.413  4612  4612 E Revelado: // See the License for the specific language governing permissions and
+12-26 18:35:43.413  4612  4612 E Revelado: // limitations under the License.
+12-26 18:35:43.413  4612  4612 E Revelado: 
+12-26 18:35:43.413  4612  4612 E Revelado: // ES 3 fragment shader that:
+12-26 18:35:43.413  4612  4612 E Revelado: // 1. Samples electrical (HLG or PQ) BT.2020 YUV from an external texture with
+12-26 18:35:43.413  4612  4612 E Revelado: //    uTexSampler, where the sampler uses the EXT_YUV_target extension specified
+12-26 18:35:43.413  4612  4612 E Revelado: //    at
+12-26 18:35:43.413  4612  4612 E Revelado: //    https://www.khronos.org/registry/OpenGL/extensions/EXT/EXT_YUV_target.txt,
+12-26 18:35:43.413  4612  4612 E Revelado: // 2. Applies a YUV to RGB conversion using the specified color transform
+12-26 18:35:43.413  4612  4612 E Revelado: //    uYuvToRgbColorTransform, yielding electrical (HLG or PQ) BT.2020 RGB,
+12-26 18:35:43.413  4612  4612 E Revelado: // 3. Applies an EOTF based on uInputColorTransfer, yielding optical linear
+12-26 18:35:43.413  4612  4612 E Revelado: //    BT.2020 RGB.
+12-26 18:35:43.413  4612  4612 E Revelado: // 4. Optionally applies a BT2020 to BT709 OOTF, if OpenGL tone-mapping is
+12-26 18:35:43.413  4612  4612 E Revelado: //    requested via uApplyHdrToSdrToneMapping.
+12-26 18:35:43.413  4612  4612 E Revelado: // 5. Applies a 4x4 RGB color matrix to change the pixel colors.
+12-26 18:35:43.413  4612  4612 E Revelado: // 6. Outputs as requested by uOutputColorTransfer. Use COLOR_TRANSFER_LINEAR
+12-26 18:35:43.413  4612  4612 E Revelado: //    for outputting to intermediate shaders, or COLOR_TRANSFER_ST2084 /
+12-26 18:35:43.413  4612  4612 E Revelado: //    COLOR_TRANSFER_HLG to output electrical colors via an OETF (e.g. to an
+12-26 18:35:43.413  4612  4612 E Revelado: //    encoder).
+12-26 18:35:43.413  4612  4612 E Revelado: // The output will be red or blue if an error has occurred.
+12-26 18:35:43.413  4612  4612 E Revelado: 
+12-26 18:35:43.413  4612  4612 E Revelado: #extension GL_OES_EGL_image_external : require
+12-26 18:35:43.413  4612  4612 E Revelado: #extension GL_EXT_YUV_target : require
+12-26 18:35:43.413  4612  4612 E Revelado: precision mediump float;
+12-26 18:35:43.413  4612  4612 E Revelado: uniform __samplerExternal2DY2YEXT uTexSampler;
+12-26 18:35:43.413  4612  4612 E Revelado: uniform mat3 uYuvToRgbColorTransform;
+12-26 18:35:43.413  4612  4612 E Revelado: uniform mat4 uRgbMatrix;
+12-26 18:35:43.413  4612  4612 E Revelado: // C.java#ColorTransfer value.
+12-26 18:35:43.413  4612  4612 E Revelado: // Only COLOR_TRANSFER_ST2084 and COLOR_TRANSFER_HLG are allowed.
+12-26 18:35:43.413  4612  4612 E Revelado: uniform int uInputColorTransfer;
+12-26 18:35:43.413  4612  4612 E Revelado: uniform int uApplyHdrToSdrToneMapping;
+12-26 18:35:43.413  4612  4612 E Revelado: // C.java#ColorTransfer value.
+12-26 18:35:43.413  4612  4612 E Revelado: // Only COLOR_TRANSFER_LINEAR, COLOR_TRANSFER_GAMMA_2_2, COLOR_TRANSFER_ST2084,
+12-26 18:35:43.413  4612  4612 E Revelado: // and COLOR_TRANSFER_HLG are allowed.
+12-26 18:35:43.413  4612  4612 E Revelado: uniform int uOutputColorTransfer;
+12-26 18:35:43.413  4612  4612 E Revelado: in vec2 vTexSamplingCoord;
+12-26 18:35:43.413  4612  4612 E Revelado: out vec4 outColor;
+12-26 18:35:43.414  4612  4612 E Revelado: // LINT.IfChange(color_transfer)
+12-26 18:35:43.414  4612  4612 E Revelado: const int COLOR_TRANSFER_LINEAR = 1;
+12-26 18:35:43.414  4612  4612 E Revelado: const int COLOR_TRANSFER_GAMMA_2_2 = 10;
+12-26 18:35:43.414  4612  4612 E Revelado: const int COLOR_TRANSFER_ST2084 = 6;
+12-26 18:35:43.414  4612  4612 E Revelado: const int COLOR_TRANSFER_HLG = 7;
+12-26 18:35:43.414  4612  4612 E Revelado: 
+12-26 18:35:43.414  4612  4612 E Revelado: // Matrix values based on computeXYZMatrix(BT2020Primaries, BT2020WhitePoint)
+12-26 18:35:43.414  4612  4612 E Revelado: // https://cs.android.com/android/platform/superproject/+/master:frameworks/base/libs/hwui/utils/HostColorSpace.cpp;l=200-232;drc=86bd214059cd6150304888a285941bf74af5b687
+12-26 18:35:43.414  4612  4612 E Revelado: const mat3 RGB_BT2020_TO_XYZ =
+12-26 18:35:43.414  4612  4612 E Revelado:     mat3(0.63695805f, 0.26270021f, 0.00000000f, 0.14461690f, 0.67799807f,
+12-26 18:35:43.414  4612  4612 E Revelado:          0.02807269f, 0.16888098f, 0.05930172f, 1.06098506f);
+12-26 18:35:43.414  4612  4612 E Revelado: // Matrix values based on computeXYZMatrix(BT709Primaries, BT709WhitePoint)
+12-26 18:35:43.414  4612  4612 E Revelado: const mat3 XYZ_TO_RGB_BT709 =
+12-26 18:35:43.414  4612  4612 E Revelado:     mat3(3.24096994f, -0.96924364f, 0.05563008f, -1.53738318f, 1.87596750f,
+12-26 18:35:43.414  4612  4612 E Revelado:          -0.20397696f, -0.49861076f, 0.04155506f, 1.05697151f);
+12-26 18:35:43.414  4612  4612 E Revelado: 
+12-26 18:35:43.414  4612  4612 E Revelado: // Output colors for an obviously visible error.
+12-26 18:35:43.414  4612  4612 E Revelado: const vec3 ERROR_COLOR_RED = vec3(1.0, 0.0, 0.0);
+12-26 18:35:43.414  4612  4612 E Revelado: const vec3 ERROR_COLOR_GREEN = vec3(0.0, 1.0, 0.0);
+12-26 18:35:43.414  4612  4612 E Revelado: const vec3 ERROR_COLOR_BLUE = vec3(0.0, 0.0, 1.0);
+12-26 18:35:43.414  4612  4612 E Revelado: 
+12-26 18:35:43.414  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG EOTF for one channel.
+12-26 18:35:43.414  4612  4612 E Revelado: highp float hlgEotfSingleChannel(highp float hlgChannel) {
+12-26 18:35:43.414  4612  4612 E Revelado:   // Specification:
+12-26 18:35:43.414  4612  4612 E Revelado:   // https://www.khronos.org/registry/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_HLG
+12-26 18:35:43.414  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:43.414  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=265-279;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:43.414  4612  4612 E Revelado:   const highp float a = 0.17883277;
+12-26 18:35:43.414  4612  4612 E Revelado:   const highp float b = 0.28466892;
+12-26 18:35:43.414  4612  4612 E Revelado:   const highp float c = 0.55991073;
+12-26 18:35:43.414  4612  4612 E Revelado:   return hlgChannel <= 0.5 ? hlgChannel * hlgChannel / 3.0
+12-26 18:35:43.414  4612  4612 E Revelado:                            : (b + exp((hlgChannel - c) / a)) / 12.0;
+12-26 18:35:43.414  4612  4612 E Revelado: }
+12-26 18:35:43.414  4612  4612 E Revelado: 
+12-26 18:35:43.414  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG EOTF.
+12-26 18:35:43.414  4612  4612 E Revelado: highp vec3 hlgEotf(highp vec3 hlgColor) {
+12-26 18:35:43.414  4612  4612 E Revelado:   return vec3(hlgEotfSingleChannel(hlgColor.r),
+12-26 18:35:43.414  4612  4612 E Revelado:               hlgEotfSingleChannel(hlgColor.g),
+12-26 18:35:43.414  4612  4612 E Revelado:               hlgEotfSingleChannel(hlgColor.b));
+12-26 18:35:43.414  4612  4612 E Revelado: }
+12-26 18:35:43.414  4612  4612 E Revelado: 
+12-26 18:35:43.414  4612  4612 E Revelado: // BT.2100 / BT.2020 PQ EOTF.
+12-26 18:35:43.414  4612  4612 E Revelado: highp vec3 pqEotf(highp vec3 pqColor) {
+12-26 18:35:43.414  4612  4612 E Revelado:   // Specification:
+12-26 18:35:43.414  4612  4612 E Revelado:   // https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_PQ
+12-26 18:35:43.414  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:43.414  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=250-263;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:43.414  4612  4612 E Revelado:   const highp float m1 = (2610.0 / 16384.0);
+12-26 18:35:43.414  4612  4612 E Revelado:   const highp float m2 = (2523.0 / 4096.0) * 128.0;
+12-26 18:35:43.414  4612  4612 E Revelado:   const highp float c1 = (3424.0 / 4096.0);
+12-26 18:35:43.414  4612  4612 E Revelado:   const highp float c2 = (2413.0 / 4096.0) * 32.0;
+12-26 18:35:43.414  4612  4612 E Revelado:   const highp float c3 = (2392.0 / 4096.0) * 32.0;
+12-26 18:35:43.414  4612  4612 E Revelado: 
+12-26 18:35:43.414  4612  4612 E Revelado:   highp vec3 temp = pow(clamp(pqColor, 0.0, 1.0), 1.0 / vec3(m2));
+12-26 18:35:43.414  4612  4612 E Revelado:   temp = max(temp - c1, 0.0) / (c2 - c3 * temp);
+12-26 18:35:43.414  4612  4612 E Revelado:   return pow(temp, 1.0 / vec3(m1));
+12-26 18:35:43.414  4612  4612 E Revelado: }
+12-26 18:35:43.414  4612  4612 E Revelado: 
+12-26 18:35:43.414  4612  4612 E Revelado: // Applies the appropriate EOTF to convert nonlinear electrical values to linear
+12-26 18:35:43.414  4612  4612 E Revelado: // optical values. Input and output are both normalized to [0, 1].
+12-26 18:35:43.414  4612  4612 E Revelado: highp vec3 applyEotf(highp vec3 electricalColor) {
+12-26 18:35:43.414  4612  4612 E Revelado:   if (uInputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:43.414  4612  4612 E Revelado:     return pqEotf(electricalColor);
+12-26 18:35:43.414  4612  4612 E Revelado:   } else if (uInputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:43.414  4612  4612 E Revelado:     return hlgEotf(electricalColor);
+12-26 18:35:43.414  4612  4612 E Revelado:   } else {
+12-26 18:35:43.414  4612  4612 E Revelado:     return ERROR_COLOR_RED;
+12-26 18:35:43.414  4612  4612 E Revelado:   }
+12-26 18:35:43.414  4612  4612 E Revelado: }
+12-26 18:35:43.414  4612  4612 E Revelado: 
+12-26 18:35:43.414  4612  4612 E Revelado: // Apply the HLG BT2020 to BT709 OOTF.
+12-26 18:35:43.414  4612  4612 E Revelado: highp vec3 applyHlgBt2020ToBt709Ootf(highp vec3 linearRgbBt2020) {
+12-26 18:35:43.414  4612  4612 E Revelado:   // Reference ("HLG Reference OOTF" section):
+12-26 18:35:43.414  4612  4612 E Revelado:   // https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.2100-2-201807-I!!PDF-E.pdf
+12-26 18:35:43.414  4612  4612 E Revelado:   // hlgGamma is 1.2 + 0.42 * log10(nominalPeakLuminance/1000);
+12-26 18:35:43.414  4612  4612 E Revelado:   // nominalPeakLuminance was selected to use a 500 as a typical value, used
+12-26 18:35:43.414  4612  4612 E Revelado:   // in
+12-26 18:35:43.414  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/tonemap/tonemap.cpp;drc=7a577450e536aa1e99f229a0cb3d3531c82e8a8d;l=62,
+12-26 18:35:43.414  4612  4612 E Revelado:   // b/199162498#comment35, and
+12-26 18:35:43.414  4612  4612 E Revelado:   // https://www.microsoft.com/applied-sciences/uploads/projects/investigation-of-hdr-vs-tone-mapped-sdr/investigation-of-hdr-vs-tone-mapped-sdr.pdf.
+12-26 18:35:43.414  4612  4612 E Revelado:   const float hlgGamma = 1.0735674018211279;
+12-26 18:35:43.414  4612  4612 E Revelado: 
+12-26 18:35:43.414  4612  4612 E Revelado:   vec3 linearXyz = RGB_BT2020_TO_XYZ * linearRgbBt2020;
+12-26 18:35:43.416  4612  4612 E Revelado:   linearXyz = linearXyz * pow(linearXyz[1], hlgGamma - 1.0);
+12-26 18:35:43.416  4612  4612 E Revelado:   vec3 linearRgbBt709 = clamp((XYZ_TO_RGB_BT709 * linearXyz), 0.0, 1.0);
+12-26 18:35:43.416  4612  4612 E Revelado:   return linearRgbBt709;
+12-26 18:35:43.416  4612  4612 E Revelado: }
+12-26 18:35:43.416  4612  4612 E Revelado: 
+12-26 18:35:43.416  4612  4612 E Revelado: // Apply the PQ BT2020 to BT709 OOTF.
+12-26 18:35:43.416  4612  4612 E Revelado: highp vec3 applyPqBt2020ToBt709Ootf(highp vec3 linearRgbBt2020) {
+12-26 18:35:43.416  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:43.416  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/main/+/main:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=343-397;drc=1b988a4ee33de9cab9740ddc1ee70b1734c8e622
+12-26 18:35:43.416  4612  4612 E Revelado:   // Constants x0 and y0 from the reference implementation are set to 0 in this
+12-26 18:35:43.416  4612  4612 E Revelado:   // implementation.
+12-26 18:35:43.416  4612  4612 E Revelado:   const float pqMaxLuminance = 10000.0;
+12-26 18:35:43.416  4612  4612 E Revelado:   const float sdrMaxLuminance = 500.0;
+12-26 18:35:43.416  4612  4612 E Revelado: 
+12-26 18:35:43.416  4612  4612 E Revelado:   // Default value mastering luminance based on experimentation, and as a common
+12-26 18:35:43.416  4612  4612 E Revelado:   // industry value.
+12-26 18:35:43.416  4612  4612 E Revelado:   // Also happens to match Netflix's minimum HDR mastering guidelines:
+12-26 18:35:43.416  4612  4612 E Revelado:   // https://partnerhelp.netflixstudios.com/hc/en-us/articles/360000599948-Dolby-Vision-HDR-Mastering-Guidelines
+12-26 18:35:43.416  4612  4612 E Revelado:   //
+12-26 18:35:43.416  4612  4612 E Revelado:   // TODO: b/314971953 - Use max_display_mastering_luminance from
+12-26 18:35:43.416  4612  4612 E Revelado:   //  ColorInfo.hdrStaticInfo in the bitstream instead.
+12-26 18:35:43.416  4612  4612 E Revelado:   const float maxMasteringLuminance = 1000.0;
+12-26 18:35:43.416  4612  4612 E Revelado: 
+12-26 18:35:43.416  4612  4612 E Revelado:   const float maxInputLuminance = maxMasteringLuminance;
+12-26 18:35:43.416  4612  4612 E Revelado:   const float maxOutputLuminance = sdrMaxLuminance;
+12-26 18:35:43.416  4612  4612 E Revelado: 
+12-26 18:35:43.416  4612  4612 E Revelado:   linearRgbBt2020 = linearRgbBt2020 * pqMaxLuminance;  // Scale luminance.
+12-26 18:35:43.416  4612  4612 E Revelado:   float nits = linearRgbBt2020.y;
+12-26 18:35:43.416  4612  4612 E Revelado: 
+12-26 18:35:43.416  4612  4612 E Revelado:   nits = clamp(nits, 0.0, maxInputLuminance);
+12-26 18:35:43.416  4612  4612 E Revelado: 
+12-26 18:35:43.416  4612  4612 E Revelado:   // Two control points.
+12-26 18:35:43.416  4612  4612 E Revelado:   float x1 = maxOutputLuminance * 0.75;
+12-26 18:35:43.416  4612  4612 E Revelado:   float y1 = x1;
+12-26 18:35:43.416  4612  4612 E Revelado:   float x2 = x1 + (maxInputLuminance - x1) / 2.0;
+12-26 18:35:43.416  4612  4612 E Revelado:   float y2 = y1 + (maxOutputLuminance - y1) * 0.75;
+12-26 18:35:43.416  4612  4612 E Revelado: 
+12-26 18:35:43.416  4612  4612 E Revelado:   // Horizontal distances between the last three control points.
+12-26 18:35:43.416  4612  4612 E Revelado:   float h12 = x2 - x1;
+12-26 18:35:43.416  4612  4612 E Revelado:   float h23 = maxInputLuminance - x2;
+12-26 18:35:43.416  4612  4612 E Revelado:   // Tangents at the last three control points.
+12-26 18:35:43.416  4612  4612 E Revelado:   float m1 = (y2 - y1) / h12;
+12-26 18:35:43.416  4612  4612 E Revelado:   float m3 = (maxOutputLuminance - y2) / h23;
+12-26 18:35:43.416  4612  4612 E Revelado:   float m2 = (m1 + m3) / 2.0;
+12-26 18:35:43.416  4612  4612 E Revelado: 
+12-26 18:35:43.416  4612  4612 E Revelado:   if (nits < x1) {
+12-26 18:35:43.416  4612  4612 E Revelado:     // Scale [0, x1] to [0, y1] linearly.
+12-26 18:35:43.416  4612  4612 E Revelado:     float slope = y1 / x1;
+12-26 18:35:43.416  4612  4612 E Revelado:     nits = nits * slope;
+12-26 18:35:43.416  4612  4612 E Revelado:   } else if (nits < x2) {
+12-26 18:35:43.416  4612  4612 E Revelado:     // Scale [x1, x2] to [y1, y2] using Hermite interpolation.
+12-26 18:35:43.416  4612  4612 E Revelado:     float t = (nits - x1) / h12;
+12-26 18:35:43.416  4612  4612 E Revelado:     nits = (y1 * (1.0 + 2.0 * t) + h12 * m1 * t) * (1.0 - t) * (1.0 - t) +
+12-26 18:35:43.416  4612  4612 E Revelado:            (y2 * (3.0 - 2.0 * t) + h12 * m2 * (t - 1.0)) * t * t;
+12-26 18:35:43.416  4612  4612 E Revelado:   } else {
+12-26 18:35:43.416  4612  4612 E Revelado:     // Scale [x2, maxInputLuminance] to [y2, maxOutputLuminance] using
+12-26 18:35:43.416  4612  4612 E Revelado:     // Hermite interpolation.
+12-26 18:35:43.416  4612  4612 E Revelado:     float t = (nits - x2) / h23;
+12-26 18:35:43.416  4612  4612 E Revelado:     nits =
+12-26 18:35:43.416  4612  4612 E Revelado:         (y2 * (1.0 + 2.0 * t) + h23 * m2 * t) * (1.0 - t) * (1.0 - t) +
+12-26 18:35:43.416  4612  4612 E Revelado:         (maxOutputLuminance * (3.0 - 2.0 * t) + h23 * m3 * (t - 1.0)) * t * t;
+12-26 18:35:43.416  4612  4612 E Revelado:   }
+12-26 18:35:43.416  4612  4612 E Revelado: 
+12-26 18:35:43.416  4612  4612 E Revelado:   // linearRgbBt2020.y is greater than 0 and is thus non-zero.
+12-26 18:35:43.416  4612  4612 E Revelado:   linearRgbBt2020 = linearRgbBt2020 * (nits / linearRgbBt2020.y);
+12-26 18:35:43.416  4612  4612 E Revelado:   linearRgbBt2020 = linearRgbBt2020 / sdrMaxLuminance;  // Normalize luminance.
+12-26 18:35:43.416  4612  4612 E Revelado:   vec3 linearRgbBt709 = XYZ_TO_RGB_BT709 * RGB_BT2020_TO_XYZ * linearRgbBt2020;
+12-26 18:35:43.416  4612  4612 E Revelado:   return linearRgbBt709;
+12-26 18:35:43.416  4612  4612 E Revelado: }
+12-26 18:35:43.416  4612  4612 E Revelado: 
+12-26 18:35:43.416  4612  4612 E Revelado: highp vec3 applyBt2020ToBt709Ootf(highp vec3 linearRgbBt2020) {
+12-26 18:35:43.416  4612  4612 E Revelado:   if (uInputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:43.416  4612  4612 E Revelado:     return applyPqBt2020ToBt709Ootf(linearRgbBt2020);
+12-26 18:35:43.416  4612  4612 E Revelado:   } else if (uInputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:43.416  4612  4612 E Revelado:     return applyHlgBt2020ToBt709Ootf(linearRgbBt2020);
+12-26 18:35:43.416  4612  4612 E Revelado:   } else {
+12-26 18:35:43.416  4612  4612 E Revelado:     return ERROR_COLOR_GREEN;
+12-26 18:35:43.416  4612  4612 E Revelado:   }
+12-26 18:35:43.416  4612  4612 E Revelado: }
+12-26 18:35:43.416  4612  4612 E Revelado: 
+12-26 18:35:43.416  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG OETF for one channel.
+12-26 18:35:43.416  4612  4612 E Revelado: highp float hlgOetfSingleChannel(highp float linearChannel) {
+12-26 18:35:43.416  4612  4612 E Revelado:   // Specification:
+12-26 18:35:43.416  4612  4612 E Revelado:   // https://www.khronos.org/registry/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_HLG
+12-26 18:35:43.416  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:43.416  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=529-543;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:43.416  4612  4612 E Revelado:   const highp float a = 0.17883277;
+12-26 18:35:43.416  4612  4612 E Revelado:   const highp float b = 0.28466892;
+12-26 18:35:43.416  4612  4612 E Revelado:   const highp float c = 0.55991073;
+12-26 18:35:43.416  4612  4612 E Revelado: 
+12-26 18:35:43.416  4612  4612 E Revelado:   return linearChannel <= 1.0 / 12.0 ? sqrt(3.0 * linearChannel)
+12-26 18:35:43.416  4612  4612 E Revelado:                                      : a * log(12.0 * linearChannel - b) + c;
+12-26 18:35:43.416  4612  4612 E Revelado: }
+12-26 18:35:43.416  4612  4612 E Revelado: 
+12-26 18:35:43.416  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG OETF.
+12-26 18:35:43.416  4612  4612 E Revelado: highp vec3 hlgOetf(highp vec3 linearColor) {
+12-26 18:35:43.416  4612  4612 E Revelado:   return vec3(hlgOetfSingleChannel(linearColor.r),
+12-26 18:35:43.417  4612  4612 E Revelado:               hlgOetfSingleChannel(linearColor.g),
+12-26 18:35:43.417  4612  4612 E Revelado:               hlgOetfSingleChannel(linearColor.b));
+12-26 18:35:43.417  4612  4612 E Revelado: }
+12-26 18:35:43.417  4612  4612 E Revelado: 
+12-26 18:35:43.417  4612  4612 E Revelado: // BT.2100 / BT.2020, PQ / ST2084 OETF.
+12-26 18:35:43.417  4612  4612 E Revelado: highp vec3 pqOetf(highp vec3 linearColor) {
+12-26 18:35:43.417  4612  4612 E Revelado:   // Specification:
+12-26 18:35:43.417  4612  4612 E Revelado:   // https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_PQ
+12-26 18:35:43.417  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:43.417  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=514-527;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:43.417  4612  4612 E Revelado:   const highp float m1 = (2610.0 / 16384.0);
+12-26 18:35:43.417  4612  4612 E Revelado:   const highp float m2 = (2523.0 / 4096.0) * 128.0;
+12-26 18:35:43.417  4612  4612 E Revelado:   const highp float c1 = (3424.0 / 4096.0);
+12-26 18:35:43.417  4612  4612 E Revelado:   const highp float c2 = (2413.0 / 4096.0) * 32.0;
+12-26 18:35:43.417  4612  4612 E Revelado:   const highp float c3 = (2392.0 / 4096.0) * 32.0;
+12-26 18:35:43.417  4612  4612 E Revelado: 
+12-26 18:35:43.417  4612  4612 E Revelado:   highp vec3 temp = pow(linearColor, vec3(m1));
+12-26 18:35:43.417  4612  4612 E Revelado:   temp = (c1 + c2 * temp) / (1.0 + c3 * temp);
+12-26 18:35:43.417  4612  4612 E Revelado:   return pow(temp, vec3(m2));
+12-26 18:35:43.417  4612  4612 E Revelado: }
+12-26 18:35:43.417  4612  4612 E Revelado: 
+12-26 18:35:43.417  4612  4612 E Revelado: // BT.709 gamma 2.2 OETF for one channel.
+12-26 18:35:43.417  4612  4612 E Revelado: float gamma22OetfSingleChannel(highp float linearChannel) {
+12-26 18:35:43.417  4612  4612 E Revelado:   // Reference:
+12-26 18:35:43.417  4612  4612 E Revelado:   // https://developer.android.com/reference/android/hardware/DataSpace#TRANSFER_GAMMA2_2
+12-26 18:35:43.417  4612  4612 E Revelado:   return pow(linearChannel, (1.0 / 2.2));
+12-26 18:35:43.417  4612  4612 E Revelado: }
+12-26 18:35:43.417  4612  4612 E Revelado: 
+12-26 18:35:43.417  4612  4612 E Revelado: // BT.709 gamma 2.2 OETF.
+12-26 18:35:43.417  4612  4612 E Revelado: vec3 gamma22Oetf(highp vec3 linearColor) {
+12-26 18:35:43.417  4612  4612 E Revelado:   return vec3(gamma22OetfSingleChannel(linearColor.r),
+12-26 18:35:43.417  4612  4612 E Revelado:               gamma22OetfSingleChannel(linearColor.g),
+12-26 18:35:43.417  4612  4612 E Revelado:               gamma22OetfSingleChannel(linearColor.b));
+12-26 18:35:43.417  4612  4612 E Revelado: }
+12-26 18:35:43.417  4612  4612 E Revelado: 
+12-26 18:35:43.417  4612  4612 E Revelado: // Applies the appropriate OETF to convert linear optical signals to nonlinear
+12-26 18:35:43.417  4612  4612 E Revelado: // electrical signals. Input and output are both normalized to [0, 1].
+12-26 18:35:43.417  4612  4612 E Revelado: highp vec3 applyOetf(highp vec3 linearColor) {
+12-26 18:35:43.417  4612  4612 E Revelado:   if (uOutputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:43.417  4612  4612 E Revelado:     return pqOetf(linearColor);
+12-26 18:35:43.417  4612  4612 E Revelado:   } else if (uOutputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:43.417  4612  4612 E Revelado:     return hlgOetf(linearColor);
+12-26 18:35:43.417  4612  4612 E Revelado:   } else if (uOutputColorTransfer == COLOR_TRANSFER_GAMMA_2_2) {
+12-26 18:35:43.417  4612  4612 E Revelado:     return gamma22Oetf(linearColor);
+12-26 18:35:43.417  4612  4612 E Revelado:   } else if (uOutputColorTransfer == COLOR_TRANSFER_LINEAR) {
+12-26 18:35:43.417  4612  4612 E Revelado:     return linearColor;
+12-26 18:35:43.417  4612  4612 E Revelado:   } else {
+12-26 18:35:43.417  4612  4612 E Revelado:     return ERROR_COLOR_BLUE;
+12-26 18:35:43.417  4612  4612 E Revelado:   }
+12-26 18:35:43.417  4612  4612 E Revelado: }
+12-26 18:35:43.417  4612  4612 E Revelado: 
+12-26 18:35:43.417  4612  4612 E Revelado: vec3 yuvToRgb(vec3 yuv) {
+12-26 18:35:43.417  4612  4612 E Revelado:   const vec3 yuvOffset = vec3(0.0625, 0.5, 0.5);
+12-26 18:35:43.417  4612  4612 E Revelado:   return clamp(uYuvToRgbColorTransform * (yuv - yuvOffset), 0.0, 1.0);
+12-26 18:35:43.417  4612  4612 E Revelado: }
+12-26 18:35:43.417  4612  4612 E Revelado: 
+12-26 18:35:43.417  4612  4612 E Revelado: vec3 scaleHdrLuminance(vec3 inputColor) {
+12-26 18:35:43.417  4612  4612 E Revelado:   const float PQ_MAX_LUMINANCE = 10000.0;
+12-26 18:35:43.417  4612  4612 E Revelado:   const float HLG_MAX_LUMINANCE = 1000.0;
+12-26 18:35:43.417  4612  4612 E Revelado:   if (uInputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:43.417  4612  4612 E Revelado:     return inputColor * PQ_MAX_LUMINANCE / HLG_MAX_LUMINANCE;
+12-26 18:35:43.417  4612  4612 E Revelado:   } else if (uInputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:43.417  4612  4612 E Revelado:     return inputColor;
+12-26 18:35:43.417  4612  4612 E Revelado:   } else {
+12-26 18:35:43.417  4612  4612 E Revelado:     return ERROR_COLOR_BLUE;
+12-26 18:35:43.417  4612  4612 E Revelado:   }
+12-26 18:35:43.417  4612  4612 E Revelado: }
+12-26 18:35:43.417  4612  4612 E Revelado: 
+12-26 18:35:43.417  4612  4612 E Revelado: void main() {
+12-26 18:35:43.417  4612  4612 E Revelado:   vec3 srcYuv = texture(uTexSampler, vTexSamplingCoord).xyz;
+12-26 18:35:43.417  4612  4612 E Revelado:   vec3 opticalColorBt2020 = applyEotf(yuvToRgb(srcYuv));
+12-26 18:35:43.417  4612  4612 E Revelado:   vec4 opticalColor =
+12-26 18:35:43.417  4612  4612 E Revelado:       (uApplyHdrToSdrToneMapping == 1)
+12-26 18:35:43.417  4612  4612 E Revelado:           ? vec4(applyBt2020ToBt709Ootf(opticalColorBt2020), 1.0)
+12-26 18:35:43.417  4612  4612 E Revelado:           : vec4(scaleHdrLuminance(opticalColorBt2020), 1.0);
+12-26 18:35:43.417  4612  4612 E Revelado:   vec4 transformedColors = uRgbMatrix * opticalColor;
+12-26 18:35:43.417  4612  4612 E Revelado:   outColor = vec4(applyOetf(transformedColors.rgb), 1.0);
+12-26 18:35:43.417  4612  4612 E Revelado: }
+12-26 18:35:43.417  4612  4612 E Revelado: 
+12-26 18:35:43.417  4612  4612 E Revelado: 	at androidx.media3.effect.DefaultShaderProgram.createGlProgram(DefaultShaderProgram.java:486)
+12-26 18:35:43.417  4612  4612 E Revelado: 	at androidx.media3.effect.DefaultShaderProgram.createWithExternalSampler(DefaultShaderProgram.java:305)
+12-26 18:35:43.417  4612  4612 E Revelado: 	at androidx.media3.effect.InputSwitcher.createSamplingShaderProgram(InputSwitcher.java:116)
+12-26 18:35:43.417  4612  4612 E Revelado: 	at androidx.media3.effect.InputSwitcher.switchToInput(InputSwitcher.java:166)
+12-26 18:35:43.417  4612  4612 E Revelado: 	at androidx.media3.effect.DefaultVideoFrameProcessor.configureEffects(DefaultVideoFrameProcessor.java:1026)
+12-26 18:35:43.417  4612  4612 E Revelado: 	at androidx.media3.effect.DefaultVideoFrameProcessor.lambda$registerInputStream$3$androidx-media3-effect-DefaultVideoFrameProcessor(DefaultVideoFrameProcessor.java:662)
+12-26 18:35:43.417  4612  4612 E Revelado: 	at androidx.media3.effect.DefaultVideoFrameProcessor$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-26 18:35:43.417  4612  4612 E Revelado: 	at androidx.media3.effect.VideoFrameProcessingTaskExecutor.lambda$wrapTaskAndSubmitToExecutorService$3$androidx-media3-effect-VideoFrameProcessingTaskExecutor(VideoFrameProcessingTaskExecutor.java:290)
+12-26 18:35:43.417  4612  4612 E Revelado: 	... 6 more
+12-26 18:35:43.418  4612  4612 E Revelado: Caused by: androidx.media3.common.util.GlUtil$GlException: ERROR: 0:35: 'GL_EXT_YUV_target' : extension is not supported
+12-26 18:35:43.418  4612  4612 E Revelado: ERROR: 0:37: 'uTexSampler' : syntax error 
+12-26 18:35:43.418  4612  4612 E Revelado: , source: 
+12-26 18:35:43.418  4612  4612 E Revelado: #version 300 es
+12-26 18:35:43.418  4612  4612 E Revelado: // Copyright 2022 The Android Open Source Project
+12-26 18:35:43.418  4612  4612 E Revelado: //
+12-26 18:35:43.418  4612  4612 E Revelado: // Licensed under the Apache License, Version 2.0 (the "License");
+12-26 18:35:43.418  4612  4612 E Revelado: // you may not use this file except in compliance with the License.
+12-26 18:35:43.418  4612  4612 E Revelado: // You may obtain a copy of the License at
+12-26 18:35:43.418  4612  4612 E Revelado: //
+12-26 18:35:43.418  4612  4612 E Revelado: //      http://www.apache.org/licenses/LICENSE-2.0
+12-26 18:35:43.418  4612  4612 E Revelado: //
+12-26 18:35:43.418  4612  4612 E Revelado: // Unless required by applicable law or agreed to in writing, software
+12-26 18:35:43.418  4612  4612 E Revelado: // distributed under the License is distributed on an "AS IS" BASIS,
+12-26 18:35:43.418  4612  4612 E Revelado: // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+12-26 18:35:43.418  4612  4612 E Revelado: // See the License for the specific language governing permissions and
+12-26 18:35:43.418  4612  4612 E Revelado: // limitations under the License.
+12-26 18:35:43.418  4612  4612 E Revelado: 
+12-26 18:35:43.418  4612  4612 E Revelado: // ES 3 fragment shader that:
+12-26 18:35:43.418  4612  4612 E Revelado: // 1. Samples electrical (HLG or PQ) BT.2020 YUV from an external texture with
+12-26 18:35:43.418  4612  4612 E Revelado: //    uTexSampler, where the sampler uses the EXT_YUV_target extension specified
+12-26 18:35:43.418  4612  4612 E Revelado: //    at
+12-26 18:35:43.418  4612  4612 E Revelado: //    https://www.khronos.org/registry/OpenGL/extensions/EXT/EXT_YUV_target.txt,
+12-26 18:35:43.418  4612  4612 E Revelado: // 2. Applies a YUV to RGB conversion using the specified color transform
+12-26 18:35:43.418  4612  4612 E Revelado: //    uYuvToRgbColorTransform, yielding electrical (HLG or PQ) BT.2020 RGB,
+12-26 18:35:43.418  4612  4612 E Revelado: // 3. Applies an EOTF based on uInputColorTransfer, yielding optical linear
+12-26 18:35:43.418  4612  4612 E Revelado: //    BT.2020 RGB.
+12-26 18:35:43.418  4612  4612 E Revelado: // 4. Optionally applies a BT2020 to BT709 OOTF, if OpenGL tone-mapping is
+12-26 18:35:43.418  4612  4612 E Revelado: //    requested via uApplyHdrToSdrToneMapping.
+12-26 18:35:43.418  4612  4612 E Revelado: // 5. Applies a 4x4 RGB color matrix to change the pixel colors.
+12-26 18:35:43.418  4612  4612 E Revelado: // 6. Outputs as requested by uOutputColorTransfer. Use COLOR_TRANSFER_LINEAR
+12-26 18:35:43.418  4612  4612 E Revelado: //    for outputting to intermediate shaders, or COLOR_TRANSFER_ST2084 /
+12-26 18:35:43.418  4612  4612 E Revelado: //    COLOR_TRANSFER_HLG to output electrical colors via an OETF (e.g. to an
+12-26 18:35:43.418  4612  4612 E Revelado: //    encoder).
+12-26 18:35:43.418  4612  4612 E Revelado: // The output will be red or blue if an error has occurred.
+12-26 18:35:43.418  4612  4612 E Revelado: 
+12-26 18:35:43.418  4612  4612 E Revelado: #extension GL_OES_EGL_image_external : require
+12-26 18:35:43.418  4612  4612 E Revelado: #extension GL_EXT_YUV_target : require
+12-26 18:35:43.418  4612  4612 E Revelado: precision mediump float;
+12-26 18:35:43.418  4612  4612 E Revelado: uniform __samplerExternal2DY2YEXT uTexSampler;
+12-26 18:35:43.418  4612  4612 E Revelado: uniform mat3 uYuvToRgbColorTransform;
+12-26 18:35:43.418  4612  4612 E Revelado: uniform mat4 uRgbMatrix;
+12-26 18:35:43.418  4612  4612 E Revelado: // C.java#ColorTransfer value.
+12-26 18:35:43.418  4612  4612 E Revelado: // Only COLOR_TRANSFER_ST2084 and COLOR_TRANSFER_HLG are allowed.
+12-26 18:35:43.418  4612  4612 E Revelado: uniform int uInputColorTransfer;
+12-26 18:35:43.418  4612  4612 E Revelado: uniform int uApplyHdrToSdrToneMapping;
+12-26 18:35:43.418  4612  4612 E Revelado: // C.java#ColorTransfer value.
+12-26 18:35:43.418  4612  4612 E Revelado: // Only COLOR_TRANSFER_LINEAR, COLOR_TRANSFER_GAMMA_2_2, COLOR_TRANSFER_ST2084,
+12-26 18:35:43.418  4612  4612 E Revelado: // and COLOR_TRANSFER_HLG are allowed.
+12-26 18:35:43.418  4612  4612 E Revelado: uniform int uOutputColorTransfer;
+12-26 18:35:43.418  4612  4612 E Revelado: in vec2 vTexSamplingCoord;
+12-26 18:35:43.418  4612  4612 E Revelado: out vec4 outColor;
+12-26 18:35:43.418  4612  4612 E Revelado: 
+12-26 18:35:43.418  4612  4612 E Revelado: // LINT.IfChange(color_transfer)
+12-26 18:35:43.418  4612  4612 E Revelado: const int COLOR_TRANSFER_LINEAR = 1;
+12-26 18:35:43.418  4612  4612 E Revelado: const int COLOR_TRANSFER_GAMMA_2_2 = 10;
+12-26 18:35:43.418  4612  4612 E Revelado: const int COLOR_TRANSFER_ST2084 = 6;
+12-26 18:35:43.418  4612  4612 E Revelado: const int COLOR_TRANSFER_HLG = 7;
+12-26 18:35:43.418  4612  4612 E Revelado: 
+12-26 18:35:43.418  4612  4612 E Revelado: // Matrix values based on computeXYZMatrix(BT2020Primaries, BT2020WhitePoint)
+12-26 18:35:43.418  4612  4612 E Revelado: // https://cs.android.com/android/platform/superproject/+/master:frameworks/base/libs/hwui/utils/HostColorSpace.cpp;l=200-232;drc=86bd214059cd6150304888a285941bf74af5b687
+12-26 18:35:43.418  4612  4612 E Revelado: const mat3 RGB_BT2020_TO_XYZ =
+12-26 18:35:43.418  4612  4612 E Revelado:     mat3(0.63695805f, 0.26270021f, 0.00000000f, 0.14461690f, 0.67799807f,
+12-26 18:35:43.418  4612  4612 E Revelado:          0.02807269f, 0.16888098f, 0.05930172f, 1.06098506f);
+12-26 18:35:43.418  4612  4612 E Revelado: // Matrix values based on computeXYZMatrix(BT709Primaries, BT709WhitePoint)
+12-26 18:35:43.418  4612  4612 E Revelado: const mat3 XYZ_TO_RGB_BT709 =
+12-26 18:35:43.418  4612  4612 E Revelado:     mat3(3.24096994f, -0.96924364f, 0.05563008f, -1.53738318f, 1.87596750f,
+12-26 18:35:43.418  4612  4612 E Revelado:          -0.20397696f, -0.49861076f, 0.04155506f, 1.05697151f);
+12-26 18:35:43.418  4612  4612 E Revelado: 
+12-26 18:35:43.418  4612  4612 E Revelado: // Output colors for an obviously visible error.
+12-26 18:35:43.418  4612  4612 E Revelado: const vec3 ERROR_COLOR_RED = vec3(1.0, 0.0, 0.0);
+12-26 18:35:43.418  4612  4612 E Revelado: const vec3 ERROR_COLOR_GREEN = vec3(0.0, 1.0, 0.0);
+12-26 18:35:43.418  4612  4612 E Revelado: const vec3 ERROR_COLOR_BLUE = vec3(0.0, 0.0, 1.0);
+12-26 18:35:43.418  4612  4612 E Revelado: 
+12-26 18:35:43.418  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG EOTF for one channel.
+12-26 18:35:43.418  4612  4612 E Revelado: highp float hlgEotfSingleChannel(highp float hlgChannel) {
+12-26 18:35:43.418  4612  4612 E Revelado:   // Specification:
+12-26 18:35:43.418  4612  4612 E Revelado:   // https://www.khronos.org/registry/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_HLG
+12-26 18:35:43.418  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:43.418  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=265-279;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:43.418  4612  4612 E Revelado:   const highp float a = 0.17883277;
+12-26 18:35:43.418  4612  4612 E Revelado:   const highp float b = 0.28466892;
+12-26 18:35:43.419  4612  4612 E Revelado:   const highp float c = 0.55991073;
+12-26 18:35:43.419  4612  4612 E Revelado:   return hlgChannel <= 0.5 ? hlgChannel * hlgChannel / 3.0
+12-26 18:35:43.419  4612  4612 E Revelado:                            : (b + exp((hlgChannel - c) / a)) / 12.0;
+12-26 18:35:43.419  4612  4612 E Revelado: }
+12-26 18:35:43.419  4612  4612 E Revelado: 
+12-26 18:35:43.419  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG EOTF.
+12-26 18:35:43.419  4612  4612 E Revelado: highp vec3 hlgEotf(highp vec3 hlgColor) {
+12-26 18:35:43.419  4612  4612 E Revelado:   return vec3(hlgEotfSingleChannel(hlgColor.r),
+12-26 18:35:43.419  4612  4612 E Revelado:               hlgEotfSingleChannel(hlgColor.g),
+12-26 18:35:43.419  4612  4612 E Revelado:               hlgEotfSingleChannel(hlgColor.b));
+12-26 18:35:43.419  4612  4612 E Revelado: }
+12-26 18:35:43.419  4612  4612 E Revelado: 
+12-26 18:35:43.419  4612  4612 E Revelado: // BT.2100 / BT.2020 PQ EOTF.
+12-26 18:35:43.419  4612  4612 E Revelado: highp vec3 pqEotf(highp vec3 pqColor) {
+12-26 18:35:43.419  4612  4612 E Revelado:   // Specification:
+12-26 18:35:43.419  4612  4612 E Revelado:   // https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_PQ
+12-26 18:35:43.419  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:43.419  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=250-263;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:43.419  4612  4612 E Revelado:   const highp float m1 = (2610.0 / 16384.0);
+12-26 18:35:43.419  4612  4612 E Revelado:   const highp float m2 = (2523.0 / 4096.0) * 128.0;
+12-26 18:35:43.419  4612  4612 E Revelado:   const highp float c1 = (3424.0 / 4096.0);
+12-26 18:35:43.419  4612  4612 E Revelado:   const highp float c2 = (2413.0 / 4096.0) * 32.0;
+12-26 18:35:43.419  4612  4612 E Revelado:   const highp float c3 = (2392.0 / 4096.0) * 32.0;
+12-26 18:35:43.419  4612  4612 E Revelado: 
+12-26 18:35:43.419  4612  4612 E Revelado:   highp vec3 temp = pow(clamp(pqColor, 0.0, 1.0), 1.0 / vec3(m2));
+12-26 18:35:43.419  4612  4612 E Revelado:   temp = max(temp - c1, 0.0) / (c2 - c3 * temp);
+12-26 18:35:43.419  4612  4612 E Revelado:   return pow(temp, 1.0 / vec3(m1));
+12-26 18:35:43.419  4612  4612 E Revelado: }
+12-26 18:35:43.419  4612  4612 E Revelado: 
+12-26 18:35:43.419  4612  4612 E Revelado: // Applies the appropriate EOTF to convert nonlinear electrical values to linear
+12-26 18:35:43.419  4612  4612 E Revelado: // optical values. Input and output are both normalized to [0, 1].
+12-26 18:35:43.419  4612  4612 E Revelado: highp vec3 applyEotf(highp vec3 electricalColor) {
+12-26 18:35:43.419  4612  4612 E Revelado:   if (uInputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:43.419  4612  4612 E Revelado:     return pqEotf(electricalColor);
+12-26 18:35:43.419  4612  4612 E Revelado:   } else if (uInputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:43.419  4612  4612 E Revelado:     return hlgEotf(electricalColor);
+12-26 18:35:43.419  4612  4612 E Revelado:   } else {
+12-26 18:35:43.419  4612  4612 E Revelado:     return ERROR_COLOR_RED;
+12-26 18:35:43.419  4612  4612 E Revelado:   }
+12-26 18:35:43.419  4612  4612 E Revelado: }
+12-26 18:35:43.419  4612  4612 E Revelado: 
+12-26 18:35:43.419  4612  4612 E Revelado: // Apply the HLG BT2020 to BT709 OOTF.
+12-26 18:35:43.419  4612  4612 E Revelado: highp vec3 applyHlgBt2020ToBt709Ootf(highp vec3 linearRgbBt2020) {
+12-26 18:35:43.419  4612  4612 E Revelado:   // Reference ("HLG Reference OOTF" section):
+12-26 18:35:43.419  4612  4612 E Revelado:   // https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.2100-2-201807-I!!PDF-E.pdf
+12-26 18:35:43.419  4612  4612 E Revelado:   // hlgGamma is 1.2 + 0.42 * log10(nominalPeakLuminance/1000);
+12-26 18:35:43.419  4612  4612 E Revelado:   // nominalPeakLuminance was selected to use a 500 as a typical value, used
+12-26 18:35:43.419  4612  4612 E Revelado:   // in
+12-26 18:35:43.419  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/tonemap/tonemap.cpp;drc=7a577450e536aa1e99f229a0cb3d3531c82e8a8d;l=62,
+12-26 18:35:43.419  4612  4612 E Revelado:   // b/199162498#comment35, and
+12-26 18:35:43.419  4612  4612 E Revelado:   // https://www.microsoft.com/applied-sciences/uploads/projects/investigation-of-hdr-vs-tone-mapped-sdr/investigation-of-hdr-vs-tone-mapped-sdr.pdf.
+12-26 18:35:43.419  4612  4612 E Revelado:   const float hlgGamma = 1.0735674018211279;
+12-26 18:35:43.419  4612  4612 E Revelado: 
+12-26 18:35:43.419  4612  4612 E Revelado:   vec3 linearXyz = RGB_BT2020_TO_XYZ * linearRgbBt2020;
+12-26 18:35:43.419  4612  4612 E Revelado:   linearXyz = linearXyz * pow(linearXyz[1], hlgGamma - 1.0);
+12-26 18:35:43.419  4612  4612 E Revelado:   vec3 linearRgbBt709 = clamp((XYZ_TO_RGB_BT709 * linearXyz), 0.0, 1.0);
+12-26 18:35:43.419  4612  4612 E Revelado:   return linearRgbBt709;
+12-26 18:35:43.419  4612  4612 E Revelado: }
+12-26 18:35:43.419  4612  4612 E Revelado: 
+12-26 18:35:43.419  4612  4612 E Revelado: // Apply the PQ BT2020 to BT709 OOTF.
+12-26 18:35:43.419  4612  4612 E Revelado: highp vec3 applyPqBt2020ToBt709Ootf(highp vec3 linearRgbBt2020) {
+12-26 18:35:43.419  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:43.419  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/main/+/main:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=343-397;drc=1b988a4ee33de9cab9740ddc1ee70b1734c8e622
+12-26 18:35:43.419  4612  4612 E Revelado:   // Constants x0 and y0 from the reference implementation are set to 0 in this
+12-26 18:35:43.419  4612  4612 E Revelado:   // implementation.
+12-26 18:35:43.419  4612  4612 E Revelado:   const float pqMaxLuminance = 10000.0;
+12-26 18:35:43.419  4612  4612 E Revelado:   const float sdrMaxLuminance = 500.0;
+12-26 18:35:43.419  4612  4612 E Revelado: 
+12-26 18:35:43.419  4612  4612 E Revelado:   // Default value mastering luminance based on experimentation, and as a common
+12-26 18:35:43.419  4612  4612 E Revelado:   // industry value.
+12-26 18:35:43.419  4612  4612 E Revelado:   // Also happens to match Netflix's minimum HDR mastering guidelines:
+12-26 18:35:43.419  4612  4612 E Revelado:   // https://partnerhelp.netflixstudios.com/hc/en-us/articles/360000599948-Dolby-Vision-HDR-Mastering-Guidelines
+12-26 18:35:43.419  4612  4612 E Revelado:   //
+12-26 18:35:43.419  4612  4612 E Revelado:   // TODO: b/314971953 - Use max_display_mastering_luminance from
+12-26 18:35:43.419  4612  4612 E Revelado:   //  ColorInfo.hdrStaticInfo in the bitstream instead.
+12-26 18:35:43.419  4612  4612 E Revelado:   const float maxMasteringLuminance = 1000.0;
+12-26 18:35:43.419  4612  4612 E Revelado: 
+12-26 18:35:43.419  4612  4612 E Revelado:   const float maxInputLuminance = maxMasteringLuminance;
+12-26 18:35:43.419  4612  4612 E Revelado:   const float maxOutputLuminance = sdrMaxLuminance;
+12-26 18:35:43.419  4612  4612 E Revelado: 
+12-26 18:35:43.419  4612  4612 E Revelado:   linearRgbBt2020 = linearRgbBt2020 * pqMaxLuminance;  // Scale luminance.
+12-26 18:35:43.419  4612  4612 E Revelado:   float nits = linearRgbBt2020.y;
+12-26 18:35:43.419  4612  4612 E Revelado: 
+12-26 18:35:43.419  4612  4612 E Revelado:   nits = clamp(nits, 0.0, maxInputLuminance);
+12-26 18:35:43.419  4612  4612 E Revelado: 
+12-26 18:35:43.419  4612  4612 E Revelado:   // Two control points.
+12-26 18:35:43.419  4612  4612 E Revelado:   float x1 = maxOutputLuminance * 0.75;
+12-26 18:35:43.419  4612  4612 E Revelado:   float y1 = x1;
+12-26 18:35:43.419  4612  4612 E Revelado:   float x2 = x1 + (maxInputLuminance - x1) / 2.0;
+12-26 18:35:43.419  4612  4612 E Revelado:   float y2 = y1 + (maxOutputLuminance - y1) * 0.75;
+12-26 18:35:43.422  4612  4612 E Revelado:   // Horizontal distances between the last three control points.
+12-26 18:35:43.422  4612  4612 E Revelado:   float h12 = x2 - x1;
+12-26 18:35:43.422  4612  4612 E Revelado:   float h23 = maxInputLuminance - x2;
+12-26 18:35:43.422  4612  4612 E Revelado:   // Tangents at the last three control points.
+12-26 18:35:43.422  4612  4612 E Revelado:   float m1 = (y2 - y1) / h12;
+12-26 18:35:43.422  4612  4612 E Revelado:   float m3 = (maxOutputLuminance - y2) / h23;
+12-26 18:35:43.422  4612  4612 E Revelado:   float m2 = (m1 + m3) / 2.0;
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado:   if (nits < x1) {
+12-26 18:35:43.422  4612  4612 E Revelado:     // Scale [0, x1] to [0, y1] linearly.
+12-26 18:35:43.422  4612  4612 E Revelado:     float slope = y1 / x1;
+12-26 18:35:43.422  4612  4612 E Revelado:     nits = nits * slope;
+12-26 18:35:43.422  4612  4612 E Revelado:   } else if (nits < x2) {
+12-26 18:35:43.422  4612  4612 E Revelado:     // Scale [x1, x2] to [y1, y2] using Hermite interpolation.
+12-26 18:35:43.422  4612  4612 E Revelado:     float t = (nits - x1) / h12;
+12-26 18:35:43.422  4612  4612 E Revelado:     nits = (y1 * (1.0 + 2.0 * t) + h12 * m1 * t) * (1.0 - t) * (1.0 - t) +
+12-26 18:35:43.422  4612  4612 E Revelado:            (y2 * (3.0 - 2.0 * t) + h12 * m2 * (t - 1.0)) * t * t;
+12-26 18:35:43.422  4612  4612 E Revelado:   } else {
+12-26 18:35:43.422  4612  4612 E Revelado:     // Scale [x2, maxInputLuminance] to [y2, maxOutputLuminance] using
+12-26 18:35:43.422  4612  4612 E Revelado:     // Hermite interpolation.
+12-26 18:35:43.422  4612  4612 E Revelado:     float t = (nits - x2) / h23;
+12-26 18:35:43.422  4612  4612 E Revelado:     nits =
+12-26 18:35:43.422  4612  4612 E Revelado:         (y2 * (1.0 + 2.0 * t) + h23 * m2 * t) * (1.0 - t) * (1.0 - t) +
+12-26 18:35:43.422  4612  4612 E Revelado:         (maxOutputLuminance * (3.0 - 2.0 * t) + h23 * m3 * (t - 1.0)) * t * t;
+12-26 18:35:43.422  4612  4612 E Revelado:   }
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado:   // linearRgbBt2020.y is greater than 0 and is thus non-zero.
+12-26 18:35:43.422  4612  4612 E Revelado:   linearRgbBt2020 = linearRgbBt2020 * (nits / linearRgbBt2020.y);
+12-26 18:35:43.422  4612  4612 E Revelado:   linearRgbBt2020 = linearRgbBt2020 / sdrMaxLuminance;  // Normalize luminance.
+12-26 18:35:43.422  4612  4612 E Revelado:   vec3 linearRgbBt709 = XYZ_TO_RGB_BT709 * RGB_BT2020_TO_XYZ * linearRgbBt2020;
+12-26 18:35:43.422  4612  4612 E Revelado:   return linearRgbBt709;
+12-26 18:35:43.422  4612  4612 E Revelado: }
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado: highp vec3 applyBt2020ToBt709Ootf(highp vec3 linearRgbBt2020) {
+12-26 18:35:43.422  4612  4612 E Revelado:   if (uInputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:43.422  4612  4612 E Revelado:     return applyPqBt2020ToBt709Ootf(linearRgbBt2020);
+12-26 18:35:43.422  4612  4612 E Revelado:   } else if (uInputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:43.422  4612  4612 E Revelado:     return applyHlgBt2020ToBt709Ootf(linearRgbBt2020);
+12-26 18:35:43.422  4612  4612 E Revelado:   } else {
+12-26 18:35:43.422  4612  4612 E Revelado:     return ERROR_COLOR_GREEN;
+12-26 18:35:43.422  4612  4612 E Revelado:   }
+12-26 18:35:43.422  4612  4612 E Revelado: }
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG OETF for one channel.
+12-26 18:35:43.422  4612  4612 E Revelado: highp float hlgOetfSingleChannel(highp float linearChannel) {
+12-26 18:35:43.422  4612  4612 E Revelado:   // Specification:
+12-26 18:35:43.422  4612  4612 E Revelado:   // https://www.khronos.org/registry/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_HLG
+12-26 18:35:43.422  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:43.422  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=529-543;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:43.422  4612  4612 E Revelado:   const highp float a = 0.17883277;
+12-26 18:35:43.422  4612  4612 E Revelado:   const highp float b = 0.28466892;
+12-26 18:35:43.422  4612  4612 E Revelado:   const highp float c = 0.55991073;
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado:   return linearChannel <= 1.0 / 12.0 ? sqrt(3.0 * linearChannel)
+12-26 18:35:43.422  4612  4612 E Revelado:                                      : a * log(12.0 * linearChannel - b) + c;
+12-26 18:35:43.422  4612  4612 E Revelado: }
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG OETF.
+12-26 18:35:43.422  4612  4612 E Revelado: highp vec3 hlgOetf(highp vec3 linearColor) {
+12-26 18:35:43.422  4612  4612 E Revelado:   return vec3(hlgOetfSingleChannel(linearColor.r),
+12-26 18:35:43.422  4612  4612 E Revelado:               hlgOetfSingleChannel(linearColor.g),
+12-26 18:35:43.422  4612  4612 E Revelado:               hlgOetfSingleChannel(linearColor.b));
+12-26 18:35:43.422  4612  4612 E Revelado: }
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado: // BT.2100 / BT.2020, PQ / ST2084 OETF.
+12-26 18:35:43.422  4612  4612 E Revelado: highp vec3 pqOetf(highp vec3 linearColor) {
+12-26 18:35:43.422  4612  4612 E Revelado:   // Specification:
+12-26 18:35:43.422  4612  4612 E Revelado:   // https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_PQ
+12-26 18:35:43.422  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:43.422  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=514-527;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:43.422  4612  4612 E Revelado:   const highp float m1 = (2610.0 / 16384.0);
+12-26 18:35:43.422  4612  4612 E Revelado:   const highp float m2 = (2523.0 / 4096.0) * 128.0;
+12-26 18:35:43.422  4612  4612 E Revelado:   const highp float c1 = (3424.0 / 4096.0);
+12-26 18:35:43.422  4612  4612 E Revelado:   const highp float c2 = (2413.0 / 4096.0) * 32.0;
+12-26 18:35:43.422  4612  4612 E Revelado:   const highp float c3 = (2392.0 / 4096.0) * 32.0;
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado:   highp vec3 temp = pow(linearColor, vec3(m1));
+12-26 18:35:43.422  4612  4612 E Revelado:   temp = (c1 + c2 * temp) / (1.0 + c3 * temp);
+12-26 18:35:43.422  4612  4612 E Revelado:   return pow(temp, vec3(m2));
+12-26 18:35:43.422  4612  4612 E Revelado: }
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado: // BT.709 gamma 2.2 OETF for one channel.
+12-26 18:35:43.422  4612  4612 E Revelado: float gamma22OetfSingleChannel(highp float linearChannel) {
+12-26 18:35:43.422  4612  4612 E Revelado:   // Reference:
+12-26 18:35:43.422  4612  4612 E Revelado:   // https://developer.android.com/reference/android/hardware/DataSpace#TRANSFER_GAMMA2_2
+12-26 18:35:43.422  4612  4612 E Revelado:   return pow(linearChannel, (1.0 / 2.2));
+12-26 18:35:43.422  4612  4612 E Revelado: }
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado: // BT.709 gamma 2.2 OETF.
+12-26 18:35:43.422  4612  4612 E Revelado: vec3 gamma22Oetf(highp vec3 linearColor) {
+12-26 18:35:43.422  4612  4612 E Revelado:   return vec3(gamma22OetfSingleChannel(linearColor.r),
+12-26 18:35:43.422  4612  4612 E Revelado:               gamma22OetfSingleChannel(linearColor.g),
+12-26 18:35:43.422  4612  4612 E Revelado:               gamma22OetfSingleChannel(linearColor.b));
+12-26 18:35:43.422  4612  4612 E Revelado: }
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado: // Applies the appropriate OETF to convert linear optical signals to nonlinear
+12-26 18:35:43.422  4612  4612 E Revelado: // electrical signals. Input and output are both normalized to [0, 1].
+12-26 18:35:43.422  4612  4612 E Revelado: highp vec3 applyOetf(highp vec3 linearColor) {
+12-26 18:35:43.422  4612  4612 E Revelado:   if (uOutputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:43.422  4612  4612 E Revelado:     return pqOetf(linearColor);
+12-26 18:35:43.422  4612  4612 E Revelado:   } else if (uOutputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:43.422  4612  4612 E Revelado:     return hlgOetf(linearColor);
+12-26 18:35:43.422  4612  4612 E Revelado:   } else if (uOutputColorTransfer == COLOR_TRANSFER_GAMMA_2_2) {
+12-26 18:35:43.422  4612  4612 E Revelado:     return gamma22Oetf(linearColor);
+12-26 18:35:43.422  4612  4612 E Revelado:   } else if (uOutputColorTransfer == COLOR_TRANSFER_LINEAR) {
+12-26 18:35:43.422  4612  4612 E Revelado:     return linearColor;
+12-26 18:35:43.422  4612  4612 E Revelado:   } else {
+12-26 18:35:43.422  4612  4612 E Revelado:     return ERROR_COLOR_BLUE;
+12-26 18:35:43.422  4612  4612 E Revelado:   }
+12-26 18:35:43.422  4612  4612 E Revelado: }
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado: vec3 yuvToRgb(vec3 yuv) {
+12-26 18:35:43.422  4612  4612 E Revelado:   const vec3 yuvOffset = vec3(0.0625, 0.5, 0.5);
+12-26 18:35:43.422  4612  4612 E Revelado:   return clamp(uYuvToRgbColorTransform * (yuv - yuvOffset), 0.0, 1.0);
+12-26 18:35:43.422  4612  4612 E Revelado: }
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado: vec3 scaleHdrLuminance(vec3 inputColor) {
+12-26 18:35:43.422  4612  4612 E Revelado:   const float PQ_MAX_LUMINANCE = 10000.0;
+12-26 18:35:43.422  4612  4612 E Revelado:   const float HLG_MAX_LUMINANCE = 1000.0;
+12-26 18:35:43.422  4612  4612 E Revelado:   if (uInputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:43.422  4612  4612 E Revelado:     return inputColor * PQ_MAX_LUMINANCE / HLG_MAX_LUMINANCE;
+12-26 18:35:43.422  4612  4612 E Revelado:   } else if (uInputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:43.422  4612  4612 E Revelado:     return inputColor;
+12-26 18:35:43.422  4612  4612 E Revelado:   } else {
+12-26 18:35:43.422  4612  4612 E Revelado:     return ERROR_COLOR_BLUE;
+12-26 18:35:43.422  4612  4612 E Revelado:   }
+12-26 18:35:43.422  4612  4612 E Revelado: }
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado: void main() {
+12-26 18:35:43.422  4612  4612 E Revelado:   vec3 srcYuv = texture(uTexSampler, vTexSamplingCoord).xyz;
+12-26 18:35:43.422  4612  4612 E Revelado:   vec3 opticalColorBt2020 = applyEotf(yuvToRgb(srcYuv));
+12-26 18:35:43.422  4612  4612 E Revelado:   vec4 opticalColor =
+12-26 18:35:43.422  4612  4612 E Revelado:       (uApplyHdrToSdrToneMapping == 1)
+12-26 18:35:43.422  4612  4612 E Revelado:           ? vec4(applyBt2020ToBt709Ootf(opticalColorBt2020), 1.0)
+12-26 18:35:43.422  4612  4612 E Revelado:           : vec4(scaleHdrLuminance(opticalColorBt2020), 1.0);
+12-26 18:35:43.422  4612  4612 E Revelado:   vec4 transformedColors = uRgbMatrix * opticalColor;
+12-26 18:35:43.422  4612  4612 E Revelado:   outColor = vec4(applyOetf(transformedColors.rgb), 1.0);
+12-26 18:35:43.422  4612  4612 E Revelado: }
+12-26 18:35:43.422  4612  4612 E Revelado: 
+12-26 18:35:43.422  4612  4612 E Revelado: 	at androidx.media3.common.util.GlUtil.checkGlException(GlUtil.java:1009)
+12-26 18:35:43.422  4612  4612 E Revelado: 	at androidx.media3.common.util.GlProgram.addShader(GlProgram.java:119)
+12-26 18:35:43.422  4612  4612 E Revelado: 	at androidx.media3.common.util.GlProgram.<init>(GlProgram.java:81)
+12-26 18:35:43.422  4612  4612 E Revelado: 	at androidx.media3.common.util.GlProgram.<init>(GlProgram.java:61)
+12-26 18:35:43.422  4612  4612 E Revelado: 	at androidx.media3.effect.DefaultShaderProgram.createGlProgram(DefaultShaderProgram.java:484)
+12-26 18:35:43.422  4612  4612 E Revelado: 	... 13 more
+12-26 18:35:43.735  4612  4814 W Codec2Client: "create:c2.goldfish.hevc.decoder" failed for service "android.componentStore.goldfish" due to transaction failure. (Service may have crashed.) Retrying...
+12-26 18:35:43.827   196   196 I tombstoned: received crash request for pid 4804
+12-26 18:35:43.897  4804  4817 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-26 18:35:43.897  4804  4817 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+12-26 18:35:43.897  4804  4817 F DEBUG   : Revision: '0'
+12-26 18:35:43.897  4804  4817 F DEBUG   : ABI: 'x86_64'
+12-26 18:35:43.897  4804  4817 F DEBUG   : Timestamp: 2026-12-26 18:35:43.830359852+0000
+12-26 18:35:43.897  4804  4817 F DEBUG   : Process uptime: 2s
+12-26 18:35:43.897  4804  4817 F DEBUG   : Cmdline: /vendor/bin/hw/android.hardware.media.c2@1.0-service-goldfish
+12-26 18:35:43.897  4804  4817 F DEBUG   : pid: 4804, tid: 4817, name: sh.hevc.decoder  >>> /vendor/bin/hw/android.hardware.media.c2@1.0-service-goldfish <<<
+12-26 18:35:43.897  4804  4817 F DEBUG   : uid: 1013
+12-26 18:35:43.897  4804  4817 F DEBUG   : signal 0 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr --------
+12-26 18:35:43.897  4804  4817 F DEBUG   : Cause: null pointer dereference
+12-26 18:35:43.897  4804  4817 F DEBUG   :     rax 0000000000000016  rbx 0000796b90c39938  rcx 0000000000000000  rdx 0000000000000002
+12-26 18:35:43.897  4804  4817 F DEBUG   :     r8  0c52000000010001  r9  00007ffdb7bf40a0  r10 000000000000a87c  r11 0000000000000202
+12-26 18:35:43.897  4804  4817 F DEBUG   :     r12 0000000000000000  r13 0000796b897fbaa0  r14 0000796d70f5e668  r15 0000796c20f60ae8
+12-26 18:35:43.898  4804  4817 F DEBUG   :     rdi 0000000000000000  rsi 00000000000000c0
+12-26 18:35:43.898  4804  4817 F DEBUG   :     rbp 0000000000000000  rsp 0000796b897fb800  rip 0000796e2157f594
+12-26 18:35:43.898  4804  4817 F DEBUG   : 11 total frames
+12-26 18:35:43.898  4804  4817 F DEBUG   : backtrace:
+12-26 18:35:43.898  4804  4817 F DEBUG   :       #00 pc 0000000000058594  /vendor/lib64/libcodec2_vndk.so (C2Block2D::handle() const+4) (BuildId: 63977ef83c8875ce12cf2ebb0ac580d4)
+12-26 18:35:43.898  4804  4817 F DEBUG   :       #01 pc 00000000000261d1  /vendor/lib64/libcodec2_goldfish_common.so (getClientUsage(std::__1::shared_ptr<C2BlockPool> const&) (.cfi)+81) (BuildId: e771c370572c9b01341addfa796814e6)
+12-26 18:35:43.898  4804  4817 F DEBUG   :       #02 pc 0000000000028535  /vendor/lib64/libcodec2_goldfish_hevcdec.so (android::C2GoldfishHevcDec::process(std::__1::unique_ptr<C2Work, std::__1::default_delete<C2Work> > const&, std::__1::shared_ptr<C2BlockPool> const&)+757) (BuildId: 378fa3d23eab1daca0d0476146b78f3d)
+12-26 18:35:43.898  4804  4817 F DEBUG   :       #03 pc 000000000000fba8  /vendor/lib64/libcodec2_goldfish_common.so (android::SimpleC2Component::processQueue()+2888) (BuildId: e771c370572c9b01341addfa796814e6)
+12-26 18:35:43.898  4804  4817 F DEBUG   :       #04 pc 000000000000ebc4  /vendor/lib64/libcodec2_goldfish_common.so (android::SimpleC2Component::WorkHandler::onMessageReceived(android::sp<android::AMessage> const&)+180) (BuildId: e771c370572c9b01341addfa796814e6)
+12-26 18:35:43.898  4804  4817 F DEBUG   :       #05 pc 00000000000188cd  /apex/com.android.vndk.v34/lib64/libstagefright_foundation.so (android::AHandler::deliverMessage(android::sp<android::AMessage> const&)+109) (BuildId: 8549e4639a5f4230904927b6768a38d4)
+12-26 18:35:43.898  4804  4817 F DEBUG   :       #06 pc 000000000001cba9  /apex/com.android.vndk.v34/lib64/libstagefright_foundation.so (android::AMessage::deliver()+105) (BuildId: 8549e4639a5f4230904927b6768a38d4)
+12-26 18:35:43.898  4804  4817 F DEBUG   :       #07 pc 0000000000019532  /apex/com.android.vndk.v34/lib64/libstagefright_foundation.so (android::ALooper::loop()+690) (BuildId: 8549e4639a5f4230904927b6768a38d4)
+12-26 18:35:43.898  4804  4817 F DEBUG   :       #08 pc 00000000000105b2  /apex/com.android.vndk.v34/lib64/libutils.so (android::Thread::_threadLoop(void*)+210) (BuildId: 507fbd4774e51fbcc417742ea65624f4)
+12-26 18:35:43.898  4804  4817 F DEBUG   :       #09 pc 00000000000cd06a  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: fa337969c798946280caa45e2d71a2e7)
+12-26 18:35:43.898  4804  4817 F DEBUG   :       #10 pc 0000000000062d88  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+56) (BuildId: fa337969c798946280caa45e2d71a2e7)
+12-26 18:35:44.108  4612  4612 E Revelado: convertir video, modo 1
+12-26 18:35:44.108  4612  4612 E Revelado: androidx.media3.transformer.ExportException: Video frame processing error
+12-26 18:35:44.108  4612  4612 E Revelado: 	at androidx.media3.transformer.VideoSampleExporter$VideoGraphWrapper.onError(VideoSampleExporter.java:541)
+12-26 18:35:44.108  4612  4612 E Revelado: 	at androidx.media3.effect.SingleInputVideoGraph$1.lambda$onError$2$androidx-media3-effect-SingleInputVideoGraph$1(SingleInputVideoGraph.java:136)
+12-26 18:35:44.108  4612  4612 E Revelado: 	at androidx.media3.effect.SingleInputVideoGraph$1$$ExternalSyntheticLambda3.run(D8$$SyntheticClass:0)
+12-26 18:35:44.108  4612  4612 E Revelado: 	at com.google.common.util.concurrent.DirectExecutor.execute(DirectExecutor.java:31)
+12-26 18:35:44.108  4612  4612 E Revelado: 	at androidx.media3.effect.SingleInputVideoGraph$1.onError(SingleInputVideoGraph.java:136)
+12-26 18:35:44.108  4612  4612 E Revelado: 	at androidx.media3.effect.DefaultVideoFrameProcessor$Factory$$ExternalSyntheticLambda0.onError(D8$$SyntheticClass:0)
+12-26 18:35:44.108  4612  4612 E Revelado: 	at androidx.media3.effect.VideoFrameProcessingTaskExecutor.handleException(VideoFrameProcessingTaskExecutor.java:306)
+12-26 18:35:44.108  4612  4612 E Revelado: 	at androidx.media3.effect.VideoFrameProcessingTaskExecutor.lambda$wrapTaskAndSubmitToExecutorService$3$androidx-media3-effect-VideoFrameProcessingTaskExecutor(VideoFrameProcessingTaskExecutor.java:292)
+12-26 18:35:44.108  4612  4612 E Revelado: 	at androidx.media3.effect.VideoFrameProcessingTaskExecutor$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-26 18:35:44.108  4612  4612 E Revelado: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-26 18:35:44.108  4612  4612 E Revelado: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-26 18:35:44.108  4612  4612 E Revelado: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-26 18:35:44.108  4612  4612 E Revelado: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-26 18:35:44.108  4612  4612 E Revelado: 	at java.lang.Thread.run(Thread.java:1012)
+12-26 18:35:44.108  4612  4612 E Revelado: Caused by: androidx.media3.common.VideoFrameProcessingException: androidx.media3.common.util.GlUtil$GlException: ERROR: 0:35: 'GL_EXT_YUV_target' : extension is not supported
+12-26 18:35:44.108  4612  4612 E Revelado: ERROR: 0:37: 'uTexSampler' : syntax error 
+12-26 18:35:44.108  4612  4612 E Revelado: , source: 
+12-26 18:35:44.108  4612  4612 E Revelado: #version 300 es
+12-26 18:35:44.108  4612  4612 E Revelado: // Copyright 2022 The Android Open Source Project
+12-26 18:35:44.108  4612  4612 E Revelado: //
+12-26 18:35:44.108  4612  4612 E Revelado: // Licensed under the Apache License, Version 2.0 (the "License");
+12-26 18:35:44.108  4612  4612 E Revelado: // you may not use this file except in compliance with the License.
+12-26 18:35:44.108  4612  4612 E Revelado: // You may obtain a copy of the License at
+12-26 18:35:44.108  4612  4612 E Revelado: //
+12-26 18:35:44.108  4612  4612 E Revelado: //      http://www.apache.org/licenses/LICENSE-2.0
+12-26 18:35:44.108  4612  4612 E Revelado: //
+12-26 18:35:44.108  4612  4612 E Revelado: // Unless required by applicable law or agreed to in writing, software
+12-26 18:35:44.108  4612  4612 E Revelado: // distributed under the License is distributed on an "AS IS" BASIS,
+12-26 18:35:44.108  4612  4612 E Revelado: // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+12-26 18:35:44.108  4612  4612 E Revelado: // See the License for the specific language governing permissions and
+12-26 18:35:44.108  4612  4612 E Revelado: // limitations under the License.
+12-26 18:35:44.108  4612  4612 E Revelado: 
+12-26 18:35:44.108  4612  4612 E Revelado: // ES 3 fragment shader that:
+12-26 18:35:44.108  4612  4612 E Revelado: // 1. Samples electrical (HLG or PQ) BT.2020 YUV from an external texture with
+12-26 18:35:44.108  4612  4612 E Revelado: //    uTexSampler, where the sampler uses the EXT_YUV_target extension specified
+12-26 18:35:44.108  4612  4612 E Revelado: //    at
+12-26 18:35:44.108  4612  4612 E Revelado: //    https://www.khronos.org/registry/OpenGL/extensions/EXT/EXT_YUV_target.txt,
+12-26 18:35:44.108  4612  4612 E Revelado: // 2. Applies a YUV to RGB conversion using the specified color transform
+12-26 18:35:44.108  4612  4612 E Revelado: //    uYuvToRgbColorTransform, yielding electrical (HLG or PQ) BT.2020 RGB,
+12-26 18:35:44.108  4612  4612 E Revelado: // 3. Applies an EOTF based on uInputColorTransfer, yielding optical linear
+12-26 18:35:44.108  4612  4612 E Revelado: //    BT.2020 RGB.
+12-26 18:35:44.108  4612  4612 E Revelado: // 4. Optionally applies a BT2020 to BT709 OOTF, if OpenGL tone-mapping is
+12-26 18:35:44.108  4612  4612 E Revelado: //    requested via uApplyHdrToSdrToneMapping.
+12-26 18:35:44.108  4612  4612 E Revelado: // 5. Applies a 4x4 RGB color matrix to change the pixel colors.
+12-26 18:35:44.108  4612  4612 E Revelado: // 6. Outputs as requested by uOutputColorTransfer. Use COLOR_TRANSFER_LINEAR
+12-26 18:35:44.108  4612  4612 E Revelado: //    for outputting to intermediate shaders, or COLOR_TRANSFER_ST2084 /
+12-26 18:35:44.108  4612  4612 E Revelado: //    COLOR_TRANSFER_HLG to output electrical colors via an OETF (e.g. to an
+12-26 18:35:44.108  4612  4612 E Revelado: //    encoder).
+12-26 18:35:44.108  4612  4612 E Revelado: // The output will be red or blue if an error has occurred.
+12-26 18:35:44.108  4612  4612 E Revelado: 
+12-26 18:35:44.108  4612  4612 E Revelado: #extension GL_OES_EGL_image_external : require
+12-26 18:35:44.108  4612  4612 E Revelado: #extension GL_EXT_YUV_target : require
+12-26 18:35:44.108  4612  4612 E Revelado: precision mediump float;
+12-26 18:35:44.108  4612  4612 E Revelado: uniform __samplerExternal2DY2YEXT uTexSampler;
+12-26 18:35:44.108  4612  4612 E Revelado: uniform mat3 uYuvToRgbColorTransform;
+12-26 18:35:44.108  4612  4612 E Revelado: uniform mat4 uRgbMatrix;
+12-26 18:35:44.108  4612  4612 E Revelado: // C.java#ColorTransfer value.
+12-26 18:35:44.108  4612  4612 E Revelado: // Only COLOR_TRANSFER_ST2084 and COLOR_TRANSFER_HLG are allowed.
+12-26 18:35:44.108  4612  4612 E Revelado: uniform int uInputColorTransfer;
+12-26 18:35:44.108  4612  4612 E Revelado: uniform int uApplyHdrToSdrToneMapping;
+12-26 18:35:44.108  4612  4612 E Revelado: // C.java#ColorTransfer value.
+12-26 18:35:44.108  4612  4612 E Revelado: // Only COLOR_TRANSFER_LINEAR, COLOR_TRANSFER_GAMMA_2_2, COLOR_TRANSFER_ST2084,
+12-26 18:35:44.108  4612  4612 E Revelado: // and COLOR_TRANSFER_HLG are allowed.
+12-26 18:35:44.108  4612  4612 E Revelado: uniform int uOutputColorTransfer;
+12-26 18:35:44.108  4612  4612 E Revelado: in vec2 vTexSamplingCoord;
+12-26 18:35:44.108  4612  4612 E Revelado: out vec4 outColor;
+12-26 18:35:44.109  4612  4612 E Revelado: // LINT.IfChange(color_transfer)
+12-26 18:35:44.109  4612  4612 E Revelado: const int COLOR_TRANSFER_LINEAR = 1;
+12-26 18:35:44.109  4612  4612 E Revelado: const int COLOR_TRANSFER_GAMMA_2_2 = 10;
+12-26 18:35:44.109  4612  4612 E Revelado: const int COLOR_TRANSFER_ST2084 = 6;
+12-26 18:35:44.109  4612  4612 E Revelado: const int COLOR_TRANSFER_HLG = 7;
+12-26 18:35:44.109  4612  4612 E Revelado: 
+12-26 18:35:44.109  4612  4612 E Revelado: // Matrix values based on computeXYZMatrix(BT2020Primaries, BT2020WhitePoint)
+12-26 18:35:44.109  4612  4612 E Revelado: // https://cs.android.com/android/platform/superproject/+/master:frameworks/base/libs/hwui/utils/HostColorSpace.cpp;l=200-232;drc=86bd214059cd6150304888a285941bf74af5b687
+12-26 18:35:44.109  4612  4612 E Revelado: const mat3 RGB_BT2020_TO_XYZ =
+12-26 18:35:44.109  4612  4612 E Revelado:     mat3(0.63695805f, 0.26270021f, 0.00000000f, 0.14461690f, 0.67799807f,
+12-26 18:35:44.109  4612  4612 E Revelado:          0.02807269f, 0.16888098f, 0.05930172f, 1.06098506f);
+12-26 18:35:44.109  4612  4612 E Revelado: // Matrix values based on computeXYZMatrix(BT709Primaries, BT709WhitePoint)
+12-26 18:35:44.109  4612  4612 E Revelado: const mat3 XYZ_TO_RGB_BT709 =
+12-26 18:35:44.109  4612  4612 E Revelado:     mat3(3.24096994f, -0.96924364f, 0.05563008f, -1.53738318f, 1.87596750f,
+12-26 18:35:44.109  4612  4612 E Revelado:          -0.20397696f, -0.49861076f, 0.04155506f, 1.05697151f);
+12-26 18:35:44.109  4612  4612 E Revelado: 
+12-26 18:35:44.109  4612  4612 E Revelado: // Output colors for an obviously visible error.
+12-26 18:35:44.109  4612  4612 E Revelado: const vec3 ERROR_COLOR_RED = vec3(1.0, 0.0, 0.0);
+12-26 18:35:44.109  4612  4612 E Revelado: const vec3 ERROR_COLOR_GREEN = vec3(0.0, 1.0, 0.0);
+12-26 18:35:44.109  4612  4612 E Revelado: const vec3 ERROR_COLOR_BLUE = vec3(0.0, 0.0, 1.0);
+12-26 18:35:44.109  4612  4612 E Revelado: 
+12-26 18:35:44.109  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG EOTF for one channel.
+12-26 18:35:44.109  4612  4612 E Revelado: highp float hlgEotfSingleChannel(highp float hlgChannel) {
+12-26 18:35:44.109  4612  4612 E Revelado:   // Specification:
+12-26 18:35:44.109  4612  4612 E Revelado:   // https://www.khronos.org/registry/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_HLG
+12-26 18:35:44.109  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:44.109  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=265-279;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:44.109  4612  4612 E Revelado:   const highp float a = 0.17883277;
+12-26 18:35:44.109  4612  4612 E Revelado:   const highp float b = 0.28466892;
+12-26 18:35:44.109  4612  4612 E Revelado:   const highp float c = 0.55991073;
+12-26 18:35:44.109  4612  4612 E Revelado:   return hlgChannel <= 0.5 ? hlgChannel * hlgChannel / 3.0
+12-26 18:35:44.109  4612  4612 E Revelado:                            : (b + exp((hlgChannel - c) / a)) / 12.0;
+12-26 18:35:44.109  4612  4612 E Revelado: }
+12-26 18:35:44.109  4612  4612 E Revelado: 
+12-26 18:35:44.109  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG EOTF.
+12-26 18:35:44.109  4612  4612 E Revelado: highp vec3 hlgEotf(highp vec3 hlgColor) {
+12-26 18:35:44.109  4612  4612 E Revelado:   return vec3(hlgEotfSingleChannel(hlgColor.r),
+12-26 18:35:44.109  4612  4612 E Revelado:               hlgEotfSingleChannel(hlgColor.g),
+12-26 18:35:44.109  4612  4612 E Revelado:               hlgEotfSingleChannel(hlgColor.b));
+12-26 18:35:44.109  4612  4612 E Revelado: }
+12-26 18:35:44.109  4612  4612 E Revelado: 
+12-26 18:35:44.109  4612  4612 E Revelado: // BT.2100 / BT.2020 PQ EOTF.
+12-26 18:35:44.109  4612  4612 E Revelado: highp vec3 pqEotf(highp vec3 pqColor) {
+12-26 18:35:44.109  4612  4612 E Revelado:   // Specification:
+12-26 18:35:44.109  4612  4612 E Revelado:   // https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_PQ
+12-26 18:35:44.109  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:44.109  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=250-263;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:44.109  4612  4612 E Revelado:   const highp float m1 = (2610.0 / 16384.0);
+12-26 18:35:44.109  4612  4612 E Revelado:   const highp float m2 = (2523.0 / 4096.0) * 128.0;
+12-26 18:35:44.109  4612  4612 E Revelado:   const highp float c1 = (3424.0 / 4096.0);
+12-26 18:35:44.109  4612  4612 E Revelado:   const highp float c2 = (2413.0 / 4096.0) * 32.0;
+12-26 18:35:44.109  4612  4612 E Revelado:   const highp float c3 = (2392.0 / 4096.0) * 32.0;
+12-26 18:35:44.109  4612  4612 E Revelado: 
+12-26 18:35:44.109  4612  4612 E Revelado:   highp vec3 temp = pow(clamp(pqColor, 0.0, 1.0), 1.0 / vec3(m2));
+12-26 18:35:44.109  4612  4612 E Revelado:   temp = max(temp - c1, 0.0) / (c2 - c3 * temp);
+12-26 18:35:44.109  4612  4612 E Revelado:   return pow(temp, 1.0 / vec3(m1));
+12-26 18:35:44.109  4612  4612 E Revelado: }
+12-26 18:35:44.109  4612  4612 E Revelado: 
+12-26 18:35:44.109  4612  4612 E Revelado: // Applies the appropriate EOTF to convert nonlinear electrical values to linear
+12-26 18:35:44.109  4612  4612 E Revelado: // optical values. Input and output are both normalized to [0, 1].
+12-26 18:35:44.109  4612  4612 E Revelado: highp vec3 applyEotf(highp vec3 electricalColor) {
+12-26 18:35:44.109  4612  4612 E Revelado:   if (uInputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:44.109  4612  4612 E Revelado:     return pqEotf(electricalColor);
+12-26 18:35:44.109  4612  4612 E Revelado:   } else if (uInputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:44.109  4612  4612 E Revelado:     return hlgEotf(electricalColor);
+12-26 18:35:44.109  4612  4612 E Revelado:   } else {
+12-26 18:35:44.109  4612  4612 E Revelado:     return ERROR_COLOR_RED;
+12-26 18:35:44.109  4612  4612 E Revelado:   }
+12-26 18:35:44.109  4612  4612 E Revelado: }
+12-26 18:35:44.109  4612  4612 E Revelado: 
+12-26 18:35:44.109  4612  4612 E Revelado: // Apply the HLG BT2020 to BT709 OOTF.
+12-26 18:35:44.109  4612  4612 E Revelado: highp vec3 applyHlgBt2020ToBt709Ootf(highp vec3 linearRgbBt2020) {
+12-26 18:35:44.109  4612  4612 E Revelado:   // Reference ("HLG Reference OOTF" section):
+12-26 18:35:44.109  4612  4612 E Revelado:   // https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.2100-2-201807-I!!PDF-E.pdf
+12-26 18:35:44.109  4612  4612 E Revelado:   // hlgGamma is 1.2 + 0.42 * log10(nominalPeakLuminance/1000);
+12-26 18:35:44.109  4612  4612 E Revelado:   // nominalPeakLuminance was selected to use a 500 as a typical value, used
+12-26 18:35:44.109  4612  4612 E Revelado:   // in
+12-26 18:35:44.109  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/tonemap/tonemap.cpp;drc=7a577450e536aa1e99f229a0cb3d3531c82e8a8d;l=62,
+12-26 18:35:44.109  4612  4612 E Revelado:   // b/199162498#comment35, and
+12-26 18:35:44.109  4612  4612 E Revelado:   // https://www.microsoft.com/applied-sciences/uploads/projects/investigation-of-hdr-vs-tone-mapped-sdr/investigation-of-hdr-vs-tone-mapped-sdr.pdf.
+12-26 18:35:44.109  4612  4612 E Revelado:   const float hlgGamma = 1.0735674018211279;
+12-26 18:35:44.109  4612  4612 E Revelado: 
+12-26 18:35:44.109  4612  4612 E Revelado:   vec3 linearXyz = RGB_BT2020_TO_XYZ * linearRgbBt2020;
+12-26 18:35:44.110  4612  4612 E Revelado:   linearXyz = linearXyz * pow(linearXyz[1], hlgGamma - 1.0);
+12-26 18:35:44.110  4612  4612 E Revelado:   vec3 linearRgbBt709 = clamp((XYZ_TO_RGB_BT709 * linearXyz), 0.0, 1.0);
+12-26 18:35:44.110  4612  4612 E Revelado:   return linearRgbBt709;
+12-26 18:35:44.110  4612  4612 E Revelado: }
+12-26 18:35:44.110  4612  4612 E Revelado: 
+12-26 18:35:44.110  4612  4612 E Revelado: // Apply the PQ BT2020 to BT709 OOTF.
+12-26 18:35:44.110  4612  4612 E Revelado: highp vec3 applyPqBt2020ToBt709Ootf(highp vec3 linearRgbBt2020) {
+12-26 18:35:44.110  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:44.110  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/main/+/main:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=343-397;drc=1b988a4ee33de9cab9740ddc1ee70b1734c8e622
+12-26 18:35:44.110  4612  4612 E Revelado:   // Constants x0 and y0 from the reference implementation are set to 0 in this
+12-26 18:35:44.110  4612  4612 E Revelado:   // implementation.
+12-26 18:35:44.110  4612  4612 E Revelado:   const float pqMaxLuminance = 10000.0;
+12-26 18:35:44.110  4612  4612 E Revelado:   const float sdrMaxLuminance = 500.0;
+12-26 18:35:44.110  4612  4612 E Revelado: 
+12-26 18:35:44.110  4612  4612 E Revelado:   // Default value mastering luminance based on experimentation, and as a common
+12-26 18:35:44.110  4612  4612 E Revelado:   // industry value.
+12-26 18:35:44.110  4612  4612 E Revelado:   // Also happens to match Netflix's minimum HDR mastering guidelines:
+12-26 18:35:44.110  4612  4612 E Revelado:   // https://partnerhelp.netflixstudios.com/hc/en-us/articles/360000599948-Dolby-Vision-HDR-Mastering-Guidelines
+12-26 18:35:44.110  4612  4612 E Revelado:   //
+12-26 18:35:44.110  4612  4612 E Revelado:   // TODO: b/314971953 - Use max_display_mastering_luminance from
+12-26 18:35:44.110  4612  4612 E Revelado:   //  ColorInfo.hdrStaticInfo in the bitstream instead.
+12-26 18:35:44.110  4612  4612 E Revelado:   const float maxMasteringLuminance = 1000.0;
+12-26 18:35:44.110  4612  4612 E Revelado: 
+12-26 18:35:44.110  4612  4612 E Revelado:   const float maxInputLuminance = maxMasteringLuminance;
+12-26 18:35:44.110  4612  4612 E Revelado:   const float maxOutputLuminance = sdrMaxLuminance;
+12-26 18:35:44.110  4612  4612 E Revelado: 
+12-26 18:35:44.110  4612  4612 E Revelado:   linearRgbBt2020 = linearRgbBt2020 * pqMaxLuminance;  // Scale luminance.
+12-26 18:35:44.110  4612  4612 E Revelado:   float nits = linearRgbBt2020.y;
+12-26 18:35:44.110  4612  4612 E Revelado: 
+12-26 18:35:44.110  4612  4612 E Revelado:   nits = clamp(nits, 0.0, maxInputLuminance);
+12-26 18:35:44.110  4612  4612 E Revelado: 
+12-26 18:35:44.110  4612  4612 E Revelado:   // Two control points.
+12-26 18:35:44.110  4612  4612 E Revelado:   float x1 = maxOutputLuminance * 0.75;
+12-26 18:35:44.110  4612  4612 E Revelado:   float y1 = x1;
+12-26 18:35:44.110  4612  4612 E Revelado:   float x2 = x1 + (maxInputLuminance - x1) / 2.0;
+12-26 18:35:44.110  4612  4612 E Revelado:   float y2 = y1 + (maxOutputLuminance - y1) * 0.75;
+12-26 18:35:44.110  4612  4612 E Revelado: 
+12-26 18:35:44.110  4612  4612 E Revelado:   // Horizontal distances between the last three control points.
+12-26 18:35:44.110  4612  4612 E Revelado:   float h12 = x2 - x1;
+12-26 18:35:44.110  4612  4612 E Revelado:   float h23 = maxInputLuminance - x2;
+12-26 18:35:44.110  4612  4612 E Revelado:   // Tangents at the last three control points.
+12-26 18:35:44.110  4612  4612 E Revelado:   float m1 = (y2 - y1) / h12;
+12-26 18:35:44.110  4612  4612 E Revelado:   float m3 = (maxOutputLuminance - y2) / h23;
+12-26 18:35:44.110  4612  4612 E Revelado:   float m2 = (m1 + m3) / 2.0;
+12-26 18:35:44.110  4612  4612 E Revelado: 
+12-26 18:35:44.110  4612  4612 E Revelado:   if (nits < x1) {
+12-26 18:35:44.110  4612  4612 E Revelado:     // Scale [0, x1] to [0, y1] linearly.
+12-26 18:35:44.110  4612  4612 E Revelado:     float slope = y1 / x1;
+12-26 18:35:44.110  4612  4612 E Revelado:     nits = nits * slope;
+12-26 18:35:44.110  4612  4612 E Revelado:   } else if (nits < x2) {
+12-26 18:35:44.110  4612  4612 E Revelado:     // Scale [x1, x2] to [y1, y2] using Hermite interpolation.
+12-26 18:35:44.110  4612  4612 E Revelado:     float t = (nits - x1) / h12;
+12-26 18:35:44.110  4612  4612 E Revelado:     nits = (y1 * (1.0 + 2.0 * t) + h12 * m1 * t) * (1.0 - t) * (1.0 - t) +
+12-26 18:35:44.110  4612  4612 E Revelado:            (y2 * (3.0 - 2.0 * t) + h12 * m2 * (t - 1.0)) * t * t;
+12-26 18:35:44.110  4612  4612 E Revelado:   } else {
+12-26 18:35:44.110  4612  4612 E Revelado:     // Scale [x2, maxInputLuminance] to [y2, maxOutputLuminance] using
+12-26 18:35:44.110  4612  4612 E Revelado:     // Hermite interpolation.
+12-26 18:35:44.110  4612  4612 E Revelado:     float t = (nits - x2) / h23;
+12-26 18:35:44.110  4612  4612 E Revelado:     nits =
+12-26 18:35:44.110  4612  4612 E Revelado:         (y2 * (1.0 + 2.0 * t) + h23 * m2 * t) * (1.0 - t) * (1.0 - t) +
+12-26 18:35:44.110  4612  4612 E Revelado:         (maxOutputLuminance * (3.0 - 2.0 * t) + h23 * m3 * (t - 1.0)) * t * t;
+12-26 18:35:44.110  4612  4612 E Revelado:   }
+12-26 18:35:44.110  4612  4612 E Revelado: 
+12-26 18:35:44.110  4612  4612 E Revelado:   // linearRgbBt2020.y is greater than 0 and is thus non-zero.
+12-26 18:35:44.110  4612  4612 E Revelado:   linearRgbBt2020 = linearRgbBt2020 * (nits / linearRgbBt2020.y);
+12-26 18:35:44.110  4612  4612 E Revelado:   linearRgbBt2020 = linearRgbBt2020 / sdrMaxLuminance;  // Normalize luminance.
+12-26 18:35:44.110  4612  4612 E Revelado:   vec3 linearRgbBt709 = XYZ_TO_RGB_BT709 * RGB_BT2020_TO_XYZ * linearRgbBt2020;
+12-26 18:35:44.110  4612  4612 E Revelado:   return linearRgbBt709;
+12-26 18:35:44.110  4612  4612 E Revelado: }
+12-26 18:35:44.110  4612  4612 E Revelado: 
+12-26 18:35:44.110  4612  4612 E Revelado: highp vec3 applyBt2020ToBt709Ootf(highp vec3 linearRgbBt2020) {
+12-26 18:35:44.110  4612  4612 E Revelado:   if (uInputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:44.110  4612  4612 E Revelado:     return applyPqBt2020ToBt709Ootf(linearRgbBt2020);
+12-26 18:35:44.110  4612  4612 E Revelado:   } else if (uInputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:44.110  4612  4612 E Revelado:     return applyHlgBt2020ToBt709Ootf(linearRgbBt2020);
+12-26 18:35:44.110  4612  4612 E Revelado:   } else {
+12-26 18:35:44.110  4612  4612 E Revelado:     return ERROR_COLOR_GREEN;
+12-26 18:35:44.110  4612  4612 E Revelado:   }
+12-26 18:35:44.110  4612  4612 E Revelado: }
+12-26 18:35:44.110  4612  4612 E Revelado: 
+12-26 18:35:44.110  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG OETF for one channel.
+12-26 18:35:44.110  4612  4612 E Revelado: highp float hlgOetfSingleChannel(highp float linearChannel) {
+12-26 18:35:44.110  4612  4612 E Revelado:   // Specification:
+12-26 18:35:44.110  4612  4612 E Revelado:   // https://www.khronos.org/registry/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_HLG
+12-26 18:35:44.110  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:44.110  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=529-543;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:44.110  4612  4612 E Revelado:   const highp float a = 0.17883277;
+12-26 18:35:44.110  4612  4612 E Revelado:   const highp float b = 0.28466892;
+12-26 18:35:44.110  4612  4612 E Revelado:   const highp float c = 0.55991073;
+12-26 18:35:44.110  4612  4612 E Revelado: 
+12-26 18:35:44.110  4612  4612 E Revelado:   return linearChannel <= 1.0 / 12.0 ? sqrt(3.0 * linearChannel)
+12-26 18:35:44.110  4612  4612 E Revelado:                                      : a * log(12.0 * linearChannel - b) + c;
+12-26 18:35:44.110  4612  4612 E Revelado: }
+12-26 18:35:44.110  4612  4612 E Revelado: 
+12-26 18:35:44.110  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG OETF.
+12-26 18:35:44.110  4612  4612 E Revelado: highp vec3 hlgOetf(highp vec3 linearColor) {
+12-26 18:35:44.110  4612  4612 E Revelado:   return vec3(hlgOetfSingleChannel(linearColor.r),
+12-26 18:35:44.111  4612  4612 E Revelado:               hlgOetfSingleChannel(linearColor.g),
+12-26 18:35:44.111  4612  4612 E Revelado:               hlgOetfSingleChannel(linearColor.b));
+12-26 18:35:44.111  4612  4612 E Revelado: }
+12-26 18:35:44.111  4612  4612 E Revelado: 
+12-26 18:35:44.111  4612  4612 E Revelado: // BT.2100 / BT.2020, PQ / ST2084 OETF.
+12-26 18:35:44.111  4612  4612 E Revelado: highp vec3 pqOetf(highp vec3 linearColor) {
+12-26 18:35:44.111  4612  4612 E Revelado:   // Specification:
+12-26 18:35:44.111  4612  4612 E Revelado:   // https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_PQ
+12-26 18:35:44.111  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:44.111  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=514-527;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:44.111  4612  4612 E Revelado:   const highp float m1 = (2610.0 / 16384.0);
+12-26 18:35:44.111  4612  4612 E Revelado:   const highp float m2 = (2523.0 / 4096.0) * 128.0;
+12-26 18:35:44.111  4612  4612 E Revelado:   const highp float c1 = (3424.0 / 4096.0);
+12-26 18:35:44.111  4612  4612 E Revelado:   const highp float c2 = (2413.0 / 4096.0) * 32.0;
+12-26 18:35:44.111  4612  4612 E Revelado:   const highp float c3 = (2392.0 / 4096.0) * 32.0;
+12-26 18:35:44.111  4612  4612 E Revelado: 
+12-26 18:35:44.111  4612  4612 E Revelado:   highp vec3 temp = pow(linearColor, vec3(m1));
+12-26 18:35:44.111  4612  4612 E Revelado:   temp = (c1 + c2 * temp) / (1.0 + c3 * temp);
+12-26 18:35:44.111  4612  4612 E Revelado:   return pow(temp, vec3(m2));
+12-26 18:35:44.111  4612  4612 E Revelado: }
+12-26 18:35:44.111  4612  4612 E Revelado: 
+12-26 18:35:44.111  4612  4612 E Revelado: // BT.709 gamma 2.2 OETF for one channel.
+12-26 18:35:44.111  4612  4612 E Revelado: float gamma22OetfSingleChannel(highp float linearChannel) {
+12-26 18:35:44.111  4612  4612 E Revelado:   // Reference:
+12-26 18:35:44.111  4612  4612 E Revelado:   // https://developer.android.com/reference/android/hardware/DataSpace#TRANSFER_GAMMA2_2
+12-26 18:35:44.111  4612  4612 E Revelado:   return pow(linearChannel, (1.0 / 2.2));
+12-26 18:35:44.111  4612  4612 E Revelado: }
+12-26 18:35:44.111  4612  4612 E Revelado: 
+12-26 18:35:44.111  4612  4612 E Revelado: // BT.709 gamma 2.2 OETF.
+12-26 18:35:44.111  4612  4612 E Revelado: vec3 gamma22Oetf(highp vec3 linearColor) {
+12-26 18:35:44.111  4612  4612 E Revelado:   return vec3(gamma22OetfSingleChannel(linearColor.r),
+12-26 18:35:44.111  4612  4612 E Revelado:               gamma22OetfSingleChannel(linearColor.g),
+12-26 18:35:44.111  4612  4612 E Revelado:               gamma22OetfSingleChannel(linearColor.b));
+12-26 18:35:44.111  4612  4612 E Revelado: }
+12-26 18:35:44.111  4612  4612 E Revelado: 
+12-26 18:35:44.111  4612  4612 E Revelado: // Applies the appropriate OETF to convert linear optical signals to nonlinear
+12-26 18:35:44.111  4612  4612 E Revelado: // electrical signals. Input and output are both normalized to [0, 1].
+12-26 18:35:44.111  4612  4612 E Revelado: highp vec3 applyOetf(highp vec3 linearColor) {
+12-26 18:35:44.111  4612  4612 E Revelado:   if (uOutputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:44.111  4612  4612 E Revelado:     return pqOetf(linearColor);
+12-26 18:35:44.111  4612  4612 E Revelado:   } else if (uOutputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:44.111  4612  4612 E Revelado:     return hlgOetf(linearColor);
+12-26 18:35:44.111  4612  4612 E Revelado:   } else if (uOutputColorTransfer == COLOR_TRANSFER_GAMMA_2_2) {
+12-26 18:35:44.111  4612  4612 E Revelado:     return gamma22Oetf(linearColor);
+12-26 18:35:44.111  4612  4612 E Revelado:   } else if (uOutputColorTransfer == COLOR_TRANSFER_LINEAR) {
+12-26 18:35:44.111  4612  4612 E Revelado:     return linearColor;
+12-26 18:35:44.111  4612  4612 E Revelado:   } else {
+12-26 18:35:44.111  4612  4612 E Revelado:     return ERROR_COLOR_BLUE;
+12-26 18:35:44.111  4612  4612 E Revelado:   }
+12-26 18:35:44.111  4612  4612 E Revelado: }
+12-26 18:35:44.111  4612  4612 E Revelado: 
+12-26 18:35:44.111  4612  4612 E Revelado: vec3 yuvToRgb(vec3 yuv) {
+12-26 18:35:44.111  4612  4612 E Revelado:   const vec3 yuvOffset = vec3(0.0625, 0.5, 0.5);
+12-26 18:35:44.111  4612  4612 E Revelado:   return clamp(uYuvToRgbColorTransform * (yuv - yuvOffset), 0.0, 1.0);
+12-26 18:35:44.111  4612  4612 E Revelado: }
+12-26 18:35:44.111  4612  4612 E Revelado: 
+12-26 18:35:44.111  4612  4612 E Revelado: vec3 scaleHdrLuminance(vec3 inputColor) {
+12-26 18:35:44.111  4612  4612 E Revelado:   const float PQ_MAX_LUMINANCE = 10000.0;
+12-26 18:35:44.111  4612  4612 E Revelado:   const float HLG_MAX_LUMINANCE = 1000.0;
+12-26 18:35:44.111  4612  4612 E Revelado:   if (uInputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:44.111  4612  4612 E Revelado:     return inputColor * PQ_MAX_LUMINANCE / HLG_MAX_LUMINANCE;
+12-26 18:35:44.111  4612  4612 E Revelado:   } else if (uInputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:44.111  4612  4612 E Revelado:     return inputColor;
+12-26 18:35:44.111  4612  4612 E Revelado:   } else {
+12-26 18:35:44.111  4612  4612 E Revelado:     return ERROR_COLOR_BLUE;
+12-26 18:35:44.111  4612  4612 E Revelado:   }
+12-26 18:35:44.111  4612  4612 E Revelado: }
+12-26 18:35:44.111  4612  4612 E Revelado: 
+12-26 18:35:44.111  4612  4612 E Revelado: void main() {
+12-26 18:35:44.111  4612  4612 E Revelado:   vec3 srcYuv = texture(uTexSampler, vTexSamplingCoord).xyz;
+12-26 18:35:44.111  4612  4612 E Revelado:   vec3 opticalColorBt2020 = applyEotf(yuvToRgb(srcYuv));
+12-26 18:35:44.111  4612  4612 E Revelado:   vec4 opticalColor =
+12-26 18:35:44.111  4612  4612 E Revelado:       (uApplyHdrToSdrToneMapping == 1)
+12-26 18:35:44.111  4612  4612 E Revelado:           ? vec4(applyBt2020ToBt709Ootf(opticalColorBt2020), 1.0)
+12-26 18:35:44.111  4612  4612 E Revelado:           : vec4(scaleHdrLuminance(opticalColorBt2020), 1.0);
+12-26 18:35:44.111  4612  4612 E Revelado:   vec4 transformedColors = uRgbMatrix * opticalColor;
+12-26 18:35:44.111  4612  4612 E Revelado:   outColor = vec4(applyOetf(transformedColors.rgb), 1.0);
+12-26 18:35:44.111  4612  4612 E Revelado: }
+12-26 18:35:44.111  4612  4612 E Revelado: 
+12-26 18:35:44.111  4612  4612 E Revelado: 	at androidx.media3.effect.DefaultShaderProgram.createGlProgram(DefaultShaderProgram.java:486)
+12-26 18:35:44.111  4612  4612 E Revelado: 	at androidx.media3.effect.DefaultShaderProgram.createWithExternalSampler(DefaultShaderProgram.java:305)
+12-26 18:35:44.111  4612  4612 E Revelado: 	at androidx.media3.effect.InputSwitcher.createSamplingShaderProgram(InputSwitcher.java:116)
+12-26 18:35:44.111  4612  4612 E Revelado: 	at androidx.media3.effect.InputSwitcher.switchToInput(InputSwitcher.java:166)
+12-26 18:35:44.111  4612  4612 E Revelado: 	at androidx.media3.effect.DefaultVideoFrameProcessor.configureEffects(DefaultVideoFrameProcessor.java:1026)
+12-26 18:35:44.111  4612  4612 E Revelado: 	at androidx.media3.effect.DefaultVideoFrameProcessor.lambda$registerInputStream$3$androidx-media3-effect-DefaultVideoFrameProcessor(DefaultVideoFrameProcessor.java:662)
+12-26 18:35:44.111  4612  4612 E Revelado: 	at androidx.media3.effect.DefaultVideoFrameProcessor$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+12-26 18:35:44.111  4612  4612 E Revelado: 	at androidx.media3.effect.VideoFrameProcessingTaskExecutor.lambda$wrapTaskAndSubmitToExecutorService$3$androidx-media3-effect-VideoFrameProcessingTaskExecutor(VideoFrameProcessingTaskExecutor.java:290)
+12-26 18:35:44.111  4612  4612 E Revelado: 	... 6 more
+12-26 18:35:44.113  4612  4612 E Revelado: Caused by: androidx.media3.common.util.GlUtil$GlException: ERROR: 0:35: 'GL_EXT_YUV_target' : extension is not supported
+12-26 18:35:44.113  4612  4612 E Revelado: ERROR: 0:37: 'uTexSampler' : syntax error 
+12-26 18:35:44.113  4612  4612 E Revelado: , source: 
+12-26 18:35:44.113  4612  4612 E Revelado: #version 300 es
+12-26 18:35:44.113  4612  4612 E Revelado: // Copyright 2022 The Android Open Source Project
+12-26 18:35:44.113  4612  4612 E Revelado: //
+12-26 18:35:44.113  4612  4612 E Revelado: // Licensed under the Apache License, Version 2.0 (the "License");
+12-26 18:35:44.113  4612  4612 E Revelado: // you may not use this file except in compliance with the License.
+12-26 18:35:44.113  4612  4612 E Revelado: // You may obtain a copy of the License at
+12-26 18:35:44.113  4612  4612 E Revelado: //
+12-26 18:35:44.113  4612  4612 E Revelado: //      http://www.apache.org/licenses/LICENSE-2.0
+12-26 18:35:44.113  4612  4612 E Revelado: //
+12-26 18:35:44.113  4612  4612 E Revelado: // Unless required by applicable law or agreed to in writing, software
+12-26 18:35:44.113  4612  4612 E Revelado: // distributed under the License is distributed on an "AS IS" BASIS,
+12-26 18:35:44.113  4612  4612 E Revelado: // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+12-26 18:35:44.113  4612  4612 E Revelado: // See the License for the specific language governing permissions and
+12-26 18:35:44.113  4612  4612 E Revelado: // limitations under the License.
+12-26 18:35:44.113  4612  4612 E Revelado: 
+12-26 18:35:44.113  4612  4612 E Revelado: // ES 3 fragment shader that:
+12-26 18:35:44.113  4612  4612 E Revelado: // 1. Samples electrical (HLG or PQ) BT.2020 YUV from an external texture with
+12-26 18:35:44.113  4612  4612 E Revelado: //    uTexSampler, where the sampler uses the EXT_YUV_target extension specified
+12-26 18:35:44.113  4612  4612 E Revelado: //    at
+12-26 18:35:44.113  4612  4612 E Revelado: //    https://www.khronos.org/registry/OpenGL/extensions/EXT/EXT_YUV_target.txt,
+12-26 18:35:44.113  4612  4612 E Revelado: // 2. Applies a YUV to RGB conversion using the specified color transform
+12-26 18:35:44.113  4612  4612 E Revelado: //    uYuvToRgbColorTransform, yielding electrical (HLG or PQ) BT.2020 RGB,
+12-26 18:35:44.113  4612  4612 E Revelado: // 3. Applies an EOTF based on uInputColorTransfer, yielding optical linear
+12-26 18:35:44.113  4612  4612 E Revelado: //    BT.2020 RGB.
+12-26 18:35:44.113  4612  4612 E Revelado: // 4. Optionally applies a BT2020 to BT709 OOTF, if OpenGL tone-mapping is
+12-26 18:35:44.113  4612  4612 E Revelado: //    requested via uApplyHdrToSdrToneMapping.
+12-26 18:35:44.113  4612  4612 E Revelado: // 5. Applies a 4x4 RGB color matrix to change the pixel colors.
+12-26 18:35:44.113  4612  4612 E Revelado: // 6. Outputs as requested by uOutputColorTransfer. Use COLOR_TRANSFER_LINEAR
+12-26 18:35:44.113  4612  4612 E Revelado: //    for outputting to intermediate shaders, or COLOR_TRANSFER_ST2084 /
+12-26 18:35:44.113  4612  4612 E Revelado: //    COLOR_TRANSFER_HLG to output electrical colors via an OETF (e.g. to an
+12-26 18:35:44.113  4612  4612 E Revelado: //    encoder).
+12-26 18:35:44.113  4612  4612 E Revelado: // The output will be red or blue if an error has occurred.
+12-26 18:35:44.113  4612  4612 E Revelado: 
+12-26 18:35:44.113  4612  4612 E Revelado: #extension GL_OES_EGL_image_external : require
+12-26 18:35:44.113  4612  4612 E Revelado: #extension GL_EXT_YUV_target : require
+12-26 18:35:44.113  4612  4612 E Revelado: precision mediump float;
+12-26 18:35:44.113  4612  4612 E Revelado: uniform __samplerExternal2DY2YEXT uTexSampler;
+12-26 18:35:44.113  4612  4612 E Revelado: uniform mat3 uYuvToRgbColorTransform;
+12-26 18:35:44.113  4612  4612 E Revelado: uniform mat4 uRgbMatrix;
+12-26 18:35:44.113  4612  4612 E Revelado: // C.java#ColorTransfer value.
+12-26 18:35:44.113  4612  4612 E Revelado: // Only COLOR_TRANSFER_ST2084 and COLOR_TRANSFER_HLG are allowed.
+12-26 18:35:44.113  4612  4612 E Revelado: uniform int uInputColorTransfer;
+12-26 18:35:44.113  4612  4612 E Revelado: uniform int uApplyHdrToSdrToneMapping;
+12-26 18:35:44.113  4612  4612 E Revelado: // C.java#ColorTransfer value.
+12-26 18:35:44.113  4612  4612 E Revelado: // Only COLOR_TRANSFER_LINEAR, COLOR_TRANSFER_GAMMA_2_2, COLOR_TRANSFER_ST2084,
+12-26 18:35:44.113  4612  4612 E Revelado: // and COLOR_TRANSFER_HLG are allowed.
+12-26 18:35:44.113  4612  4612 E Revelado: uniform int uOutputColorTransfer;
+12-26 18:35:44.113  4612  4612 E Revelado: in vec2 vTexSamplingCoord;
+12-26 18:35:44.113  4612  4612 E Revelado: out vec4 outColor;
+12-26 18:35:44.113  4612  4612 E Revelado: 
+12-26 18:35:44.113  4612  4612 E Revelado: // LINT.IfChange(color_transfer)
+12-26 18:35:44.113  4612  4612 E Revelado: const int COLOR_TRANSFER_LINEAR = 1;
+12-26 18:35:44.113  4612  4612 E Revelado: const int COLOR_TRANSFER_GAMMA_2_2 = 10;
+12-26 18:35:44.113  4612  4612 E Revelado: const int COLOR_TRANSFER_ST2084 = 6;
+12-26 18:35:44.113  4612  4612 E Revelado: const int COLOR_TRANSFER_HLG = 7;
+12-26 18:35:44.113  4612  4612 E Revelado: 
+12-26 18:35:44.113  4612  4612 E Revelado: // Matrix values based on computeXYZMatrix(BT2020Primaries, BT2020WhitePoint)
+12-26 18:35:44.113  4612  4612 E Revelado: // https://cs.android.com/android/platform/superproject/+/master:frameworks/base/libs/hwui/utils/HostColorSpace.cpp;l=200-232;drc=86bd214059cd6150304888a285941bf74af5b687
+12-26 18:35:44.113  4612  4612 E Revelado: const mat3 RGB_BT2020_TO_XYZ =
+12-26 18:35:44.113  4612  4612 E Revelado:     mat3(0.63695805f, 0.26270021f, 0.00000000f, 0.14461690f, 0.67799807f,
+12-26 18:35:44.113  4612  4612 E Revelado:          0.02807269f, 0.16888098f, 0.05930172f, 1.06098506f);
+12-26 18:35:44.113  4612  4612 E Revelado: // Matrix values based on computeXYZMatrix(BT709Primaries, BT709WhitePoint)
+12-26 18:35:44.113  4612  4612 E Revelado: const mat3 XYZ_TO_RGB_BT709 =
+12-26 18:35:44.113  4612  4612 E Revelado:     mat3(3.24096994f, -0.96924364f, 0.05563008f, -1.53738318f, 1.87596750f,
+12-26 18:35:44.113  4612  4612 E Revelado:          -0.20397696f, -0.49861076f, 0.04155506f, 1.05697151f);
+12-26 18:35:44.113  4612  4612 E Revelado: 
+12-26 18:35:44.113  4612  4612 E Revelado: // Output colors for an obviously visible error.
+12-26 18:35:44.113  4612  4612 E Revelado: const vec3 ERROR_COLOR_RED = vec3(1.0, 0.0, 0.0);
+12-26 18:35:44.113  4612  4612 E Revelado: const vec3 ERROR_COLOR_GREEN = vec3(0.0, 1.0, 0.0);
+12-26 18:35:44.113  4612  4612 E Revelado: const vec3 ERROR_COLOR_BLUE = vec3(0.0, 0.0, 1.0);
+12-26 18:35:44.113  4612  4612 E Revelado: 
+12-26 18:35:44.113  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG EOTF for one channel.
+12-26 18:35:44.113  4612  4612 E Revelado: highp float hlgEotfSingleChannel(highp float hlgChannel) {
+12-26 18:35:44.113  4612  4612 E Revelado:   // Specification:
+12-26 18:35:44.113  4612  4612 E Revelado:   // https://www.khronos.org/registry/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_HLG
+12-26 18:35:44.113  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:44.113  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=265-279;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:44.113  4612  4612 E Revelado:   const highp float a = 0.17883277;
+12-26 18:35:44.113  4612  4612 E Revelado:   const highp float b = 0.28466892;
+12-26 18:35:44.114  4612  4612 E Revelado:   const highp float c = 0.55991073;
+12-26 18:35:44.114  4612  4612 E Revelado:   return hlgChannel <= 0.5 ? hlgChannel * hlgChannel / 3.0
+12-26 18:35:44.114  4612  4612 E Revelado:                            : (b + exp((hlgChannel - c) / a)) / 12.0;
+12-26 18:35:44.114  4612  4612 E Revelado: }
+12-26 18:35:44.114  4612  4612 E Revelado: 
+12-26 18:35:44.114  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG EOTF.
+12-26 18:35:44.114  4612  4612 E Revelado: highp vec3 hlgEotf(highp vec3 hlgColor) {
+12-26 18:35:44.114  4612  4612 E Revelado:   return vec3(hlgEotfSingleChannel(hlgColor.r),
+12-26 18:35:44.114  4612  4612 E Revelado:               hlgEotfSingleChannel(hlgColor.g),
+12-26 18:35:44.114  4612  4612 E Revelado:               hlgEotfSingleChannel(hlgColor.b));
+12-26 18:35:44.114  4612  4612 E Revelado: }
+12-26 18:35:44.114  4612  4612 E Revelado: 
+12-26 18:35:44.114  4612  4612 E Revelado: // BT.2100 / BT.2020 PQ EOTF.
+12-26 18:35:44.114  4612  4612 E Revelado: highp vec3 pqEotf(highp vec3 pqColor) {
+12-26 18:35:44.114  4612  4612 E Revelado:   // Specification:
+12-26 18:35:44.114  4612  4612 E Revelado:   // https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_PQ
+12-26 18:35:44.114  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:44.114  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=250-263;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:44.114  4612  4612 E Revelado:   const highp float m1 = (2610.0 / 16384.0);
+12-26 18:35:44.114  4612  4612 E Revelado:   const highp float m2 = (2523.0 / 4096.0) * 128.0;
+12-26 18:35:44.114  4612  4612 E Revelado:   const highp float c1 = (3424.0 / 4096.0);
+12-26 18:35:44.114  4612  4612 E Revelado:   const highp float c2 = (2413.0 / 4096.0) * 32.0;
+12-26 18:35:44.114  4612  4612 E Revelado:   const highp float c3 = (2392.0 / 4096.0) * 32.0;
+12-26 18:35:44.114  4612  4612 E Revelado: 
+12-26 18:35:44.114  4612  4612 E Revelado:   highp vec3 temp = pow(clamp(pqColor, 0.0, 1.0), 1.0 / vec3(m2));
+12-26 18:35:44.114  4612  4612 E Revelado:   temp = max(temp - c1, 0.0) / (c2 - c3 * temp);
+12-26 18:35:44.114  4612  4612 E Revelado:   return pow(temp, 1.0 / vec3(m1));
+12-26 18:35:44.114  4612  4612 E Revelado: }
+12-26 18:35:44.114  4612  4612 E Revelado: 
+12-26 18:35:44.114  4612  4612 E Revelado: // Applies the appropriate EOTF to convert nonlinear electrical values to linear
+12-26 18:35:44.114  4612  4612 E Revelado: // optical values. Input and output are both normalized to [0, 1].
+12-26 18:35:44.114  4612  4612 E Revelado: highp vec3 applyEotf(highp vec3 electricalColor) {
+12-26 18:35:44.114  4612  4612 E Revelado:   if (uInputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:44.114  4612  4612 E Revelado:     return pqEotf(electricalColor);
+12-26 18:35:44.114  4612  4612 E Revelado:   } else if (uInputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:44.114  4612  4612 E Revelado:     return hlgEotf(electricalColor);
+12-26 18:35:44.114  4612  4612 E Revelado:   } else {
+12-26 18:35:44.114  4612  4612 E Revelado:     return ERROR_COLOR_RED;
+12-26 18:35:44.114  4612  4612 E Revelado:   }
+12-26 18:35:44.114  4612  4612 E Revelado: }
+12-26 18:35:44.114  4612  4612 E Revelado: 
+12-26 18:35:44.114  4612  4612 E Revelado: // Apply the HLG BT2020 to BT709 OOTF.
+12-26 18:35:44.114  4612  4612 E Revelado: highp vec3 applyHlgBt2020ToBt709Ootf(highp vec3 linearRgbBt2020) {
+12-26 18:35:44.114  4612  4612 E Revelado:   // Reference ("HLG Reference OOTF" section):
+12-26 18:35:44.114  4612  4612 E Revelado:   // https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.2100-2-201807-I!!PDF-E.pdf
+12-26 18:35:44.114  4612  4612 E Revelado:   // hlgGamma is 1.2 + 0.42 * log10(nominalPeakLuminance/1000);
+12-26 18:35:44.114  4612  4612 E Revelado:   // nominalPeakLuminance was selected to use a 500 as a typical value, used
+12-26 18:35:44.114  4612  4612 E Revelado:   // in
+12-26 18:35:44.114  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/tonemap/tonemap.cpp;drc=7a577450e536aa1e99f229a0cb3d3531c82e8a8d;l=62,
+12-26 18:35:44.114  4612  4612 E Revelado:   // b/199162498#comment35, and
+12-26 18:35:44.114  4612  4612 E Revelado:   // https://www.microsoft.com/applied-sciences/uploads/projects/investigation-of-hdr-vs-tone-mapped-sdr/investigation-of-hdr-vs-tone-mapped-sdr.pdf.
+12-26 18:35:44.114  4612  4612 E Revelado:   const float hlgGamma = 1.0735674018211279;
+12-26 18:35:44.114  4612  4612 E Revelado: 
+12-26 18:35:44.114  4612  4612 E Revelado:   vec3 linearXyz = RGB_BT2020_TO_XYZ * linearRgbBt2020;
+12-26 18:35:44.114  4612  4612 E Revelado:   linearXyz = linearXyz * pow(linearXyz[1], hlgGamma - 1.0);
+12-26 18:35:44.114  4612  4612 E Revelado:   vec3 linearRgbBt709 = clamp((XYZ_TO_RGB_BT709 * linearXyz), 0.0, 1.0);
+12-26 18:35:44.114  4612  4612 E Revelado:   return linearRgbBt709;
+12-26 18:35:44.114  4612  4612 E Revelado: }
+12-26 18:35:44.114  4612  4612 E Revelado: 
+12-26 18:35:44.114  4612  4612 E Revelado: // Apply the PQ BT2020 to BT709 OOTF.
+12-26 18:35:44.114  4612  4612 E Revelado: highp vec3 applyPqBt2020ToBt709Ootf(highp vec3 linearRgbBt2020) {
+12-26 18:35:44.114  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:44.114  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/main/+/main:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=343-397;drc=1b988a4ee33de9cab9740ddc1ee70b1734c8e622
+12-26 18:35:44.114  4612  4612 E Revelado:   // Constants x0 and y0 from the reference implementation are set to 0 in this
+12-26 18:35:44.114  4612  4612 E Revelado:   // implementation.
+12-26 18:35:44.114  4612  4612 E Revelado:   const float pqMaxLuminance = 10000.0;
+12-26 18:35:44.114  4612  4612 E Revelado:   const float sdrMaxLuminance = 500.0;
+12-26 18:35:44.114  4612  4612 E Revelado: 
+12-26 18:35:44.114  4612  4612 E Revelado:   // Default value mastering luminance based on experimentation, and as a common
+12-26 18:35:44.114  4612  4612 E Revelado:   // industry value.
+12-26 18:35:44.114  4612  4612 E Revelado:   // Also happens to match Netflix's minimum HDR mastering guidelines:
+12-26 18:35:44.114  4612  4612 E Revelado:   // https://partnerhelp.netflixstudios.com/hc/en-us/articles/360000599948-Dolby-Vision-HDR-Mastering-Guidelines
+12-26 18:35:44.114  4612  4612 E Revelado:   //
+12-26 18:35:44.114  4612  4612 E Revelado:   // TODO: b/314971953 - Use max_display_mastering_luminance from
+12-26 18:35:44.114  4612  4612 E Revelado:   //  ColorInfo.hdrStaticInfo in the bitstream instead.
+12-26 18:35:44.114  4612  4612 E Revelado:   const float maxMasteringLuminance = 1000.0;
+12-26 18:35:44.114  4612  4612 E Revelado: 
+12-26 18:35:44.114  4612  4612 E Revelado:   const float maxInputLuminance = maxMasteringLuminance;
+12-26 18:35:44.114  4612  4612 E Revelado:   const float maxOutputLuminance = sdrMaxLuminance;
+12-26 18:35:44.114  4612  4612 E Revelado: 
+12-26 18:35:44.114  4612  4612 E Revelado:   linearRgbBt2020 = linearRgbBt2020 * pqMaxLuminance;  // Scale luminance.
+12-26 18:35:44.114  4612  4612 E Revelado:   float nits = linearRgbBt2020.y;
+12-26 18:35:44.114  4612  4612 E Revelado: 
+12-26 18:35:44.114  4612  4612 E Revelado:   nits = clamp(nits, 0.0, maxInputLuminance);
+12-26 18:35:44.114  4612  4612 E Revelado: 
+12-26 18:35:44.114  4612  4612 E Revelado:   // Two control points.
+12-26 18:35:44.114  4612  4612 E Revelado:   float x1 = maxOutputLuminance * 0.75;
+12-26 18:35:44.114  4612  4612 E Revelado:   float y1 = x1;
+12-26 18:35:44.114  4612  4612 E Revelado:   float x2 = x1 + (maxInputLuminance - x1) / 2.0;
+12-26 18:35:44.114  4612  4612 E Revelado:   float y2 = y1 + (maxOutputLuminance - y1) * 0.75;
+12-26 18:35:44.115  4612  4612 E Revelado:   // Horizontal distances between the last three control points.
+12-26 18:35:44.115  4612  4612 E Revelado:   float h12 = x2 - x1;
+12-26 18:35:44.115  4612  4612 E Revelado:   float h23 = maxInputLuminance - x2;
+12-26 18:35:44.115  4612  4612 E Revelado:   // Tangents at the last three control points.
+12-26 18:35:44.115  4612  4612 E Revelado:   float m1 = (y2 - y1) / h12;
+12-26 18:35:44.115  4612  4612 E Revelado:   float m3 = (maxOutputLuminance - y2) / h23;
+12-26 18:35:44.115  4612  4612 E Revelado:   float m2 = (m1 + m3) / 2.0;
+12-26 18:35:44.115  4612  4612 E Revelado: 
+12-26 18:35:44.115  4612  4612 E Revelado:   if (nits < x1) {
+12-26 18:35:44.115  4612  4612 E Revelado:     // Scale [0, x1] to [0, y1] linearly.
+12-26 18:35:44.115  4612  4612 E Revelado:     float slope = y1 / x1;
+12-26 18:35:44.115  4612  4612 E Revelado:     nits = nits * slope;
+12-26 18:35:44.115  4612  4612 E Revelado:   } else if (nits < x2) {
+12-26 18:35:44.115  4612  4612 E Revelado:     // Scale [x1, x2] to [y1, y2] using Hermite interpolation.
+12-26 18:35:44.115  4612  4612 E Revelado:     float t = (nits - x1) / h12;
+12-26 18:35:44.115  4612  4612 E Revelado:     nits = (y1 * (1.0 + 2.0 * t) + h12 * m1 * t) * (1.0 - t) * (1.0 - t) +
+12-26 18:35:44.115  4612  4612 E Revelado:            (y2 * (3.0 - 2.0 * t) + h12 * m2 * (t - 1.0)) * t * t;
+12-26 18:35:44.115  4612  4612 E Revelado:   } else {
+12-26 18:35:44.115  4612  4612 E Revelado:     // Scale [x2, maxInputLuminance] to [y2, maxOutputLuminance] using
+12-26 18:35:44.115  4612  4612 E Revelado:     // Hermite interpolation.
+12-26 18:35:44.115  4612  4612 E Revelado:     float t = (nits - x2) / h23;
+12-26 18:35:44.115  4612  4612 E Revelado:     nits =
+12-26 18:35:44.115  4612  4612 E Revelado:         (y2 * (1.0 + 2.0 * t) + h23 * m2 * t) * (1.0 - t) * (1.0 - t) +
+12-26 18:35:44.115  4612  4612 E Revelado:         (maxOutputLuminance * (3.0 - 2.0 * t) + h23 * m3 * (t - 1.0)) * t * t;
+12-26 18:35:44.115  4612  4612 E Revelado:   }
+12-26 18:35:44.115  4612  4612 E Revelado: 
+12-26 18:35:44.115  4612  4612 E Revelado:   // linearRgbBt2020.y is greater than 0 and is thus non-zero.
+12-26 18:35:44.115  4612  4612 E Revelado:   linearRgbBt2020 = linearRgbBt2020 * (nits / linearRgbBt2020.y);
+12-26 18:35:44.115  4612  4612 E Revelado:   linearRgbBt2020 = linearRgbBt2020 / sdrMaxLuminance;  // Normalize luminance.
+12-26 18:35:44.115  4612  4612 E Revelado:   vec3 linearRgbBt709 = XYZ_TO_RGB_BT709 * RGB_BT2020_TO_XYZ * linearRgbBt2020;
+12-26 18:35:44.115  4612  4612 E Revelado:   return linearRgbBt709;
+12-26 18:35:44.115  4612  4612 E Revelado: }
+12-26 18:35:44.115  4612  4612 E Revelado: 
+12-26 18:35:44.115  4612  4612 E Revelado: highp vec3 applyBt2020ToBt709Ootf(highp vec3 linearRgbBt2020) {
+12-26 18:35:44.115  4612  4612 E Revelado:   if (uInputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:44.115  4612  4612 E Revelado:     return applyPqBt2020ToBt709Ootf(linearRgbBt2020);
+12-26 18:35:44.115  4612  4612 E Revelado:   } else if (uInputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:44.115  4612  4612 E Revelado:     return applyHlgBt2020ToBt709Ootf(linearRgbBt2020);
+12-26 18:35:44.115  4612  4612 E Revelado:   } else {
+12-26 18:35:44.115  4612  4612 E Revelado:     return ERROR_COLOR_GREEN;
+12-26 18:35:44.115  4612  4612 E Revelado:   }
+12-26 18:35:44.115  4612  4612 E Revelado: }
+12-26 18:35:44.115  4612  4612 E Revelado: 
+12-26 18:35:44.115  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG OETF for one channel.
+12-26 18:35:44.115  4612  4612 E Revelado: highp float hlgOetfSingleChannel(highp float linearChannel) {
+12-26 18:35:44.115  4612  4612 E Revelado:   // Specification:
+12-26 18:35:44.115  4612  4612 E Revelado:   // https://www.khronos.org/registry/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_HLG
+12-26 18:35:44.115  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:44.115  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=529-543;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:44.115  4612  4612 E Revelado:   const highp float a = 0.17883277;
+12-26 18:35:44.115  4612  4612 E Revelado:   const highp float b = 0.28466892;
+12-26 18:35:44.115  4612  4612 E Revelado:   const highp float c = 0.55991073;
+12-26 18:35:44.115  4612  4612 E Revelado: 
+12-26 18:35:44.115  4612  4612 E Revelado:   return linearChannel <= 1.0 / 12.0 ? sqrt(3.0 * linearChannel)
+12-26 18:35:44.115  4612  4612 E Revelado:                                      : a * log(12.0 * linearChannel - b) + c;
+12-26 18:35:44.115  4612  4612 E Revelado: }
+12-26 18:35:44.115  4612  4612 E Revelado: 
+12-26 18:35:44.115  4612  4612 E Revelado: // BT.2100 / BT.2020 HLG OETF.
+12-26 18:35:44.115  4612  4612 E Revelado: highp vec3 hlgOetf(highp vec3 linearColor) {
+12-26 18:35:44.115  4612  4612 E Revelado:   return vec3(hlgOetfSingleChannel(linearColor.r),
+12-26 18:35:44.115  4612  4612 E Revelado:               hlgOetfSingleChannel(linearColor.g),
+12-26 18:35:44.115  4612  4612 E Revelado:               hlgOetfSingleChannel(linearColor.b));
+12-26 18:35:44.115  4612  4612 E Revelado: }
+12-26 18:35:44.115  4612  4612 E Revelado: 
+12-26 18:35:44.115  4612  4612 E Revelado: // BT.2100 / BT.2020, PQ / ST2084 OETF.
+12-26 18:35:44.115  4612  4612 E Revelado: highp vec3 pqOetf(highp vec3 linearColor) {
+12-26 18:35:44.115  4612  4612 E Revelado:   // Specification:
+12-26 18:35:44.115  4612  4612 E Revelado:   // https://registry.khronos.org/DataFormat/specs/1.3/dataformat.1.3.inline.html#TRANSFER_PQ
+12-26 18:35:44.115  4612  4612 E Revelado:   // Reference implementation:
+12-26 18:35:44.115  4612  4612 E Revelado:   // https://cs.android.com/android/platform/superproject/+/master:frameworks/native/libs/renderengine/gl/ProgramCache.cpp;l=514-527;drc=de09f10aa504fd8066370591a00c9ff1cafbb7fa
+12-26 18:35:44.115  4612  4612 E Revelado:   const highp float m1 = (2610.0 / 16384.0);
+12-26 18:35:44.115  4612  4612 E Revelado:   const highp float m2 = (2523.0 / 4096.0) * 128.0;
+12-26 18:35:44.115  4612  4612 E Revelado:   const highp float c1 = (3424.0 / 4096.0);
+12-26 18:35:44.115  4612  4612 E Revelado:   const highp float c2 = (2413.0 / 4096.0) * 32.0;
+12-26 18:35:44.115  4612  4612 E Revelado:   const highp float c3 = (2392.0 / 4096.0) * 32.0;
+12-26 18:35:44.115  4612  4612 E Revelado: 
+12-26 18:35:44.115  4612  4612 E Revelado:   highp vec3 temp = pow(linearColor, vec3(m1));
+12-26 18:35:44.115  4612  4612 E Revelado:   temp = (c1 + c2 * temp) / (1.0 + c3 * temp);
+12-26 18:35:44.115  4612  4612 E Revelado:   return pow(temp, vec3(m2));
+12-26 18:35:44.115  4612  4612 E Revelado: }
+12-26 18:35:44.115  4612  4612 E Revelado: 
+12-26 18:35:44.115  4612  4612 E Revelado: // BT.709 gamma 2.2 OETF for one channel.
+12-26 18:35:44.115  4612  4612 E Revelado: float gamma22OetfSingleChannel(highp float linearChannel) {
+12-26 18:35:44.115  4612  4612 E Revelado:   // Reference:
+12-26 18:35:44.115  4612  4612 E Revelado:   // https://developer.android.com/reference/android/hardware/DataSpace#TRANSFER_GAMMA2_2
+12-26 18:35:44.115  4612  4612 E Revelado:   return pow(linearChannel, (1.0 / 2.2));
+12-26 18:35:44.115  4612  4612 E Revelado: }
+12-26 18:35:44.115  4612  4612 E Revelado: 
+12-26 18:35:44.115  4612  4612 E Revelado: // BT.709 gamma 2.2 OETF.
+12-26 18:35:44.115  4612  4612 E Revelado: vec3 gamma22Oetf(highp vec3 linearColor) {
+12-26 18:35:44.115  4612  4612 E Revelado:   return vec3(gamma22OetfSingleChannel(linearColor.r),
+12-26 18:35:44.115  4612  4612 E Revelado:               gamma22OetfSingleChannel(linearColor.g),
+12-26 18:35:44.115  4612  4612 E Revelado:               gamma22OetfSingleChannel(linearColor.b));
+12-26 18:35:44.115  4612  4612 E Revelado: }
+12-26 18:35:44.115  4612  4612 E Revelado: 
+12-26 18:35:44.115  4612  4612 E Revelado: // Applies the appropriate OETF to convert linear optical signals to nonlinear
+12-26 18:35:44.115  4612  4612 E Revelado: // electrical signals. Input and output are both normalized to [0, 1].
+12-26 18:35:44.115  4612  4612 E Revelado: highp vec3 applyOetf(highp vec3 linearColor) {
+12-26 18:35:44.116  4612  4612 E Revelado:   if (uOutputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:44.116  4612  4612 E Revelado:     return pqOetf(linearColor);
+12-26 18:35:44.116  4612  4612 E Revelado:   } else if (uOutputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:44.116  4612  4612 E Revelado:     return hlgOetf(linearColor);
+12-26 18:35:44.116  4612  4612 E Revelado:   } else if (uOutputColorTransfer == COLOR_TRANSFER_GAMMA_2_2) {
+12-26 18:35:44.116  4612  4612 E Revelado:     return gamma22Oetf(linearColor);
+12-26 18:35:44.116  4612  4612 E Revelado:   } else if (uOutputColorTransfer == COLOR_TRANSFER_LINEAR) {
+12-26 18:35:44.116  4612  4612 E Revelado:     return linearColor;
+12-26 18:35:44.116  4612  4612 E Revelado:   } else {
+12-26 18:35:44.116  4612  4612 E Revelado:     return ERROR_COLOR_BLUE;
+12-26 18:35:44.116  4612  4612 E Revelado:   }
+12-26 18:35:44.116  4612  4612 E Revelado: }
+12-26 18:35:44.116  4612  4612 E Revelado: 
+12-26 18:35:44.116  4612  4612 E Revelado: vec3 yuvToRgb(vec3 yuv) {
+12-26 18:35:44.116  4612  4612 E Revelado:   const vec3 yuvOffset = vec3(0.0625, 0.5, 0.5);
+12-26 18:35:44.116  4612  4612 E Revelado:   return clamp(uYuvToRgbColorTransform * (yuv - yuvOffset), 0.0, 1.0);
+12-26 18:35:44.116  4612  4612 E Revelado: }
+12-26 18:35:44.116  4612  4612 E Revelado: 
+12-26 18:35:44.116  4612  4612 E Revelado: vec3 scaleHdrLuminance(vec3 inputColor) {
+12-26 18:35:44.116  4612  4612 E Revelado:   const float PQ_MAX_LUMINANCE = 10000.0;
+12-26 18:35:44.116  4612  4612 E Revelado:   const float HLG_MAX_LUMINANCE = 1000.0;
+12-26 18:35:44.116  4612  4612 E Revelado:   if (uInputColorTransfer == COLOR_TRANSFER_ST2084) {
+12-26 18:35:44.116  4612  4612 E Revelado:     return inputColor * PQ_MAX_LUMINANCE / HLG_MAX_LUMINANCE;
+12-26 18:35:44.116  4612  4612 E Revelado:   } else if (uInputColorTransfer == COLOR_TRANSFER_HLG) {
+12-26 18:35:44.116  4612  4612 E Revelado:     return inputColor;
+12-26 18:35:44.116  4612  4612 E Revelado:   } else {
+12-26 18:35:44.116  4612  4612 E Revelado:     return ERROR_COLOR_BLUE;
+12-26 18:35:44.116  4612  4612 E Revelado:   }
+12-26 18:35:44.116  4612  4612 E Revelado: }
+12-26 18:35:44.116  4612  4612 E Revelado: 
+12-26 18:35:44.116  4612  4612 E Revelado: void main() {
+12-26 18:35:44.116  4612  4612 E Revelado:   vec3 srcYuv = texture(uTexSampler, vTexSamplingCoord).xyz;
+12-26 18:35:44.116  4612  4612 E Revelado:   vec3 opticalColorBt2020 = applyEotf(yuvToRgb(srcYuv));
+12-26 18:35:44.116  4612  4612 E Revelado:   vec4 opticalColor =
+12-26 18:35:44.116  4612  4612 E Revelado:       (uApplyHdrToSdrToneMapping == 1)
+12-26 18:35:44.116  4612  4612 E Revelado:           ? vec4(applyBt2020ToBt709Ootf(opticalColorBt2020), 1.0)
+12-26 18:35:44.116  4612  4612 E Revelado:           : vec4(scaleHdrLuminance(opticalColorBt2020), 1.0);
+12-26 18:35:44.116  4612  4612 E Revelado:   vec4 transformedColors = uRgbMatrix * opticalColor;
+12-26 18:35:44.116  4612  4612 E Revelado:   outColor = vec4(applyOetf(transformedColors.rgb), 1.0);
+12-26 18:35:44.116  4612  4612 E Revelado: }
+12-26 18:35:44.116  4612  4612 E Revelado: 
+12-26 18:35:44.116  4612  4612 E Revelado: 	at androidx.media3.common.util.GlUtil.checkGlException(GlUtil.java:1009)
+12-26 18:35:44.116  4612  4612 E Revelado: 	at androidx.media3.common.util.GlProgram.addShader(GlProgram.java:119)
+12-26 18:35:44.116  4612  4612 E Revelado: 	at androidx.media3.common.util.GlProgram.<init>(GlProgram.java:81)
+12-26 18:35:44.116  4612  4612 E Revelado: 	at androidx.media3.common.util.GlProgram.<init>(GlProgram.java:61)
+12-26 18:35:44.116  4612  4612 E Revelado: 	at androidx.media3.effect.DefaultShaderProgram.createGlProgram(DefaultShaderProgram.java:484)
+12-26 18:35:44.116  4612  4612 E Revelado: 	... 13 more
+12-26 18:35:44.162  4612  4612 I Revelado: convertir achicando 640x360
+12-26 18:35:44.398   138  4825 W libc    : Unable to set property "ctl.interface_start" to "android.hardware.media.c2@1.0::IComponentStore/default": error code: 0x20
+12-26 18:35:44.416   138  4826 W libc    : Unable to set property "ctl.interface_start" to "android.hardware.media.c2@1.0::IComponentStore/default": error code: 0x20
+12-26 18:35:45.405   138  4827 W libc    : Unable to set property "ctl.interface_start" to "android.hardware.media.c2@1.0::IComponentStore/default": error code: 0x20
+12-26 18:35:45.636   138  4833 W libc    : Unable to set property "ctl.interface_start" to "android.hardware.media.c2@1.0::IComponentStore/default": error code: 0x20
+12-26 18:35:45.637   138  4832 W libc    : Unable to set property "ctl.interface_start" to "android.hardware.media.c2@1.0::IComponentStore/default": error code: 0x20
+12-26 18:35:46.415   138  4834 W libc    : Unable to set property "ctl.interface_start" to "android.hardware.media.c2@1.0::IComponentStore/default": error code: 0x20
+12-26 18:35:46.583   138  4835 W libc    : Unable to set property "ctl.interface_start" to "android.hardware.media.c2@1.0::IComponentStore/default": error code: 0x20
+12-26 18:35:47.443   138  4836 W libc    : Unable to set property "ctl.interface_start" to "android.hardware.media.c2@1.0::IComponentStore/default": error code: 0x20
+12-26 18:35:47.583   138  4837 W libc    : Unable to set property "ctl.interface_start" to "android.hardware.media.c2@1.0::IComponentStore/default": error code: 0x20
+12-26 18:35:48.400  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(1): syscall read redefined here
+12-26 18:35:48.400  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(2): syscall write redefined here
+12-26 18:35:48.400  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(3): syscall exit redefined here
+12-26 18:35:48.400  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(4): syscall rt_sigreturn redefined here
+12-26 18:35:48.400  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(5): nonexistent syscall 'sigreturn'
+12-26 18:35:48.400  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(6): syscall exit_group redefined here
+12-26 18:35:48.400  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(9): syscall futex redefined here
+12-26 18:35:48.403  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(11): syscall getpid redefined here
+12-26 18:35:48.403  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(12): syscall gettid redefined here
+12-26 18:35:48.403  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(15): syscall openat redefined here
+12-26 18:35:48.403  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(16): syscall dup redefined here
+12-26 18:35:48.403  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(17): syscall close redefined here
+12-26 18:35:48.403  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(18): syscall lseek redefined here
+12-26 18:35:48.403  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(20): syscall faccessat redefined here
+12-26 18:35:48.404  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(29): syscall prctl redefined here
+12-26 18:35:48.404  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(30): syscall madvise redefined here
+12-26 18:35:48.404  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(31): syscall mprotect redefined here
+12-26 18:35:48.404  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(32): syscall munmap redefined here
+12-26 18:35:48.404  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(33): nonexistent syscall 'getuid32'
+12-26 18:35:48.404  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(34): nonexistent syscall 'fstat64'
+12-26 18:35:48.404  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(35): nonexistent syscall 'mmap2'
+12-26 18:35:48.404  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(36): nonexistent syscall 'geteuid32'
+12-26 18:35:48.404  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(37): nonexistent syscall 'getgid32'
+12-26 18:35:48.405  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(38): nonexistent syscall 'getegid32'
+12-26 18:35:48.405  4840  4840 W android.hardware.media.c2@1.0-service-goldfish: libminijail[4840]: compile_file: /system/etc/seccomp_policy/crash_dump.x86.policy(39): nonexistent syscall 'getgroups32'
+12-26 18:35:48.420  4612  4824 W Codec2Client: "create:c2.goldfish.hevc.decoder" failed for service "android.componentStore.goldfish" due to transaction failure. (Service may have crashed.) Retrying...
+12-26 18:35:48.599  4612  4612 E Revelado: convertir video, modo 2
+12-26 18:35:48.599  4612  4612 E Revelado: androidx.media3.transformer.ExportException: Codec exception: CodecInfo{type=VideoDecoder, configurationFormat={exo-pixel-width-height-ratio-float=1.0, sar-width=1, is-forced-subtitle=0, allow-frame-drop=0, level=16, mime=video/hevc, profile=2, codecs-string=hvc1.2.4.L63.90, color-standard=6, color-transfer=7, encoder-delay=0, sar-height=1, width=640, is-autoselect=0, is-default=0, color-range=2, encoder-padding=0, color-transfer-request=3, frame-rate=30.0, max-input-size=7312, rotation-degrees=0, height=360, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2378 cap=2378]}, name=c2.goldfish.hevc.decoder}
+12-26 18:35:48.599  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.createExportException(DefaultCodec.java:465)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.<init>(DefaultCodec.java:164)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultDecoderFactory.createCodecFromDecoderInfos(DefaultDecoderFactory.java:379)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultDecoderFactory.createCodecForMediaFormat(DefaultDecoderFactory.java:344)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultDecoderFactory.createForVideoDecoding(DefaultDecoderFactory.java:301)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultDecoderFactory.createForVideoDecoding(DefaultDecoderFactory.java:53)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at androidx.media3.transformer.CapturingDecoderFactory.createForVideoDecoding(CapturingDecoderFactory.java:44)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at androidx.media3.transformer.ExoAssetLoaderVideoRenderer.initDecoder(ExoAssetLoaderVideoRenderer.java:118)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at androidx.media3.transformer.ExoAssetLoaderBaseRenderer.readInputFormatAndInitDecoderIfNeeded(ExoAssetLoaderBaseRenderer.java:234)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at androidx.media3.transformer.ExoAssetLoaderBaseRenderer.render(ExoAssetLoaderBaseRenderer.java:101)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at androidx.media3.exoplayer.ExoPlayerImplInternal.doSomeWork(ExoPlayerImplInternal.java:1138)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:562)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at android.os.Looper.loop(Looper.java:294)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 18:35:48.599  4612  4612 E Revelado: Caused by: java.lang.IllegalArgumentException: Tone-mapping requested but not supported by the decoder.
+12-26 18:35:48.599  4612  4612 E Revelado: 	at androidx.media3.common.util.Assertions.checkArgument(Assertions.java:55)
+12-26 18:35:48.599  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.<init>(DefaultCodec.java:132)
+12-26 18:35:48.599  4612  4612 E Revelado: 	... 14 more
+12-26 18:35:49.501  4612  4612 E Revelado: convertir video, modo 3
+12-26 18:35:49.501  4612  4612 E Revelado: androidx.media3.transformer.ExportException: Codec exception: CodecInfo{type=VideoDecoder, configurationFormat={exo-pixel-width-height-ratio-float=1.0, sar-width=1, is-forced-subtitle=0, allow-frame-drop=0, level=16, mime=video/hevc, profile=2, codecs-string=hvc1.2.4.L63.90, color-standard=6, color-transfer=7, encoder-delay=0, sar-height=1, width=640, is-autoselect=0, is-default=0, color-range=2, encoder-padding=0, color-transfer-request=3, frame-rate=30.0, max-input-size=7312, rotation-degrees=0, height=360, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2378 cap=2378]}, name=c2.goldfish.hevc.decoder}
+12-26 18:35:49.501  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.createExportException(DefaultCodec.java:465)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.<init>(DefaultCodec.java:164)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultDecoderFactory.createCodecFromDecoderInfos(DefaultDecoderFactory.java:379)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultDecoderFactory.createCodecForMediaFormat(DefaultDecoderFactory.java:344)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultDecoderFactory.createForVideoDecoding(DefaultDecoderFactory.java:301)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultDecoderFactory.createForVideoDecoding(DefaultDecoderFactory.java:53)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at androidx.media3.transformer.CapturingDecoderFactory.createForVideoDecoding(CapturingDecoderFactory.java:44)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at androidx.media3.transformer.ExoAssetLoaderVideoRenderer.initDecoder(ExoAssetLoaderVideoRenderer.java:118)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at androidx.media3.transformer.ExoAssetLoaderBaseRenderer.readInputFormatAndInitDecoderIfNeeded(ExoAssetLoaderBaseRenderer.java:234)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at androidx.media3.transformer.ExoAssetLoaderBaseRenderer.render(ExoAssetLoaderBaseRenderer.java:101)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at androidx.media3.exoplayer.ExoPlayerImplInternal.doSomeWork(ExoPlayerImplInternal.java:1138)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:562)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at android.os.Looper.loop(Looper.java:294)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 18:35:49.501  4612  4612 E Revelado: Caused by: java.lang.IllegalArgumentException: Tone-mapping requested but not supported by the decoder.
+12-26 18:35:49.501  4612  4612 E Revelado: 	at androidx.media3.common.util.Assertions.checkArgument(Assertions.java:55)
+12-26 18:35:49.501  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.<init>(DefaultCodec.java:132)
+12-26 18:35:49.501  4612  4612 E Revelado: 	... 14 more
+12-26 18:35:49.583  4612  4612 I Revelado: convertir achicando 640x360
+12-26 18:35:50.433  4612  4612 E Revelado: convertir video, modo 4
+12-26 18:35:50.433  4612  4612 E Revelado: androidx.media3.transformer.ExportException: Codec exception: CodecInfo{type=VideoDecoder, configurationFormat={exo-pixel-width-height-ratio-float=1.0, sar-width=1, is-forced-subtitle=0, allow-frame-drop=0, level=16, mime=video/hevc, profile=2, codecs-string=hvc1.2.4.L63.90, color-standard=1, color-transfer=3, encoder-delay=0, sar-height=1, width=640, is-autoselect=0, is-default=0, color-range=2, encoder-padding=0, frame-rate=30.0, max-input-size=7312, rotation-degrees=0, height=360, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2378 cap=2378]}, name=c2.goldfish.hevc.decoder}
+12-26 18:35:50.433  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.createExportException(DefaultCodec.java:465)
+12-26 18:35:50.433  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.createExportException(DefaultCodec.java:443)
+12-26 18:35:50.433  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.maybeDequeueOutputBuffer(DefaultCodec.java:390)
+12-26 18:35:50.433  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.getOutputBufferInfo(DefaultCodec.java:301)
+12-26 18:35:50.433  4612  4612 E Revelado: 	at androidx.media3.transformer.ExoAssetLoaderVideoRenderer.feedConsumerFromDecoder(ExoAssetLoaderVideoRenderer.java:167)
+12-26 18:35:50.433  4612  4612 E Revelado: 	at androidx.media3.transformer.ExoAssetLoaderBaseRenderer.render(ExoAssetLoaderBaseRenderer.java:110)
+12-26 18:35:50.433  4612  4612 E Revelado: 	at androidx.media3.exoplayer.ExoPlayerImplInternal.doSomeWork(ExoPlayerImplInternal.java:1138)
+12-26 18:35:50.433  4612  4612 E Revelado: 	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:562)
+12-26 18:35:50.433  4612  4612 E Revelado: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-26 18:35:50.433  4612  4612 E Revelado: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 18:35:50.433  4612  4612 E Revelado: 	at android.os.Looper.loop(Looper.java:294)
+12-26 18:35:50.433  4612  4612 E Revelado: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 18:35:50.433  4612  4612 E Revelado: Caused by: java.lang.IllegalStateException: Invalid to call at Released state; only valid in executing state
+12-26 18:35:50.433  4612  4612 E Revelado: 
+12-26 18:35:50.433  4612  4612 E Revelado: 	at android.media.MediaCodec.native_dequeueOutputBuffer(Native Method)
+12-26 18:35:50.433  4612  4612 E Revelado: 	at android.media.MediaCodec.dequeueOutputBuffer(MediaCodec.java:3741)
+12-26 18:35:50.433  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.maybeDequeueOutputBuffer(DefaultCodec.java:387)
+12-26 18:35:50.433  4612  4612 E Revelado: 	... 9 more
+12-26 18:35:51.167  4612  4612 E Revelado: convertir video, modo 5
+12-26 18:35:51.167  4612  4612 E Revelado: androidx.media3.transformer.ExportException: Codec exception: CodecInfo{type=VideoDecoder, configurationFormat={exo-pixel-width-height-ratio-float=1.0, sar-width=1, is-forced-subtitle=0, allow-frame-drop=0, level=16, mime=video/hevc, profile=2, codecs-string=hvc1.2.4.L63.90, color-standard=1, color-transfer=3, encoder-delay=0, sar-height=1, width=640, is-autoselect=0, is-default=0, color-range=2, encoder-padding=0, frame-rate=30.0, max-input-size=7312, rotation-degrees=0, height=360, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2378 cap=2378]}, name=c2.goldfish.hevc.decoder}
+12-26 18:35:51.167  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.createExportException(DefaultCodec.java:465)
+12-26 18:35:51.167  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.createExportException(DefaultCodec.java:443)
+12-26 18:35:51.167  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.maybeDequeueInputBuffer(DefaultCodec.java:198)
+12-26 18:35:51.167  4612  4612 E Revelado: 	at androidx.media3.transformer.ExoAssetLoaderBaseRenderer.feedDecoderFromInput(ExoAssetLoaderBaseRenderer.java:288)
+12-26 18:35:51.167  4612  4612 E Revelado: 	at androidx.media3.transformer.ExoAssetLoaderBaseRenderer.render(ExoAssetLoaderBaseRenderer.java:112)
+12-26 18:35:51.167  4612  4612 E Revelado: 	at androidx.media3.exoplayer.ExoPlayerImplInternal.doSomeWork(ExoPlayerImplInternal.java:1138)
+12-26 18:35:51.167  4612  4612 E Revelado: 	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(ExoPlayerImplInternal.java:562)
+12-26 18:35:51.167  4612  4612 E Revelado: 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-26 18:35:51.167  4612  4612 E Revelado: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 18:35:51.167  4612  4612 E Revelado: 	at android.os.Looper.loop(Looper.java:294)
+12-26 18:35:51.167  4612  4612 E Revelado: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-26 18:35:51.167  4612  4612 E Revelado: Caused by: java.lang.IllegalStateException: Invalid to call at Released state; only valid in executing state
+12-26 18:35:51.167  4612  4612 E Revelado: 
+12-26 18:35:51.167  4612  4612 E Revelado: 	at android.media.MediaCodec.native_dequeueInputBuffer(Native Method)
+12-26 18:35:51.167  4612  4612 E Revelado: 	at android.media.MediaCodec.dequeueInputBuffer(MediaCodec.java:3139)
+12-26 18:35:51.167  4612  4612 E Revelado: 	at androidx.media3.transformer.DefaultCodec.maybeDequeueInputBuffer(DefaultCodec.java:195)
+12-26 18:35:51.167  4612  4612 E Revelado: 	... 8 more
+12-26 18:35:51.246  4612  4612 I Revelado: WARNING video Error: video HDR de 10 bits @https://appassets.androidplatform.net/js/log.js:7

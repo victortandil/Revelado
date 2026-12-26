@@ -1,0 +1,2 @@
+-rw-r--r-- 1 runner runner 33875567 Dec 26 18:02 Revelado.apk
+V2 Signer: certificate SHA-256 digest: a611d03fbbfe8d7f64e19c7fc67feeef4c4c9849081d01571d4420d2f2808634
