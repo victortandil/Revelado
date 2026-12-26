@@ -25,7 +25,6 @@ export const HELP = {
   reemplazar: 'Cambia un color por otro en toda la foto (o dentro de una máscara).', ropa: 'Tocá una prenda y cambiale el color conservando arrugas y sombras.',
   documento: 'Para fotos de papeles: fondo blanco parejo, tinta más oscura, blanco y negro.', desenfocar: 'Desenfoca una zona o toda la foto.', pixelar: 'Pixela una zona (por ejemplo para tapar algo).',
   eliminar: 'Pintá encima de algo que molesta y la IA lo borra rellenando con el fondo.', borrartexto: 'Encuentra y borra textos y marcas de agua.',
-  letra: 'Escribe un texto nuevo con la misma letra manuscrita de la foto. Primero marcá palabras o números escritos a mano y decí qué dicen; después escribí el texto nuevo y marcá dónde va (por ejemplo, sobre la fecha que querés cambiar).',
   privado: 'Encuentra caras y patentes y las tapa (desenfoque, pixelado o negro).', corregir: 'Pincel para arreglar manchas chicas.', reflejos: 'Quita reflejos de anteojos y vidrios.',
   arreglarcara: 'Mejora caras borrosas o chicas con IA, sin internet.', cara: 'Retoque de piel, ojos y dientes.', licuar: 'Deforma con el dedo: empujar, agrandar, achicar.',
   cambiarcara: 'Cambia la expresión o rasgos de una cara.', limpiar: 'Quita el ruido de fotos de noche y los cuadraditos de las fotos comprimidas.', ojos: 'Corrige ojos rojos del flash.',

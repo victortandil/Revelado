@@ -1,3 +1,7 @@
+**Novedades 1.30.0**
+- Menús más cortos. Se quitaron 14 herramientas: Cielo nuevo, Luces, Iluminar caras, Noche, Color de ropa, Texto escaneado, Texto con tu letra, Arreglar caras, Licuar, Cambiar cara, Probador de ropa, Rellenar gratis (Horde), Sticker de una foto y la máscara Sujeto
+- El recurso «IA de fotos y video» pesa 164 MB menos (ya no lleva el modelo de Arreglar caras)
+
 **Novedades 1.29.1**
 - Instalador más liviano todavía: los motores de IA y de voz también pasan a bajarse una sola vez
 - La primera vez que se abre la app aparece una lista de recursos con su tamaño para elegir cuáles bajar en ese momento. Lo que no se baje ahí queda disponible en Opciones › Sin internet › Recursos guardados, o se ofrece cuando una herramienta lo necesita
