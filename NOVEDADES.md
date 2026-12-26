@@ -1,3 +1,12 @@
+**Novedades 1.35.1**
+- Arreglado el ícono roto en la ventana de espera de «Separando la voz de la música». Si a la app le falta un dibujo, ahora muestra el emoji del teléfono: nunca más un cuadro roto
+- El botón «Cancelar» de las ventanas de espera ya no queda con el texto pegado a los bordes
+- Meme: el texto se ve en toda la foto aunque haya una máscara puesta
+- Campos de texto de Meme, Cuenta regresiva y Guardar proyecto con el mismo aspecto que el resto
+- «Animar la foto» muestra los tiempos como HH:MM:SS.D, igual que toda la app
+- Botones con texto apretado o cortado en Guardar video, Salir del video, Subtítulos y Formato, sobre todo en pantallas chicas
+- «Efectos de sonido» pasa a llamarse «Sonidos cortos» también adentro, para no confundirlo con las capas de efecto
+
 **Novedades 1.35.0**
 - Generar efectos en todo el video: al final de Efectos, elegís cada cuánto (de 1 a 10 segundos) y se agregan efectos de momento al azar, de 1 a 2 segundos, sin pisarse ni pasarse del final
 - Si hay música, cada efecto se corre hasta el punto más alto cerca de su lugar. También se puede pedir a intervalos exactos

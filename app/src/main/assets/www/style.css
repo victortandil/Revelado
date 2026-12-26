@@ -124,3 +124,6 @@ html.kb #vid{grid-template-rows:auto minmax(0,1fr)}html.kb #vdock{grid-area:1/2/
 .vbar.vlift{z-index:9;opacity:.88;box-shadow:0 8px 18px #000b,0 0 0 2px var(--ac)}.vclip.vlift{opacity:.35}.vghost{box-shadow:0 10px 24px #000c;opacity:.94;border:2px solid var(--ac)!important}.vins{position:fixed;z-index:91;pointer-events:none;background:var(--ac);border-radius:3px;box-shadow:0 0 8px var(--ac),0 0 0 1px #fff}
 
 .trt canvas{width:100%;aspect-ratio:132/74;border-radius:8px;background:#0b1024}.trg.an{padding-bottom:12px}.anb{display:flex;flex-direction:column;gap:6px}.trg.ae .trt i{aspect-ratio:2/1;font-size:30px}.vbar.k-au{background:linear-gradient(90deg,#0f9b8e,#14b8a6)}
+#busy .bt{flex:none;width:max-content;min-width:150px;padding:0 26px}.emt{display:grid;place-items:center;line-height:1}
+.act .bt{padding:4px 12px;line-height:1.15;min-width:0}.act .bt svg{flex:none}.act.col{flex-direction:column}.act.col .bt{flex:none;min-height:50px}
+#vdock .cb button.cp[style*="text-align"]{white-space:normal;height:auto;min-height:38px;line-height:1.2;padding-top:6px;padding-bottom:6px}

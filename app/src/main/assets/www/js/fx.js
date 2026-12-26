@@ -1,6 +1,8 @@
 // Vida: rebote al tocar, chispas, confeti y barras de progreso de colores.
 import { UI } from './data.js';
-export const emo = (e, s = 34) => `<img class="em" src="e/${UI[e] || e}.webp" width="${s}" height="${s}" alt="" draggable="false">`;
+const ecode = e => UI[e] || [...e].map(c => c.codePointAt(0).toString(16)).filter(c => c !== 'fe0f').join('-');
+export const emo = (e, s = 34) => `<img class="em" src="e/${ecode(e)}.webp" data-e="${e}" width="${s}" height="${s}" alt="" draggable="false">`;
+addEventListener('error', ev => { /* si un dibujo no está en la app se muestra el emoji del teléfono, nunca un cuadro roto */ const i = ev.target; if (!i || i.tagName !== 'IMG' || !i.classList.contains('em')) return; const s = document.createElement('span'); s.className = 'em emt'; s.textContent = i.dataset.e || ''; s.style.cssText = `width:${i.width}px;height:${i.height}px;font-size:${Math.round(i.width * .78)}px`; i.replaceWith(s); }, true);
 const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches; const COL = ['#ff5a6e', '#ffb13d', '#ffe14d', '#4fd66b', '#35c9ff', '#8a6bff', '#ff6bd1'];
 export const cfg = { vib: true };
 export function burst(x, y, n = 9, r = 46) { if (calm()) return; for (let i = 0; i < n; i++) { const d = document.createElement('i'), a = i / n * 6.283 + Math.random() * .5, q = r * (.6 + Math.random() * .7), z = 5 + Math.random() * 6; d.className = 'spk'; d.style.cssText = `left:${x - z / 2}px;top:${y - z / 2}px;width:${z}px;height:${z}px;background:${COL[(Math.random() * 7) | 0]}`; document.body.append(d); d.animate([{ transform: 'scale(.3)', opacity: 1 }, { transform: `translate(${Math.cos(a) * q}px,${Math.sin(a) * q}px) scale(1.1)`, opacity: 1, offset: .55 }, { transform: `translate(${Math.cos(a) * q * 1.2}px,${Math.sin(a) * q * 1.2 + 16}px) scale(0)`, opacity: 0 }], { duration: 520 + Math.random() * 200, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => d.remove(); } }
