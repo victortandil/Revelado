@@ -1,3 +1,11 @@
+**Novedades 1.34.0**
+- Animaciones de texto: ahora son 74 de entrada, 58 de salida y 36 de movimiento (antes 10, 7 y 5). Las hay del texto entero, letra por letra, palabra por palabra y por renglón: dominó, se descifra, explota, se hace humo, falla digital, persianas, arcoíris, brillo que pasa, ola, neón que falla y muchas más
+- Se eligen viéndolas moverse, con su propio botón «Animaciones», y se puede ajustar cuánto duran la entrada y la salida y la velocidad del movimiento. «Sorpresa» elige una al azar. Los stickers, fotos y videos encima también suman animaciones nuevas
+- Capas de efecto de sonido (Sonido › Capa de efecto): 34 efectos que cambian todo lo que suena debajo de su barra, en todo el video o solo en un tramo. Volumen, más rápido o más lento, al revés, voz gruesa o fina, monstruo, robot, coro, eco, estadio, cueva, teléfono, radio, bajo el agua, graves, distorsión, de lado a lado, voz sola, música sola y más
+- Las capas de sonido se apilan y se reordenan arrastrando, igual que las de imagen, y pueden incluir o no el sonido de los videos
+- Todos los tiempos se muestran siempre igual: HH:MM:SS.D
+- Al elegir algo en la línea de tiempo, su fila queda siempre a la vista
+
 **Novedades 1.33.0**
 - Proyectos que no abrían: si a un proyecto le falta un video o tiene un elemento dañado, ahora se abre igual, se repara solo y avisa qué pasó. Un filtro que falla se saltea, sin impedir editar lo demás
 - Nada puede terminar después de la línea de tiempo de los videos: filtros, efectos, textos, música, voces y subtítulos se ajustan solos al cortar, borrar, cambiar la velocidad o reemplazar. Si el video se vuelve a alargar, lo que se había recortado recupera su largo

@@ -46,7 +46,7 @@ export async function manage() {
 export async function firstRun() {
   if (!N) return; try { if (localStorage.getItem('pk1')) return; localStorage.setItem('pk1', '1'); } catch (_) { return; }
   const L = (await list()).filter(p => !p.ok); if (!L.length) return;
-  const DEF = { ia: 1, voz: 1, musica: 1 }, NOTE = { ia: 'Varita, quitar fondo, eliminar objetos, estilos, caras', voz: 'Subtítulos automáticos en video', 'voz-precisa': 'Entiende mucho mejor, pero tarda más', voces: 'Para subtitular canciones', musica: '105 canciones para tus videos' };
+  const DEF = { ia: 1, voz: 1, musica: 1 }, NOTE = { ia: 'Varita, quitar fondo, eliminar objetos, estilos, caras', voz: 'Subtítulos automáticos en video', 'voz-precisa': 'Entiende mucho mejor, pero tarda más', voces: 'Para separar la voz de la música y subtitular canciones', musica: '105 canciones para tus videos' };
   const pick = new Set(L.filter(p => DEF[p.id]).map(p => p.id)), c = card(), body = h('div', { style: 'display:flex;flex-direction:column;gap:4px;max-height:52vh;overflow:auto' }), st = h('p', { style: 'margin:0;font-size:13.5px;opacity:.85' }), bar = h('div', { style: 'height:10px;border-radius:5px;background:#fff2;overflow:hidden;display:none' }, h('i', { style: 'display:block;height:100%;width:0;background:var(--ac,#ff8a3d);transition:width .25s' })), row = h('div', { style: 'display:flex;gap:10px' });
   const tot = () => L.filter(p => pick.has(p.id)).reduce((a, p) => a + p.left, 0), free = N.packFree();
   const ask = msg => { bar.style.display = 'none'; body.style.display = ''; st.textContent = msg || `Elegido: ${mb(tot())}. Libre en el teléfono: ${mb(free)}. Conviene usar wifi.`; row.replaceChildren(btn('Ahora no', c.close), pick.size ? btn('Bajar ' + mb(tot()), go, true) : null); };

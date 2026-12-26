@@ -8,7 +8,8 @@ export function h(tag, props = {}, ...kids) {
 }
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 // Tiempo en MM:SS (o HH:MM:SS). Lo que dura menos de un segundo lleva decimales: MM:SS.DD. exact: también si no es un número entero de segundos
-export function fmtT(s, exact) { let c = Math.max(0, Math.round((s || 0) * 100)); const show = c > 0 && c < 100 || exact && c % 100, p = x => String(x).padStart(2, '0'), H = Math.floor(c / 360000), M = Math.floor(c / 6000) % 60, S = Math.floor(c / 100) % 60; return (H ? p(H) + ':' : '') + p(M) + ':' + p(S) + (show ? '.' + p(c % 100) : ''); }
+/** Todos los tiempos de la app: siempre HH:MM:SS.D, para que el texto no cambie de forma mientras se ajusta. */
+export function fmtT(s) { const c = Math.max(0, Math.round((s || 0) * 10)), p = x => String(x).padStart(2, '0'); return p(Math.floor(c / 36000)) + ':' + p(Math.floor(c / 600) % 60) + ':' + p(Math.floor(c / 10) % 60) + '.' + c % 10; }
 export function slider({ min = -100, max = 100, val = 0, def = 0, label = 'Valor', on, end }) {
   const fl = h('div.fl', {}, h('b')), th = h('div.th'), z = h('div.z'), el = h('div.sl', { role: 'slider', tabIndex: 0, 'aria-label': label, 'aria-valuemin': min, 'aria-valuemax': max }, h('div.tr'), fl, z, th); let v = clamp(val, min, max) /* un valor fuera de rango no deja la bolita fuera de la pantalla */, last = 0, moved;
   const pc = x => (x - min) / (max - min) * 100; const draw = () => { const a = pc(v), b = pc(clamp(def, min, max)), o = min < 0 ? b : 0; fl.style.left = Math.min(a, o) + '%'; fl.style.width = Math.abs(a - o) + '%'; th.style.left = a + '%'; z.style.left = b + '%'; el.setAttribute('aria-valuenow', v); }; draw();
@@ -22,13 +23,13 @@ export function slider({ min = -100, max = 100, val = 0, def = 0, label = 'Valor
   el.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); pre(); set(v + d, true); post(); } });
   el.set = n => { v = clamp(n, min, max); draw(); }; return el;
 }
-export function labeled(label, o) { const f = o.unit ? v => fmtT(v / o.unit, true) : String, out = h('output' + (o.unit ? '.tm' : ''), { textContent: f(o.val) }); const on = o.on; const s = slider({ ...o, label, on: v => { out.textContent = f(v); on(v); } }); const e = h('div.lb', {}, h('span', { textContent: label }), s, out); e.set = v => { s.set(v); out.textContent = f(v); }; return e; }
+export function labeled(label, o) { const f = o.unit ? v => fmtT(v / o.unit) : String, out = h('output' + (o.unit ? '.tm' : ''), { textContent: f(o.val) }); const on = o.on; const s = slider({ ...o, label, on: v => { out.textContent = f(v); on(v); } }); const e = h('div.lb', {}, h('span', { textContent: label }), s, out); e.set = v => { s.set(v); out.textContent = f(v); }; return e; }
 export function seg(items, val, on) { const e = h('div.sg', { role: 'group' }); e.set = v => [...e.children].forEach((b, i) => { b.classList.toggle('on', items[i][1] === v); b.setAttribute('aria-pressed', items[i][1] === v); }); for (const [t, v] of items) e.append(h('button', { textContent: t, onclick: () => { e.set(v); on.call(e, v); } })); e.set(val); return e; }
 export function chips(items, val, on) { const e = h('div.hs'); e.set = v => [...e.children].forEach((b, i) => b.classList.toggle('on', items[i][1] === v)); for (const [t, v] of items) e.append(h('button.cp', { textContent: t, onclick: ev => { e.set(v); ev.currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); on(v); } })); e.set(val); return e; }
 // fila de parámetros con un solo control deslizante
 export function params(defs, vals, on, end) { // defs: [key,label,min,max,def,unit] (unit: si es un tiempo, cuántas partes tiene un segundo: 10 = décimas, 1 = segundos)
   const row = h('div.hs'), box = h('div'), e = h('div.pc', { style: 'padding:0' }, defs.length > 1 ? row : null, box); let cur = 0; const bs = defs.map((d, i) => h('button.pm', { onclick: () => pick(i) }, h('b'), h('span', { textContent: d[1] }))); row.append(...bs);
-  const lab = () => bs.forEach((b, i) => { const d = defs[i], v = vals[d[0]] ?? d[4]; b.firstChild.textContent = d[5] ? fmtT(v / d[5], true) : v > 0 && d[2] < 0 ? '+' + v : v; b.classList.toggle('ch', v !== d[4]); b.classList.toggle('on', i === cur); });
+  const lab = () => bs.forEach((b, i) => { const d = defs[i], v = vals[d[0]] ?? d[4]; b.firstChild.textContent = d[5] ? fmtT(v / d[5]) : v > 0 && d[2] < 0 ? '+' + v : v; b.classList.toggle('ch', v !== d[4]); b.classList.toggle('on', i === cur); });
   const pick = i => { cur = i; const d = defs[i]; const o = { min: d[2], max: d[3], def: d[4], val: vals[d[0]] ?? d[4], label: d[1], unit: d[5], on: v => { vals[d[0]] = v; lab(); on(d[0], v); }, end }; box.replaceChildren(defs.length > 1 ? slider(o) : labeled(d[1], o)); lab(); if (defs.length > 1) bs[i].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); };
   e.refresh = () => pick(cur); pick(0); return e;
 }

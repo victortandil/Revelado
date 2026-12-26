@@ -48,16 +48,17 @@ async function separate(L, R) {
   return voz;
 }
 // HQ: HTDemucs (MIT), recibe el sonido tal cual en tramos de 343980 muestras y devuelve 4 pistas; la voz es la 4.ª
-async function separateHQ(L, R) {
-  const s = await load('voces-hq'), n = L.length, T = 343980, HOP = T * 3 / 4, Q = T / 4, acc = new Float32Array(n + T), den = new Float32Array(n + T), seg = new Float32Array(2 * T);
+async function separateHQ(L, R, stereo) {
+  const s = await load('voces-hq'), n = L.length, T = 343980, HOP = T * 3 / 4, Q = T / 4, acc = new Float32Array(n + T), den = new Float32Array(n + T), seg = new Float32Array(2 * T), acR = stereo ? new Float32Array(n + T) : null;
   const w = i => Math.min(1, (i + 1) / Q, (T - i) / Q);
   for (let a = 0; a < Math.max(1, n - Q); a += HOP) {
     seg.fill(0); for (let i = 0; i < T && a + i < n; i++) { seg[i] = L[a + i]; seg[T + i] = R[a + i]; }
     const o = (await s.run({ [s.inputNames[0]]: new ort.Tensor('float32', seg, [1, 2, T]) }))[s.outputNames[0]].data, v0 = 3 * 2 * T;
-    for (let i = 0; i < T; i++) { const ww = w(i); acc[a + i] += (o[v0 + i] + o[v0 + T + i]) * .5 * ww; den[a + i] += ww; }
+    for (let i = 0; i < T; i++) { const ww = w(i); if (stereo) { acc[a + i] += o[v0 + i] * ww; acR[a + i] += o[v0 + T + i] * ww; } else acc[a + i] += (o[v0 + i] + o[v0 + T + i]) * .5 * ww; den[a + i] += ww; }
     step(Math.min(1, (a + HOP) / n));
   }
+  if (stereo) { const vl = new Float32Array(n), vr = new Float32Array(n); for (let j = 0; j < n; j++) { const d = Math.max(den[j], 1e-6); vl[j] = acc[j] / d; vr[j] = acR[j] / d; } return { L: vl, R: vr }; } /* con su volumen real, para poder restarla de la mezcla */
   const voz = new Float32Array(n); let pk = 0; for (let j = 0; j < n; j++) { voz[j] = acc[j] / Math.max(den[j], 1e-6); pk = Math.max(pk, Math.abs(voz[j])); }
   if (pk > 1e-4) { const g = .9 / pk; for (let j = 0; j < n; j++) voz[j] *= g; } return voz;
 }
-onmessage = async e => { try { const voz = await (e.data.hq ? separateHQ : separate)(e.data.L, e.data.R); postMessage({ ok: 1, voz }, [voz.buffer]); } catch (err) { postMessage({ ok: 0, error: String(err && err.message || err) }); } };
+onmessage = async e => { try { const voz = await (e.data.hq ? separateHQ : separate)(e.data.L, e.data.R, e.data.stereo); if (voz.L) postMessage({ ok: 1, L: voz.L, R: voz.R }, [voz.L.buffer, voz.R.buffer]); else postMessage({ ok: 1, voz }, [voz.buffer]); } catch (err) { postMessage({ ok: 0, error: String(err && err.message || err) }); } };
