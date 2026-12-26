@@ -1,0 +1,21 @@
+name: Modelos de voz más grandes
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  w:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q huggingface_hub
+      - run: python pruebas/whisper_mas.py
+      - name: Subir resultados
+        run: |
+          cd salida && git init -q && git checkout -q -b recursos-whisper && git -c user.name=ci -c user.email=ci@x commit -q --allow-empty -m base
+          U="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
+          find . -type f -size -50M -not -path './.git/*' -print0 | xargs -0 git add && git -c user.name=ci -c user.email=ci@x commit -qm chicos && git -c http.postBuffer=524288000 push -qf "$U" recursos-whisper
+          find . -type f -size +50M -not -path './.git/*' | sort | while read f; do git add "$f" && git -c user.name=ci -c user.email=ci@x commit -qm "$f" && git -c http.postBuffer=524288000 push -q "$U" recursos-whisper; done
