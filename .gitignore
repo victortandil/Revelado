@@ -5,3 +5,5 @@ local.properties
 *.keystore
 __pycache__/
 app/src/main/assets/www/vt/
+app/src/main/assets/www/packs.json
+recursos/

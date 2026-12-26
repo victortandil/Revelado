@@ -2,7 +2,7 @@
 const N = window.Nativo; export const REPO = 'victortandil/revelado';
 export const version = N ? N.version() : '0.0.0'; export const isApp = !!N;
 const wait = {}; let seq = 1; let updCb = null, inCb = null;
-window.__nat = (k, a, b) => { if (k === 'dl') dlCb && dlCb(a, b); else if (k === 'upd') updCb && updCb(a, b); else if (k === 'in') inCb && inCb(a); else if (wait[a]) { const f = wait[a]; delete wait[a]; f(b); } };
+window.__nat = (k, a, b) => { if (k === 'pk') { window.__pk && window.__pk(a, b); return; } if (k === 'dl') dlCb && dlCb(a, b); else if (k === 'upd') updCb && updCb(a, b); else if (k === 'in') inCb && inCb(a); else if (wait[a]) { const f = wait[a]; delete wait[a]; f(b); } };
 export const onIncoming = f => { inCb = f; const p = N && N.pending(); if (p) f(p); };
 const call = fn => new Promise(r => { const id = String(seq++); wait[id] = r; fn(id); });
 export async function pickFile(mime, accept) { if (N) { const u = await call(id => N.pickType(id, mime)); return u ? loadUrl(u + '?raw') : null; } return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); }); }

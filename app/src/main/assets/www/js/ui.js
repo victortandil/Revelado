@@ -10,7 +10,7 @@ import { drawText, drawFrame, loadFont, FRAMES, BGS, TXT0 } from './draw.js';
 import { SHAPES, SHP0, drawShape, isLine, canFill, canHead, canBend } from './shapes.js';
 import { mountCollage } from './collage.js';
 import { mountVideo, videoOp } from './video.js';
-import * as ST from './sticker.js'; import * as LT from './letra.js';
+import * as ST from './sticker.js'; import * as LT from './letra.js'; import * as PK from './packs.js';
 import { flood, box as vbox } from './vision.js';
 import { skyMask, makeSky, SKIES } from './fsky.js';
 import { HELP, VHELP, TIPS } from './ayuda.js';
@@ -874,7 +874,7 @@ function helpSheet() { /* ayuda: trucos, y qué hace cada herramienta de fotos y
 function offlineSheet() { /* sin internet: casi todo viene dentro de la app; acá se ve qué falta y se baja de una vez */
   const has = nat.hasAI && nat.hasModel(), ok = t => h('p', { textContent: '✔ ' + t, style: 'margin:4px 0' }), no = t => h('p', { textContent: '✘ ' + t, style: 'margin:4px 0;opacity:.85' });
   const f = h('i', { style: 'display:block;height:100%;background:#ff4fa3;transform:translateX(-100%);transition:transform .2s' }), go = h('button.bt.big', { html: `<span>${has ? 'Ya está descargada' : 'Descargar ahora (103 MB)'}</span>`, disabled: has || !nat.hasAI, onclick: async () => { go.disabled = true; const e = await nat.getModel(v => { f.style.transform = `translateX(${v - 100}%)`; go.querySelector('span').textContent = v + ' %'; }); if (e) { go.disabled = false; go.querySelector('span').textContent = 'Reintentar'; return toast('No se pudo descargar: ' + e); } S.best = true; keep(); go.querySelector('span').textContent = 'Lista ✔'; toast('Listo: ya podés usar todo sin internet'); } });
-  sheet('Sin internet', h('div', {}, h('b', { textContent: 'Funciona sin conexión', style: 'display:block;margin:6px 0' }), ok('Toda la IA del teléfono: varita, quitar fondo, eliminar objeto, estilos, retrato, ampliar, revivir, caras'), ok('Editor de video, subtítulos automáticos, música y sonidos'), ok('Collage, stickers, textos, marcos y filtros'),
+  sheet('Sin internet', h('div', {}, h('div.act', {}, bt('Recursos guardados en el teléfono', () => { closeSheet(); PK.manage(); }, true)), h('p', { textContent: 'Los modelos de IA y la música se bajan una sola vez (la primera vez que los usás, o desde el botón de arriba). Después todo esto funciona sin conexión:', style: 'margin:6px 0' }), h('b', { textContent: 'Funciona sin conexión', style: 'display:block;margin:6px 0' }), ok('Toda la IA del teléfono: varita, quitar fondo, eliminar objeto, estilos, retrato, ampliar, revivir, caras'), ok('Editor de video, subtítulos automáticos, música y sonidos'), ok('Collage, stickers, textos, marcos y filtros'),
     h('b', { textContent: 'Lo único que se descarga aparte', style: 'display:block;margin:10px 0 6px' }), (has ? ok : no)('IA de máxima calidad para Eliminar objeto (103 MB). Sin ella, Eliminar objeto igual anda con la IA normal'), h('div', { style: 'height:6px;border-radius:3px;overflow:hidden;background:#ffffff22;margin:8px 0' }, f), go,
     h('b', { textContent: 'Necesita internet sí o sí', style: 'display:block;margin:12px 0 6px' }), no('Las 4 herramientas de «En la nube» (marcadas con 🌐)'), no('Buscar actualizaciones'), no('Voz en off: depende de que las voces del teléfono estén descargadas (Ajustes de Android › Texto a voz)')));
 }

@@ -23,6 +23,13 @@ jobs:
         run: |
           if [ -n "$KS" ]; then echo "$KS" | tr -d ' \n\r' | base64 -d > "$RUNNER_TEMP/clave.jks"; echo "KEYSTORE_FILE=$RUNNER_TEMP/clave.jks" >> "$GITHUB_ENV"; echo "FIRMA=si" >> "$GITHUB_ENV"; else echo "FIRMA=no" >> "$GITHUB_ENV"; echo "::warning::Falta ANDROID_KEYSTORE_BASE64: se compila y prueba, pero no se publica"; fi
           echo "VER=$(sed -n 's/^name=//p' version.properties)" >> "$GITHUB_ENV"
+      - name: Recursos fuera del instalador (se suben una sola vez)
+        run: |
+          python3 pruebas/packs.py --mover
+          gh release view recursos >/dev/null 2>&1 || gh release create recursos --title "Recursos de la app" --notes "Modelos de IA y música libre que la app baja una sola vez (no vienen en el instalador). Cada archivo lleva su huella en el nombre." --prerelease --latest=false --target "$GITHUB_SHA"
+          gh release view recursos --json assets --jq '.assets[].name' | sort > "$RUNNER_TEMP/ya.txt"; ls recursos | sort > "$RUNNER_TEMP/todos.txt"; comm -23 "$RUNNER_TEMP/todos.txt" "$RUNNER_TEMP/ya.txt" > "$RUNNER_TEMP/faltan.txt"; echo "faltan subir: $(wc -l < "$RUNNER_TEMP/faltan.txt") de $(wc -l < "$RUNNER_TEMP/todos.txt")"
+          cd recursos; xargs -r -n 6 gh release upload recursos < "$RUNNER_TEMP/faltan.txt"; cd ..; rm -rf recursos
+          test "$(gh release view recursos --json assets --jq '.assets | length')" -ge "$(wc -l < "$RUNNER_TEMP/todos.txt")"
       - name: Compilar
         run: |
           mkdir -p salida

@@ -1,3 +1,9 @@
+**Novedades 1.29.0**
+- Actualizaciones livianas: los modelos de IA y la música ya no vienen en el instalador. Se bajan una sola vez, quedan guardados en el teléfono y no se vuelven a bajar al actualizar. La primera vez que uses cada cosa, la app pregunta y muestra el avance; si se corta, sigue desde donde quedó
+- Son cinco recursos: IA de fotos y video (435 MB), Subtítulos rápidos (73 MB), Subtítulos precisos (1 GB), Quitar la música de una canción (300 MB) y Música libre (213 MB). En Opciones › Sin internet › Recursos guardados se ven, se bajan por adelantado o se borran
+- Importante: al pasar a esta versión hay que bajarlos una vez más (después ya no)
+- Tapar caras: mejor detección de caras cortadas por el borde también en fotos y videos chicos
+
 **Novedades 1.28.1**
 - Contraer y desplegar las herramientas ahora es animado: el panel se desliza y la vista previa, la línea de tiempo y las capas acompañan el movimiento (video, fotos y collage)
 

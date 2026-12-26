@@ -154,6 +154,8 @@ public class MainActivity extends Activity {
     private String tag(Uri u) { String t = null; try { t = getContentResolver().getType(u); } catch (Exception ignored) { } String ps = String.valueOf(u.getPath()).toLowerCase(); boolean v = t != null ? t.startsWith("video/") : ps.contains("/video/") || ps.matches(".*\\.(mp4|m4v|mov|3gp|webm)$"); return expose(u) + (v ? "#video" : ""); } // los videos van al editor de video
     private String expose(Uri u) { String k = UUID.randomUUID().toString(); media.put(k, u); return BASE + "media/" + k; }
 
+    volatile boolean packStop;
+    File packFile(String p) { if (p == null || p.isEmpty() || p.contains("..") || p.startsWith("/") || !p.matches("(ai|m)/[A-Za-z0-9_./ áéíóúñÁÉÍÓÚÑ()'&,+-]+")) return null; return new File(new File(getFilesDir(), "packs"), p); }
     void js(String kind, String a, String b) {
         String c = "window.__nat&&__nat(" + JSONObject.quote(kind) + "," + JSONObject.quote(a) + "," + (b == null ? "null" : JSONObject.quote(b)) + ")";
         runOnUiThread(() -> { if (web != null) web.evaluateJavascript(c, null); });
@@ -191,6 +193,7 @@ public class MainActivity extends Activity {
                     if ("raw".equals(u.getQuery())) return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, getContentResolver().openInputStream(m)); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, photo(m)); }
                 if (p.matches("(e|s|fonts)/.*")) h.put("Cache-Control", "max-age=604800");
                 if (p.contains("..")) throw new IOException(p);
+                { File pf = packFile(p); if (pf != null && pf.isFile()) { h.put("Content-Length", String.valueOf(pf.length())); return new WebResourceResponse(mime(p), null, 200, "OK", h, new java.io.FileInputStream(pf)); } } /* recursos bajados una sola vez */
                 return new WebResourceResponse(mime(p), p.matches(".*\\.(html|js|mjs|css)") ? "utf-8" : null, 200, "OK", h, getAssets().open("www/" + p));
             } catch (Exception e) {
                 Log.w("Revelado", "404 " + p, e);
@@ -279,6 +282,28 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void aiFree() { aiThread.execute(ai::free); }
         @JavascriptInterface public boolean hasModel(String n) { return n.equals("lama") && Ai.modelFile(MainActivity.this, n).exists(); }
         @JavascriptInterface public void dropModel(String n) { if (n.equals("lama")) aiThread.execute(() -> { ai.free(); Ai.modelFile(MainActivity.this, n).delete(); }); }
+        // ---------- recursos que se bajan una sola vez y quedan fuera del instalador ----------
+        @JavascriptInterface public String packSizes(String paths) { org.json.JSONArray o = new org.json.JSONArray(); try { org.json.JSONArray in = new org.json.JSONArray(paths); for (int i = 0; i < in.length(); i++) { File f = packFile(in.getString(i)); o.put(f != null && f.isFile() ? f.length() : -1); } } catch (Exception e) { Log.e("Revelado", "packSizes", e); } return o.toString(); }
+        @JavascriptInterface public void packDrop(String paths) { try { org.json.JSONArray in = new org.json.JSONArray(paths); for (int i = 0; i < in.length(); i++) { File f = packFile(in.getString(i)); if (f != null) { f.delete(); new File(f.getPath() + ".part").delete(); } } } catch (Exception e) { Log.e("Revelado", "packDrop", e); } }
+        @JavascriptInterface public void packStop() { packStop = true; }
+        @JavascriptInterface public double packFree() { return getFilesDir().getUsableSpace(); }
+        @JavascriptInterface public void packGet(String path, String url, double size) {
+            final File f = packFile(path); if (f == null || url == null || !url.toLowerCase().startsWith(RELEASES)) { js("pk", "error", "Dirección no válida"); return; }
+            packStop = false;
+            io.execute(() -> {
+                File tmp = new File(f.getPath() + ".part"); final long total = (long) size;
+                try {
+                    f.getParentFile().mkdirs(); long have = tmp.isFile() ? tmp.length() : 0; if (have >= total) { tmp.delete(); have = 0; }
+                    if (getFilesDir().getUsableSpace() < (total - have) + (64L << 20)) throw new IOException("No hay espacio libre suficiente");
+                    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection(); c.setConnectTimeout(15000); c.setReadTimeout(30000); if (have > 0) c.setRequestProperty("Range", "bytes=" + have + "-");
+                    int code = c.getResponseCode(); if (code == 200) have = 0; else if (code != 206) throw new IOException("El servidor respondió " + code);
+                    long done = have, lastT = 0; byte[] b = new byte[1 << 16]; int n;
+                    try (InputStream in = c.getInputStream(); OutputStream o = new FileOutputStream(tmp, have > 0)) { while ((n = in.read(b)) > 0) { if (packStop) throw new IOException("cancelado"); o.write(b, 0, n); done += n; long now = System.currentTimeMillis(); if (now - lastT > 250) { lastT = now; js("pk", "pct", String.valueOf(done)); } } }
+                    if (tmp.length() != total) { if (tmp.length() > total) tmp.delete(); throw new IOException("La descarga quedó incompleta"); }
+                    f.delete(); if (!tmp.renameTo(f)) throw new IOException("No se pudo guardar"); js("pk", "ok", path);
+                } catch (Exception e) { Log.e("Revelado", "recurso " + path, e); js("pk", "error", e instanceof java.net.UnknownHostException ? "Sin conexión a internet" : String.valueOf(e.getMessage())); } /* lo bajado queda en .part y se retoma la próxima vez */
+            });
+        }
         @JavascriptInterface public void getModel(String n, String url, double size) {
             if (!n.equals("lama") || !url.toLowerCase().startsWith(RELEASES)) { js("dl", "error", "Dirección no válida"); return; }
             io.execute(() -> {

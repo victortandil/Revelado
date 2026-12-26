@@ -51,6 +51,10 @@ final class Ai {
 
     /** Los modelos de más de 100 MB van partidos en .p0, .p1… (límite de GitHub) y se juntan al cargarlos. */
     private static byte[] asset(Context ctx, String name) throws Exception {
+        // primero los recursos bajados una sola vez (files/packs), después los que vienen en el instalador
+        File pd = new File(new File(ctx.getFilesDir(), "packs"), "ai"), whole = new File(pd, name + ".onnx");
+        if (whole.isFile()) try (InputStream in = new java.io.FileInputStream(whole)) { return readAll(in); }
+        if (new File(pd, name + ".onnx.p0").isFile()) { java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(); for (int i = 0; ; i++) { File f = new File(pd, name + ".onnx.p" + i); if (!f.isFile()) break; try (InputStream q = new java.io.FileInputStream(f)) { o.write(readAll(q)); } } return o.toByteArray(); }
         try (InputStream in = ctx.getAssets().open("www/ai/" + name + ".onnx")) { return readAll(in); } catch (java.io.FileNotFoundException e) {
             java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream(); for (int i = 0; ; i++) { InputStream in; try { in = ctx.getAssets().open("www/ai/" + name + ".onnx.p" + i); } catch (java.io.FileNotFoundException f) { if (i == 0) throw e; break; } try (InputStream q = in) { o.write(readAll(q)); } } return o.toByteArray(); } }
     private static byte[] readAll(InputStream in) throws Exception {

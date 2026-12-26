@@ -6,6 +6,7 @@ import { readMp4, blobReader, urlReader } from './vmp4.js';
 import { h, clamp, params, seg, chips, slide } from './widgets.js';
 import { icon } from './icons.js';
 import { ai, rest } from './ai.js';
+import * as PK from './packs.js';
 import { TSTYLES, ANIM_IN, ANIM_OUT, ANIM_LOOP, textCanvas, animAt, wordTimes, fontsReady } from './vtext.js';
 import { TPL, TRANS, MOM, beatOf } from './vtpl.js';
 import { FILTERS } from './presets.js';
@@ -527,7 +528,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   async function pickMusic() { const b = await D.nat.pickFile('audio/*', 'audio/*'); if (!b) return; await D.busy(async () => { try { await useMusic(b.name || 'Tu canción', await b.arrayBuffer(), URL.createObjectURL(b)); } catch (e) { D.toast('Ese archivo de sonido no se pudo leer'); } }, 'Leyendo la música…', '🎵', 'musica', 1500); }
   function musicMenu() { D.sheet('Música', note(P.music ? `Ahora suena: ${P.music.name}` : 'Libre (sin pedir permiso ni dar crédito) o una canción tuya.'), row(B(P.music ? 'Cambiar por música libre' : 'Música libre', 'music', () => { D.closeSheet(); libSheet(); }, true), B(P.music ? 'Cambiar por una tuya' : 'De tus archivos', 'plus', () => { D.closeSheet(); pickMusic(); })), P.music ? row(B('Sumar otra canción', 'copy-plus', () => { D.closeSheet(); libSheet(true); }), B('Quitar la música', 'x', () => { D.closeSheet(); snap(); P.music = null; if (music) { music.pause(); music = null; } ui(); })) : null, h('div.act', {}, D.bt('Cerrar', () => D.closeSheet()))); }
   function voiceMenu() { D.sheet('Voz', row(B('Grabar tu voz', 'mic', () => { D.closeSheet(); recVoice(); }, true), B('Voz leída de un texto', 'message-square-text', () => { D.closeSheet(); voiceSheet(); })), h('div.act', {}, D.bt('Cerrar', () => D.closeSheet()))); }
-  async function libSheet(extra) {
+  async function libSheet(extra) { if (!(await PK.need('musica', 'Para la música libre'))) return;
     if (!lib) lib = await fetch('m/lista.json').then(r => r.ok ? r.json() : []).catch(() => []); if (!lib.length) return D.toast('La biblioteca de música llega en la próxima versión');
     let au = null; const stop = () => { if (au) { au.pause(); au = null; } }; const moods = [...new Set(lib.map(q => q.m))];
     const list = h('div'), show2 = m => list.replaceChildren(...lib.filter(q => q.m === m).map(q => h('div.ly', {}, h('button.ib', { html: icon('play'), 'aria-label': 'Escuchar ' + q.n, onclick: () => { const was = au && au.dataset.f === q.f; stop(); if (was) return; au = new Audio('m/' + q.f); au.dataset.f = q.f; au.play(); } }), h('button.nm', { onclick: async () => { stop(); D.closeSheet(); await D.busy(async () => { const r = await fetch('m/' + q.f), ab = await r.arrayBuffer(); if (extra) { const buf = await decodeFile(ab); snap(); P.voices.push({ buf, s: q.n, t0: t, vol: .8, ic: '🎵', off: 0, len: Math.min(buf.duration, Math.max(1, total() - t)), fo: 1.5 }); } else await useMusic(q.n, ab, 'm/' + q.f); }, 'Preparando la música…', '🎵', 'musica', 1200); } }, q.n, h('small', { textContent: `${q.m} · ${fmtT(q.d)} · ${q.a} (${q.l})` })))));
@@ -834,7 +835,11 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
   async function autoSubs(key = 'clips') {
     if (playing) pause(); let res = null; const q = subSources().find(x => x.key === key); if (!q) return D.toast('Eso ya no está en el proyecto');
     const song = key === 'music' || (q.src.k === 'v' && (P.voices.find(v => v.id === q.src.id) || {}).ic === '🎵'), sep = (P.subSep || 'no') === 'si' || ((P.subSep || 'no') === 'auto' && song);
-    const best = (PREF.subQ || 'best') === 'best';
+    let best = (PREF.subQ || 'best') === 'best';
+    if (best && !(await PK.need('voz-precisa', 'Para los subtítulos precisos'))) best = false; /* sin el modelo grande se sigue con el rápido */
+    if (!best && !(await PK.need('voz', 'Para los subtítulos automáticos'))) return;
+    if (sep && !(await PK.need('voces', 'Para quitar la música antes de escuchar'))) return;
+    if (best && !(await PK.has('voz'))) await PK.need('voz', 'Como respaldo de los subtítulos').catch(() => { });
     const opt = { rate: sep ? 44100 : 16000, clips: key === 'clips', music: key === 'music', voices: q.src.k === 'v' ? P.voices.find(v => v.id === q.src.id) : false, pvs: q.src.k === 'pv' ? P.layers.find(l => l.id === q.src.id) : false, force: true };
     await D.busy(async () => {
       const pcm = await mixAudio(opt); if (!pcm) throw new Error('eso no tiene sonido'); { let pk = 0; for (let i = 0; i < pcm.N; i += 7) pk = Math.max(pk, Math.abs(pcm.L[i]), Math.abs(pcm.R[i])); if (pk < .003) throw new Error('eso está en silencio'); }
@@ -914,7 +919,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
       setTimeout(() => { const sc = document.getElementById('scrim'); if (sc) sc.addEventListener('click', () => fin(undefined), { once: true }); }, 50);
     });
   }
-  async function useTpl(T, given) { let goal2 = null;
+  async function useTpl(T, given) { let goal2 = null; await PK.need('musica', 'Para la música de las plantillas'); /* si dice que no, la plantilla se arma sin música */
     const L = given ? given.map(x => ({ video: false, x })) : await D.nat.pickMedia(T.max || 30); if (!L.length) return; if (T.min && L.length < T.min) return D.toast(`Esta plantilla usa ${T.min} fotos o videos`);
     const goal = given ? null : await durSheet(L.length, L.filter(it => it.video)); if (goal === undefined) return;
     let ok = false; boot();
@@ -922,7 +927,7 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
       P = fresh(); hist = []; sel = 0; t = 0; tab = 'Texto'; if (music) { music.pause(); music = null; } const out = await addItems(L.map(it => it.video ? { video: true, x: it.x || { url: it.url } } : { video: false, x: it.x, url: it.url }), 0, true); if (!out) throw new Error('no se pudieron leer las fotos');
       P.fmt = T.fmt; let beat = .5;
       if (!lib) lib = await fetch('m/lista.json').then(r => r.ok ? r.json() : []).catch(() => []);
-      const pool = lib.filter(q => q.m === T.m), tr0 = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+      const pool = (await PK.has('musica')) ? lib.filter(q => q.m === T.m) : [], tr0 = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
       if (tr0) { const buf = await decodeFile(await (await fetch('m/' + tr0.f)).arrayBuffer()), b0 = beatOf(buf); beat = b0.beat; P.music = { buf, name: tr0.n, url: 'm/' + tr0.f, vol: .8, from: b0.off, dur: buf.duration }; music = new Audio('m/' + tr0.f); music.preload = 'auto'; }
       const items = P.clips.slice(), n = items.length, vids = items.filter(c => c.k === 'v'), longest = Math.max(0, ...vids.map(c => c.b));
       if (goal === 'song' && P.music) goal2 = P.music.dur - P.music.from; else if (goal === 'long') goal2 = longest || null; else goal2 = goal;
