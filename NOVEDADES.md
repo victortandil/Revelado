@@ -1,3 +1,10 @@
+**Novedades 1.36.0**
+- Agregar varios videos y fotos a la vez, también mezclados: quedan en la misma línea, uno al lado del otro
+- Video de un color: negro, blanco, rosa y otros, o el color que quieras, con la duración que elijas y el formato del video. Después se le puede cambiar el color y el largo
+- Arreglado: en un video vacío ahora se puede alargar o acortar la duración. Los filtros y la música que lo cubrían entero acompañan el cambio
+- La duración de fotos, colores y video vacío llega a 10 minutos, con botones para sumar o restar de a poco (antes las fotos llegaban a 15 segundos)
+- «Videos o fotos» los suma a la línea principal, después del clip elegido. Para que uno tape a otro, se mantiene apretado y se arrastra hacia arriba
+
 **Novedades 1.35.1**
 - Arreglado el ícono roto en la ventana de espera de «Separando la voz de la música». Si a la app le falta un dibujo, ahora muestra el emoji del teléfono: nunca más un cuadro roto
 - El botón «Cancelar» de las ventanas de espera ya no queda con el texto pegado a los bordes

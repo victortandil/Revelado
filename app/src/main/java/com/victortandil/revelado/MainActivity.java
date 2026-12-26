@@ -352,6 +352,9 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void pickMedia(String id) { /* fotos y videos juntos, para las plantillas */
             pickId = id; runOnUiThread(() -> { Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType("*/*").putExtra(Intent.EXTRA_MIME_TYPES, new String[] { "image/*", "video/*" }).addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true); try { startActivityForResult(i, PICK_MANY); } catch (ActivityNotFoundException e) { js("r", id, null); } });
         }
+        @JavascriptInterface public void pickVideos(String id) { /* uno o varios videos a la vez */
+            pickId = id; runOnUiThread(() -> { Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType("video/*").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true); try { startActivityForResult(i, PICK_MANY); } catch (ActivityNotFoundException e) { js("r", id, null); } });
+        }
         @JavascriptInterface public void pickMany(String id) {
             pickId = id;
             runOnUiThread(() -> { Intent i = new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true); try { startActivityForResult(i, PICK_MANY); } catch (ActivityNotFoundException e) { js("r", id, null); } });

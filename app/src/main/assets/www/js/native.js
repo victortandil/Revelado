@@ -22,7 +22,8 @@ export const ttsSay = (text, voice, rate, pitch) => hasTTS ? call(id => N.ttsSay
 export async function keepVideo(u) { if (!N || !N.keepVideo) return null; return await call(id => N.keepVideo(id, u)); }
 export function dropKept(L) { if (N && N.dropKept && L.length) N.dropKept(L.join(',')); }
 export async function convertVideo(u) { if (!N || !N.convertVideo) return null; return await call(id => N.convertVideo(id, u)); }
-export async function pickVideo() { if (N) { const u = await call(id => N.pickType(id, 'video/*')); return u ? { url: u } : null; } return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'video/*'; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); }); }
+/** Uno o varios videos: [{url}] o, en la computadora, [File]. */
+export async function pickVideos(max = 30) { if (N && N.pickVideos) { const u = await call(id => N.pickVideos(id)); return u ? u.split('\n').slice(0, max).map(q => ({ url: q.replace(/#video$/, '') })) : []; } if (N) { const u = await call(id => N.pickType(id, 'video/*')); return u ? [{ url: u }] : []; } return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'video/*'; i.multiple = true; i.onchange = () => r([...i.files].slice(0, max)); i.oncancel = () => r([]); i.click(); }); }
 export async function pickImage() {
   if (N) { const u = await call(id => N.pick(id)); return u ? loadUrl(u) : null; }
   return new Promise(r => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => r(i.files[0] || null); i.oncancel = () => r(null); i.click(); });

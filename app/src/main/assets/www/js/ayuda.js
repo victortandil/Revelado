@@ -62,6 +62,7 @@ export const TIPS = [
   'Las barras se mueven arrastrando la bolita de costado; con doble toque en la bolita vuelven a su valor.',
   'En Video, los cinco botones de abajo (Agregar, Editar, Sonido, Texto, Efectos) agrupan todo; arriba del panel aparecen las secciones de cada uno.',
   'En Video, mantené apretado cualquier elemento de la línea de tiempo y arrastralo: a los costados cambia el momento o el orden, arriba o abajo cambia de línea.',
+  'En Video, podés elegir varios videos y fotos a la vez: se agregan uno al lado del otro. También hay videos de un color liso, con la duración que quieras.',
   'En Video, pellizcá la línea de tiempo para acercarla o alejarla. La lupa muestra todo el video de una.',
   'En Video, tocá un lugar vacío de la línea de tiempo para esconder las opciones y agrandar la vista previa.',
   'En Video, tocá de nuevo el botón de abajo que está abierto para contraer las herramientas y ver el video y las capas más grandes.',
