@@ -1,3 +1,7 @@
+**Novedades 1.31.2**
+- Capas más largas que el video: si acortás el video, los filtros, textos, música y demás capas ya no quedan con el final fuera de la pantalla. La barra termina junto con el video y se puede volver a ajustar, tanto con la bolita como tirando de la punta en la línea de tiempo
+- Las barras deslizantes nunca dejan la bolita fuera de la pantalla
+
 **Novedades 1.31.1**
 - Videos en capa: al agregar un filtro o ajuste, el cuadro de muestra ahora incluye los videos y fotos que están en capas (antes se veía solo el clip principal, por ejemplo un fondo negro)
 - Lo mismo para Tapar caras, Borrar algo del video, el texto que sigue a un objeto y las miniaturas de los efectos: ahora también trabajan sobre los videos en capa
