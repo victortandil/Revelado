@@ -836,10 +836,9 @@ export function mountVideo(D) { // D: sheet, closeSheet, toast, busy, bt, row, h
     if (playing) pause(); let res = null; const q = subSources().find(x => x.key === key); if (!q) return D.toast('Eso ya no está en el proyecto');
     const song = key === 'music' || (q.src.k === 'v' && (P.voices.find(v => v.id === q.src.id) || {}).ic === '🎵'), sep = (P.subSep || 'no') === 'si' || ((P.subSep || 'no') === 'auto' && song);
     let best = (PREF.subQ || 'best') === 'best';
+    if (!(await PK.need('voz', 'Para los subtítulos automáticos'))) return; /* trae también el motor de voz */
     if (best && !(await PK.need('voz-precisa', 'Para los subtítulos precisos'))) best = false; /* sin el modelo grande se sigue con el rápido */
-    if (!best && !(await PK.need('voz', 'Para los subtítulos automáticos'))) return;
-    if (sep && !(await PK.need('voces', 'Para quitar la música antes de escuchar'))) return;
-    if (best && !(await PK.has('voz'))) await PK.need('voz', 'Como respaldo de los subtítulos').catch(() => { });
+    if (sep && !((await PK.need('ia', 'Para quitar la música antes de escuchar')) && (await PK.need('voces', 'Para quitar la música antes de escuchar')))) return;
     const opt = { rate: sep ? 44100 : 16000, clips: key === 'clips', music: key === 'music', voices: q.src.k === 'v' ? P.voices.find(v => v.id === q.src.id) : false, pvs: q.src.k === 'pv' ? P.layers.find(l => l.id === q.src.id) : false, force: true };
     await D.busy(async () => {
       const pcm = await mixAudio(opt); if (!pcm) throw new Error('eso no tiene sonido'); { let pk = 0; for (let i = 0; i < pcm.N; i += 7) pk = Math.max(pk, Math.abs(pcm.L[i]), Math.abs(pcm.R[i])); if (pk < .003) throw new Error('eso está en silencio'); }

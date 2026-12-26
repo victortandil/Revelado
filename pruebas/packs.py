@@ -3,9 +3,9 @@
 import os, sys, json, hashlib, shutil, re
 W = 'app/src/main/assets/www'; OUT = 'recursos'; os.makedirs(OUT, exist_ok=True)
 PACKS = [('voz-precisa', 'Subtítulos precisos', lambda p: p.startswith('ai/whisper/whisper-large-v3-turbo_timestamped/onnx/')),
-         ('voz', 'Subtítulos rápidos', lambda p: p.startswith('ai/whisper/whisper-base_timestamped/onnx/')),
+         ('voz', 'Subtítulos rápidos', lambda p: p.startswith('ai/whisper/whisper-base_timestamped/onnx/') or p.startswith('ai/tjs/')),  # incluye el motor de voz (transformers.js)
          ('voces', 'Quitar la música de una canción', lambda p: p.startswith('ai/voces-hq.onnx')),
-         ('ia', 'IA de fotos y video', lambda p: re.fullmatch(r'ai/[^/]+\.onnx(\.p\d+)?', p) is not None),
+         ('ia', 'IA de fotos y video', lambda p: re.fullmatch(r'ai/[^/]+\.onnx(\.p\d+)?', p) is not None or re.fullmatch(r'ai/ort[^/]*', p) is not None),  # incluye el motor ONNX
          ('musica', 'Música libre', lambda p: p.startswith('m/') and not p.endswith('.json'))]
 files = sorted(os.path.relpath(os.path.join(r, f), W) for d in ('ai', 'm') for r, _, fs in os.walk(os.path.join(W, d)) for f in fs)
 man = {'tag': 'recursos', 'packs': {k: {'n': n, 'files': []} for k, n, _ in PACKS}}

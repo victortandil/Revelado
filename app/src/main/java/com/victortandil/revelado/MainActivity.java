@@ -193,7 +193,7 @@ public class MainActivity extends Activity {
                     if ("raw".equals(u.getQuery())) return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, getContentResolver().openInputStream(m)); return new WebResourceResponse("application/octet-stream", null, 200, "OK", h, photo(m)); }
                 if (p.matches("(e|s|fonts)/.*")) h.put("Cache-Control", "max-age=604800");
                 if (p.contains("..")) throw new IOException(p);
-                { File pf = packFile(p); if (pf != null && pf.isFile()) { h.put("Content-Length", String.valueOf(pf.length())); return new WebResourceResponse(mime(p), null, 200, "OK", h, new java.io.FileInputStream(pf)); } } /* recursos bajados una sola vez */
+                { File pf = packFile(p); if (pf != null && pf.isFile()) { h.put("Content-Length", String.valueOf(pf.length())); return new WebResourceResponse(mime(p), p.matches(".*\\.(html|js|mjs|css)") ? "utf-8" : null, 200, "OK", h, new java.io.FileInputStream(pf)); } } /* recursos bajados una sola vez */
                 return new WebResourceResponse(mime(p), p.matches(".*\\.(html|js|mjs|css)") ? "utf-8" : null, 200, "OK", h, getAssets().open("www/" + p));
             } catch (Exception e) {
                 Log.w("Revelado", "404 " + p, e);

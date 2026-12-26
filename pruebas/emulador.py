@@ -63,6 +63,8 @@ def preparar():  # instala, abre la app y una foto; devuelve la conexión con la
     log('abierta', w.js('return [__E.W,__E.H]'))
     log('equipo', w.js('return Nativo.device()'))
     w.js('window.I=await import("/js/log.js")')
+    try: log('primera vez (lista de recursos)', w.js('await new Promise(r=>setTimeout(r,1500));const c=document.getElementById("pkcard");const t=c?c.innerText.replace(/\\s+/g," ").slice(0,420):null;return t')); shot('1b_primera_vez'); w.js('const c=document.getElementById("pkcard");c&&c.remove()')
+    except Exception as e: log('primera vez FALLÓ', str(e)[:300])
     # recursos que la app baja una sola vez: se bajan acá (como haría la persona la primera vez) y se comprueba que la app los sirve
     try: log('recursos', w.js('const P=await import("/js/packs.js");const a=await P.list();const t=performance.now();const v=await P.fetchPack("voz");const i=await P.fetchPack("ia");const r=await fetch("/ai/whisper/whisper-base_timestamped/onnx/encoder_model_quantized.onnx");const b=await r.arrayBuffer();const r2=await fetch("/ai/caras.onnx");return {antes:a.map(p=>p.id+":"+p.ok+":"+Math.round(p.size/1048576)),voz:v,ia:i,s:Math.round((performance.now()-t)/1000),servido:[r.status,b.byteLength,r2.status],despues:(await P.list()).map(p=>p.id+":"+p.ok)}'))
     except Exception as e: log('recursos FALLÓ', str(e)[:500])
