@@ -224,6 +224,29 @@ case 16: {vec2 q=fract((u-.5)*(1.+f*pk)+.5);c=S(mix(u,q,f*pk));}break;
 case 17: {vec2 m=(u-.5)*vec2(uAsp,1.);float r=length(m),a=atan(m.y,m.x)+f*pk*1.6*(.6-r)*step(r,.6);c=S(vec2(cos(a),sin(a))*r/vec2(uAsp,1.)+.5);}break;
 default: c=S(u);}
 o=vec4(clamp(c,0.,1.),1.);}`,
+  // capas sueltas (para que un efecto cambie solo algunas): la misma capa sobre negro y sobre blanco da su transparencia exacta
+  vmatte: () => HEAD + `uniform sampler2D uSrc,uB;void main(){vec3 d=texture(uB,vUv).rgb-texture(uSrc,vUv).rgb;float a=clamp(1.-(d.r+d.g+d.b)/3.,0.,1.);o=vec4(vec3(a<.004?0.:a),1.);}`,
+  vunp: () => HEAD + `uniform sampler2D uSrc,uB;void main(){float a=texture(uB,vUv).r;o=vec4(a>.004?min(texture(uSrc,vUv).rgb/a,1.):vec3(0),1.);}`,
+  vmulb: () => HEAD + `uniform sampler2D uSrc,uB;void main(){o=vec4(texture(uSrc,vUv).rgb*texture(uB,vUv).r,1.);}`,
+  vcomp: () => HEAD + `uniform sampler2D uSrc,uC,uB;void main(){float a=texture(uB,vUv).r;o=vec4(texture(uSrc,vUv).rgb*(1.-a)+min(texture(uC,vUv).rgb,vec3(a)),1.);}`,
+  // efectos continuos: agua, nieve y chispas llevadas por el viento
+  vmom4: () => HEAD + `uniform sampler2D uSrc;uniform float uF,uT,uAsp,uEnv,uDir,uSpd,uSz,uQty,uMask;uniform int uE;
+vec2 mir(vec2 q){return 1.-abs(1.-mod(q,2.));}
+vec3 h3(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973));q+=dot(q,q.yxz+33.33);return fract((q.xxy+q.yzz)*q.zyx);}
+vec2 wv(vec2 p,vec2 d,float k,float w,float t){return d*cos(dot(p,d)*k-t*w);}
+void main(){vec2 u=vUv,as=vec2(uAsp,1.);float ca=cos(uDir),sa=sin(uDir),t=uT*(.25+uSpd*1.75);
+if(uE==55){float k=mix(26.,7.,uSz);vec2 p=u*as,d=vec2(ca,sa),n=vec2(-sa,ca);p+=.035*vec2(sin(p.y*5.+t*.7),cos(p.x*4.3-t*.6));
+vec2 G=wv(p,d,k,1.9,t)+.75*wv(p,normalize(d+.7*n),k*1.27,2.3,t)+.6*wv(p,normalize(d-.9*n),k*1.63,2.7,t+1.7)+.4*wv(p,n,k*2.1,3.1,t+4.);
+float A=uF*uEnv;vec2 q=u+G/as*A*mix(.0035,.011,uSz);
+if(uMask>.5){o=texture(uSrc,clamp(q,0.,1.));return;}
+vec3 c=texture(uSrc,mir(q)).rgb;float l=dot(G,normalize(vec2(-.6,-.8)));float sp=pow(max(0.,l*.36),3.);o=vec4(clamp(c*(1.+.07*l*A)+vec3(.8,.95,1.)*sp*.35*A,0.,1.),1.);return;}
+vec3 c=texture(uSrc,u).rgb,add=vec3(0);float cov=0.;vec2 m=u*as;m=vec2(ca*m.x+sa*m.y,-sa*m.x+ca*m.y);
+for(int i=0;i<6;i++){float z=float(i)/5.,sc=mix(17.,4.2,z)*mix(1.5,.62,uSz);vec2 p=m;p.x-=t*mix(.16,.52,z);p.y+=.025*sin(p.x*3.1+float(i)*2.+t*.8)+.012*sin(p.x*9.+t*1.7+float(i));p=p*sc+float(i)*vec2(17.3,9.1);
+vec2 id=floor(p),f=fract(p)-.5;vec3 r=h3(id+float(i)*31.7);if(r.x>uQty*.92)continue;vec3 r2=h3(id*1.7+71.3);vec2 e=f-(r2.xy-.5)*.5;
+if(uE==56){float R=mix(.07,.2,r.y),b=mix(.45,.2,z)+.35*r2.z;cov+=(1.-cov)*smoothstep(R,R*(1.-b)*.4,length(e))*mix(.45,.95,r.z);}
+else{float st=mix(2.2,5.,uSpd),fl=.55+.45*sin(uT*mix(5.,17.,r.y)+r.z*40.),R=mix(.018,.05,r.y);float dl=length(e*vec2(1./st,1.)),core=smoothstep(R,R*.25,dl),gl=exp(-dot(e,e)*mix(60.,110.,r.y))*.33;vec3 hot=mix(vec3(1.,.27,.03),vec3(1.,.78,.3),r2.z);float ed=smoothstep(.5,.3,max(abs(f.x),abs(f.y)));add+=(core*mix(hot,vec3(1.,.95,.8),.45)*1.5+gl*hot)*fl*ed*mix(.55,1.1,z);}}
+if(uE==56)c=mix(c,vec3(.97,.985,1.),cov*uEnv*mix(.35,1.,uF));else c=1.-(1.-c)*(1.-clamp(add*uEnv*mix(.4,1.3,uF),0.,1.));
+o=vec4(clamp(c,0.,1.),1.);}`,
   vmom3: () => HEAD + `uniform sampler2D uSrc;uniform float uP,uF,uT,uAsp;uniform int uE;
 float hs(float n){return fract(sin(n*91.345)*47453.5453);}
 float h2(vec2 c){return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}

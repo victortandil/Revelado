@@ -1,3 +1,10 @@
+**Novedades 1.37.0**
+- Efecto Agua: la imagen ondula suave, como vista en el agua. Se elige hacia dónde corre, la velocidad y el tamaño de las ondas
+- Efectos Nieve y Chispas de fuego, llevadas por el viento en la dirección elegida, con fuerza del viento, cantidad y tamaño
+- Los filtros y efectos eligen a qué afectan: lo que está abajo (como hasta ahora), todas las capas, o solo las que marques con un tilde, incluido el video principal
+- Las imágenes con partes transparentes dejan ver el video detrás: al agregarlas quedan encima del video
+- Al estirar un efecto de momento, se repite entero tantas veces como entre (la barra muestra ×5, por ejemplo). «Cada vez dura» ajusta cada repetición. Los proyectos guardados se ven igual que antes
+
 **Novedades 1.36.0**
 - Agregar varios videos y fotos a la vez, también mezclados: quedan en la misma línea, uno al lado del otro
 - Video de un color: negro, blanco, rosa y otros, o el color que quieras, con la duración que elijas y el formato del video. Después se le puede cambiar el color y el largo
