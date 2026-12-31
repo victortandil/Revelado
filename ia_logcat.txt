@@ -1,0 +1,378 @@
+12-31 22:38:16.352     0     0 I dyndbg  : Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build
+12-31 22:38:17.145     0     0 I pstore  : Using crash dump compression: deflate
+12-31 22:38:20.971     0     0 I init    : Parsing file /system/etc/init/lmkd.rc...
+12-31 22:38:21.602     0     0 I init    : starting service 'lmkd'...
+12-31 22:38:21.603     0     0 I init    : Created socket '/dev/socket/lmkd', mode 660, user 1000, group 1000
+12-31 22:38:21.616     0     0 I init    : ... started service 'lmkd' has pid 135
+12-31 22:38:21.809   158   158 W keystore2: system/security/keystore2/src/metrics_store.rs:577 - In update_keystore_crash_sysprop: Failed to read the existing system property due to: system/security/keystore2/src/metrics_store.rs:608: Property not set..Therefore, keystore crashes will not be logged.
+12-31 22:38:23.338     0     0 I init    : Created socket '/dev/socket/tombstoned_crash', mode 666, user 1000, group 1000
+12-31 22:38:26.519     0     0 I init    : service 'lmkd' requested start, but it is already running (flags: 36)
+12-31 22:38:28.209   339   339 D nativeloader: InitDefaultPublicLibraries for_preload=0: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libclang_rt.hwasan-aarch64-android.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 22:38:29.936   525   525 I PackageManager: /system/priv-app/GooglePackageInstaller changed; collecting certs
+12-31 22:38:35.801   525   525 V UserSystemPackageInstaller: Checking that all system packages are whitelisted.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: checkWhitelistedSystemPackages(mode=d) has 60 warnings:
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.color.amethyst is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon.pebble is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.color.sand is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon.vessel is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.color.cinnamon is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.settings is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.systemui is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon.taperedrect is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.documentsui is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.quicksearchbox is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.messaging is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.android is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.internal.systemui.onehanded.gestural is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.systemui is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.themepicker is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.color.tangerine is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.color.aquamarine is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.color.black is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.color.green is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.color.ocean is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.color.space is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.contacts is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.launcher is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.settings is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.settings is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.calendar is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.themepicker is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.launcher is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.settings is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.systemui is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.settings is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.systemui is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon.teardrop is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.themepicker is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.dialer is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.gallery3d is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.systemui is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.android is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.android is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.systemui is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.inputmethod.latin is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.android is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.kai.launcher is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.launcher is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon.squircle is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.android is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.color.palette is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.launcher is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.color.carbon is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.launcher is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.filled.themepicker is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.victor.themepicker is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.color.orchid is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.deskclock is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.color.purple is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.sam.themepicker is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.wallpaperpicker is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon.roundedrect is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.rounded.settings is allowlisted but not present.
+12-31 22:38:35.801   525   525 W UserSystemPackageInstaller: com.android.theme.icon_pack.circular.android is allowlisted but not present.
+12-31 22:38:35.801   525   525 I UserSystemPackageInstaller: Reviewing whitelisted packages due to [firstBoot]
+12-31 22:38:35.809   135   135 I lowmemorykiller: lmkd data connection established
+12-31 22:38:35.809   525   555 I ActivityManager: Connection with lmkd established
+12-31 22:38:36.141   525   525 D SystemServerTiming: OnBootPhase_200_com.android.server.pm.PackageInstallerService$Lifecycle
+12-31 22:38:36.141   525   525 V SystemServerTiming: OnBootPhase_200_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-31 22:38:40.491   525   641 I ArtService: Dexopt result: [packageName = com.google.android.packageinstaller] DexContainerFileDexoptResult{dexContainerFile=/system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk, primaryAbi=true, abi=x86_64, actualCompilerFilter=verify, status=SKIPPED, dex2oatWallTimeMillis=0, dex2oatCpuTimeMillis=0, sizeBytes=0, sizeBeforeBytes=0}
+12-31 22:38:43.549   525   525 I ContentCaptureHelper: Setting logging level to DEBUG
+12-31 22:38:43.882   525   525 D SystemServerTiming: OnBootPhase_480_com.android.server.pm.PackageInstallerService$Lifecycle
+12-31 22:38:43.882   525   525 V SystemServerTiming: OnBootPhase_480_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-31 22:38:43.928   525   525 D SystemServerTiming: OnBootPhase_500_com.android.server.pm.PackageInstallerService$Lifecycle
+12-31 22:38:43.928   525   525 V SystemServerTiming: OnBootPhase_500_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-31 22:38:44.145   525   525 D SystemServerTiming: OnBootPhase_520_com.android.server.pm.PackageInstallerService$Lifecycle
+12-31 22:38:44.145   525   525 V SystemServerTiming: OnBootPhase_520_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-31 22:38:44.209   525   525 D SystemServerTiming: OnBootPhase_550_com.android.server.pm.PackageInstallerService$Lifecycle
+12-31 22:38:44.209   525   525 V SystemServerTiming: OnBootPhase_550_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-31 22:38:44.929   525   525 D SystemServerTiming: OnBootPhase_600_com.android.server.pm.PackageInstallerService$Lifecycle
+12-31 22:38:44.929   525   525 V SystemServerTiming: OnBootPhase_600_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-31 22:38:45.013   525   525 D SystemServerTimingAsync: ssm.onStartUser-0_com.android.server.pm.PackageInstallerService$Lifecycle
+12-31 22:38:45.013   525   525 V SystemServerTimingAsync: ssm.onStartUser-0_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-31 22:38:45.022   964   964 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 22:38:45.037   525   954 I ActivityManager: Process WebViewLoader-x86_64 (pid 964) has died: psvc PER 
+12-31 22:38:48.521   525   545 D ActivityManagerTiming: OnBootPhase_1000_com.android.server.pm.PackageInstallerService$Lifecycle
+12-31 22:38:48.521   525   545 V ActivityManagerTiming: OnBootPhase_1000_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-31 22:38:48.732  1558  1558 I CrashDataStore: CrashDataStore.getNativeCrashFileInLastStartup():204 Not found file for native crash.
+12-31 22:38:48.951   525   553 D SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.pm.PackageInstallerService$Lifecycle
+12-31 22:38:48.951   525   553 V SystemServerTimingAsync: ssm.onUnlockingUser-0_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-31 22:38:50.627  1558  1706 I cr_CronetLibraryLoader: Cronet version: 113.0.5672.51, arch: x86_64
+12-31 22:38:52.109  1735  2301 I A       : Loaded shared library: nativecrashreporter
+12-31 22:38:52.301  2300  2300 I UserRestrictionsPolicyHandler: Build type DEBUG = true
+12-31 22:38:53.987   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-31 22:38:53.987   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-31 22:38:53.987   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-31 22:38:55.098  1735  2165 I cr_CronetLibraryLoader: Cronet version: 102.0.4973.2, arch: x86_64
+12-31 22:38:55.297   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-31 22:38:55.297   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-31 22:38:55.297   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-31 22:38:57.138  1735  2780 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-31 22:38:57.616  1735  2879 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed_new"
+12-31 22:38:57.616  1735  2879 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed"
+12-31 22:38:57.616  1735  2879 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+12-31 22:38:57.679  1735  2780 I cr_LibraryLoader: Successfully loaded native library
+12-31 22:38:57.681  1735  2780 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-31 22:38:57.788   525   554 I ActivityManager: Start proc 2841:com.android.chrome/u0a149 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-31 22:38:58.023   525   577 I ActivityManager: Killing 1400:com.google.android.gms.persistent/u0a131 (adj 0): change com.google.android.gms
+12-31 22:38:58.033   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.location.geocode.GeocodeService in 1000ms for connection
+12-31 22:38:58.033   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 11000ms for start-requested
+12-31 22:38:58.033   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 20999ms for start-requested
+12-31 22:38:58.033   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.account.authenticator.GoogleAccountAuthenticatorService in 30999ms for connection
+12-31 22:38:58.034   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService in 40999ms for start-requested
+12-31 22:38:58.034   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.geotimezone.GeoTimeZoneService in 50999ms for connection
+12-31 22:38:58.034   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentBoundBrokerService in 60999ms for connection
+12-31 22:38:58.038   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 70995ms for start-requested
+12-31 22:38:58.039   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiService in 80993ms for connection
+12-31 22:38:58.039   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService in 90993ms for connection
+12-31 22:38:58.040   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.fused.FusedLocationService in 100993ms for connection
+12-31 22:38:58.040   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.GetToken in 110992ms for connection
+12-31 22:38:58.040   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentDirectBootAwareApiService in 120992ms for connection
+12-31 22:38:58.041   525   577 I ActivityManager: Killing 1442:com.google.android.gms/u0a131 (adj 0): change com.google.android.gms
+12-31 22:38:58.047   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 130986ms for connection
+12-31 22:38:58.047   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 140985ms for start-requested
+12-31 22:38:58.074   525   577 I ActivityManager: Killing 1710:com.google.android.apps.youtube.music/u0a156 (adj 0): change com.google.android.gms
+12-31 22:38:58.077   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.apps.youtube.music/.mediabrowser.MusicBrowserService in 150956ms for connection
+12-31 22:38:58.211   525   554 I ActivityManager: Start proc 2934:com.google.android.webview:webview_service/u0a133 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-31 22:38:58.225  1735  2587 W earchbox:search: Long monitor contention with owner ThreadPoolForeg (2593) at void org.chromium.net.X509Util.ensureInitialized()(PG:3) waiters=0 in void org.chromium.net.X509Util.ensureInitialized() for 424ms
+12-31 22:38:58.246  2841  2841 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome isIsolated=false
+12-31 22:38:58.251  1666  2432 I AiAiAdaptiveAudio: AdaptiveAudio config updated, new config=AdaptiveAudioConfig{shouldEnableAdaptiveAudio=false, shouldBypassQprCheck=false, shouldLimitCalibration=true, shouldShowDebugNotification=false, userSettingDefaultValue=false, crashOnError=true, shouldShowPromoNotification=false, useSilenceDetectorStateBugFix=false}
+12-31 22:38:58.468   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-31 22:38:58.468   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-31 22:38:58.468   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-31 22:38:58.484  2841  3024 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~dYGLySeEs2TFmeuNEHGVcw==/com.android.chrome-M__TumlqZncWBXUQ4piVMw==/Chrome.apk
+12-31 22:38:58.488  2841  3024 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=1
+12-31 22:38:58.549  2841  3024 I cr_LibraryLoader: Successfully loaded native library
+12-31 22:38:58.550  2841  3024 I cr_CachingUmaRecorder: Flushed 13 samples from 13 histograms.
+12-31 22:38:58.660   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-31 22:38:58.660   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-31 22:38:58.661   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-31 22:38:58.667  2934  2934 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_service
+12-31 22:38:58.921  2359  2713 I org.webrtc.Logging: CrashStartupListener: Checking conference crashes for 0 account(s).
+12-31 22:38:58.943   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-31 22:38:58.943   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-31 22:38:58.943   525   552 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-31 22:38:59.124  2934  2934 W cr_PlatformSer-Internal: GMS is installed but not enabled
+12-31 22:38:59.143  2841  2993 E GoogleCertificates: 	at Bo0.i(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:378)
+12-31 22:38:59.143  2841  2993 E GoogleCertificates: 	at fT0.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:19)
+12-31 22:38:59.143  2841  2993 E GoogleCertificates: 	at tU0.c(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:30)
+12-31 22:38:59.143  2841  2993 E GoogleCertificates: 	at sy0.g(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:29)
+12-31 22:38:59.143  2841  2993 E GoogleCertificates: 	at sy0.f(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:7)
+12-31 22:38:59.143  2841  2993 E GoogleCertificates: 	at CR0.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:3)
+12-31 22:38:59.143  2841  2993 E GoogleCertificates: 	at n3.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-31 22:38:59.143  2841  2993 E GoogleCertificates: 	at Ji.call(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:10)
+12-31 22:38:59.143  2841  2993 E GoogleCertificates: 	at Ki.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:26)
+12-31 22:38:59.143  2841  2993 E GoogleCertificates: 	at LJ2.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-31 22:38:59.143  2841  2993 E GoogleCertificates: 	at fj3.f(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:64)
+12-31 22:38:59.143  2841  2993 E GoogleCertificates: 	at dj3.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:3)
+12-31 22:38:59.143  2841  2993 E GoogleCertificates: 	at TK.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:8)
+12-31 22:38:59.144  2841  2993 E GoogleCertificates: 	at Bo0.i(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:378)
+12-31 22:38:59.144  2841  2993 E GoogleCertificates: 	at fT0.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:19)
+12-31 22:38:59.144  2841  2993 E GoogleCertificates: 	at fT0.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-31 22:38:59.144  2841  2993 E GoogleCertificates: 	at tU0.c(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:139)
+12-31 22:38:59.144  2841  2993 E GoogleCertificates: 	at sy0.g(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:29)
+12-31 22:38:59.144  2841  2993 E GoogleCertificates: 	at sy0.f(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:7)
+12-31 22:38:59.144  2841  2993 E GoogleCertificates: 	at CR0.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:3)
+12-31 22:38:59.144  2841  2993 E GoogleCertificates: 	at n3.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-31 22:38:59.144  2841  2993 E GoogleCertificates: 	at Ji.call(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:10)
+12-31 22:38:59.144  2841  2993 E GoogleCertificates: 	at Ki.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:26)
+12-31 22:38:59.144  2841  2993 E GoogleCertificates: 	at LJ2.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-31 22:38:59.144  2841  2993 E GoogleCertificates: 	at fj3.f(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:64)
+12-31 22:38:59.144  2841  2993 E GoogleCertificates: 	at dj3.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:3)
+12-31 22:38:59.144  2841  2993 E GoogleCertificates: 	at TK.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:8)
+12-31 22:38:59.814  2934  3079 I cr_VariationsUtils: Scheduling seed download job
+12-31 22:38:59.844   525   553 D SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.PackageInstallerService$Lifecycle
+12-31 22:38:59.844   525   553 V SystemServerTimingAsync: ssm.onUnlockedUser-0_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-31 22:39:01.434  2934  3036 I cr_VariationsUtils: Downloading new seed
+12-31 22:39:01.618  2934  3036 I cr_VariationsSeedFetch: Fetched first run seed in 183 ms
+12-31 22:39:03.395   525   577 I ActivityManager: Killing 3348:com.android.intentresolver/u0a92 (adj 0): change com.android.intentresolver
+12-31 22:39:04.373   525   577 I ActivityManager: Killing 3382:com.android.nfc/1027 (adj 0): change com.android.nfc
+12-31 22:39:04.647   525   577 I ActivityManager: Killing 2359:com.google.android.gm/u0a144 (adj 0): change com.google.android.gm
+12-31 22:39:04.648   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gm/com.android.email.job.UpgradeJob$UpgradeJobService in 1000ms for connection
+12-31 22:39:04.648   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gm/com.android.email.job.MigrateDaJob$MigrateDaJobService in 11000ms for connection
+12-31 22:39:04.648   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gm/androidx.work.impl.background.systemjob.SystemJobService in 21000ms for connection
+12-31 22:39:04.649   525   577 W ActivityManager: Scheduling restart of crashed service com.google.android.gm/com.android.email.job.BootCompletedJob$BootCompletedJobService in 31000ms for connection
+12-31 22:39:04.962   525  3486 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.pm.PackageInstallerService$Lifecycle
+12-31 22:39:04.962   525  3486 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.pm.PackageInstallerService$Lifecycle took to complete: 0ms
+12-31 22:39:05.676  2841  2909 E GoogleCertificates: 	at Bo0.i(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:378)
+12-31 22:39:05.676  2841  2909 E GoogleCertificates: 	at fT0.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:19)
+12-31 22:39:05.676  2841  2909 E GoogleCertificates: 	at tU0.c(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:30)
+12-31 22:39:05.676  2841  2909 E GoogleCertificates: 	at sy0.g(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:29)
+12-31 22:39:05.676  2841  2909 E GoogleCertificates: 	at fI.J(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:41)
+12-31 22:39:05.676  2841  2909 E GoogleCertificates: 	at fI.d(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:32)
+12-31 22:39:05.676  2841  2909 E GoogleCertificates: 	at m80.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:3)
+12-31 22:39:05.676  2841  2909 E GoogleCertificates: 	at g21.onTransact(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:498)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at Bo0.i(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:378)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at fT0.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:19)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at fT0.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at tU0.c(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:139)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at sy0.g(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:29)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at fI.J(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:41)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at fI.d(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:32)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at m80.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:3)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at g21.onTransact(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:498)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at Bo0.i(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:378)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at fT0.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:19)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at tU0.c(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:30)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at sy0.g(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:29)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at fI.J(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:41)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at fI.d(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:32)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at m80.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:3)
+12-31 22:39:05.678  2841  2909 E GoogleCertificates: 	at g21.onTransact(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:498)
+12-31 22:39:05.679  2841  2909 E GoogleCertificates: 	at Bo0.i(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:378)
+12-31 22:39:05.679  2841  2909 E GoogleCertificates: 	at fT0.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:19)
+12-31 22:39:05.679  2841  2909 E GoogleCertificates: 	at fT0.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-31 22:39:05.679  2841  2909 E GoogleCertificates: 	at tU0.c(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:139)
+12-31 22:39:05.679  2841  2909 E GoogleCertificates: 	at sy0.g(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:29)
+12-31 22:39:05.679  2841  2909 E GoogleCertificates: 	at fI.J(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:41)
+12-31 22:39:05.679  2841  2909 E GoogleCertificates: 	at fI.d(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:32)
+12-31 22:39:05.679  2841  2909 E GoogleCertificates: 	at m80.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:3)
+12-31 22:39:05.679  2841  2909 E GoogleCertificates: 	at g21.onTransact(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:498)
+12-31 22:39:05.980  3543  3622 I org.webrtc.Logging: CrashStartupListener: Checking conference crashes for 0 account(s).
+12-31 22:39:06.193  3673  3673 D nativeloader: Configuring clns-shared-6 for other apk /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk. target_sdk_version=34, uses_libraries=, library_path=/system/priv-app/GooglePackageInstaller/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.packageinstaller:/system/priv-app/GooglePackageInstaller:/system/lib64:/system_ext/lib64
+12-31 22:39:06.397  1558  1608 I Environment: Environment.isPackageInstalled():237 com.bitstrips.imoji is not installed
+12-31 22:39:07.680   525   577 I ActivityManager: Killing 3758:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-31 22:39:07.711   525   577 I ActivityManager: Killing 0:com.google.android.settings.intelligence/u0a118 (adj -10000): change com.google.android.settings.intelligence
+12-31 22:39:08.507  1054  1396 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 22:39:08.516  1054  1396 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 22:39:09.043  1054  1396 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 22:39:09.379  1054  1396 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 22:39:09.381  1054  1396 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 22:39:10.104  1054  1396 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 22:39:10.150  1054  1396 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 22:39:22.989   525   577 D PackageInstallerSession: Marking session 459218167 as applied
+12-31 22:39:23.205  4124  4124 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 22:39:23.208  4124  4124 I AndroidRuntime: Using default boot image
+12-31 22:39:23.210  4124  4124 I AndroidRuntime: Leaving lock profiling enabled
+12-31 22:39:23.309  4124  4124 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 22:39:23.352  4124  4124 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-31 22:39:23.356  4124  4124 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-31 22:39:23.356  4124  4124 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-31 22:39:23.357  4124  4124 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-31 22:39:24.474  4124  4124 D AndroidRuntime: Shutting down VM
+12-31 22:39:29.362  4298  4298 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 22:39:29.365  4298  4298 I AndroidRuntime: Using default boot image
+12-31 22:39:29.365  4298  4298 I AndroidRuntime: Leaving lock profiling enabled
+12-31 22:39:29.424  4298  4298 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 22:39:29.448  4298  4298 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-31 22:39:29.448  4298  4298 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-31 22:39:29.448  4298  4298 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-31 22:39:29.449  4298  4298 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-31 22:39:29.456  4298  4298 D AndroidRuntime: Shutting down VM
+12-31 22:39:30.725  4316  4316 I cr_WVCFactoryProvider: Loaded version=113.0.5672.136 minSdkVersion=29 isBundle=false multiprocess=true packageId=2
+12-31 22:39:30.752  4316  4316 I cr_LibraryLoader: Successfully loaded native library
+12-31 22:39:30.754  4316  4316 I cr_CachingUmaRecorder: Flushed 8 samples from 8 histograms.
+12-31 22:39:30.766  4316  4344 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.victortandil.revelado/app_webview/variations_seed_new"
+12-31 22:39:30.766  4316  4344 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.victortandil.revelado/app_webview/variations_seed"
+12-31 22:39:30.768  4316  4344 I cr_VariationsUtils: Requesting new seed from IVariationsSeedServer
+12-31 22:39:30.776  4316  4316 W cr_PlatformSer-Internal: GMS is installed but not enabled
+12-31 22:39:30.812   525   554 I ActivityManager: Start proc 4347:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.victortandil.revelado/org.chromium.content.app.SandboxedProcessService0:0}
+12-31 22:39:30.855  4347  4347 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-31 22:39:30.856  4347  4347 I cr_ChildProcessService: Creating new ChildProcessService pid=4347
+12-31 22:39:30.912   525   554 I ActivityManager: Start proc 4379:com.google.android.webview:webview_apk/u0a133 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-31 22:39:30.998  4379  4379 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_apk
+12-31 22:39:30.998  4316  4367 W cr_media: BLUETOOTH_CONNECT permission is missing.
+12-31 22:39:30.999  4316  4367 W cr_media: registerBluetoothIntentsIfNeeded: Requires BLUETOOTH permission
+12-31 22:39:31.002  4347  4359 I cr_LibraryLoader: Successfully loaded native library
+12-31 22:39:31.003  4347  4359 I cr_CachingUmaRecorder: Flushed 2 samples from 2 histograms.
+12-31 22:39:31.082  2934  3079 I cr_VariationsUtils: Throttling seed download job
+12-31 22:39:31.082  2934  3079 I cr_VariationsUtils: Writing new seed to app's data directory
+12-31 22:39:31.088  4379  4379 I cr_LibraryLoader: Successfully loaded native library
+12-31 22:39:31.262  4379  4417 W cr_AWNetworkFetcherTask: IOException during downloadToFile.
+12-31 22:39:31.262  4379  4417 W cr_AWNetworkFetcherTask: java.io.IOException: Cleartext HTTP traffic to edgedl.me.gvt1.com not permitted
+12-31 22:39:31.262  4379  4417 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.HttpHandler$CleartextURLFilter.checkURLPermitted(HttpHandler.java:127)
+12-31 22:39:31.262  4379  4417 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.execute(HttpURLConnectionImpl.java:462)
+12-31 22:39:31.262  4379  4417 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponse(HttpURLConnectionImpl.java:411)
+12-31 22:39:31.262  4379  4417 W cr_AWNetworkFetcherTask: 	at com.android.okhttp.internal.huc.HttpURLConnectionImpl.getResponseCode(HttpURLConnectionImpl.java:542)
+12-31 22:39:31.262  4379  4417 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+12-31 22:39:48.891  1735  2171 I ContentCaptureHelper: Setting logging level to DEBUG
+12-31 22:46:39.717   525   954 I ActivityManager: Process com.android.settings (pid 1054) has died: cch+5 TRNB
+12-31 22:46:40.371  5845  5857 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 22:46:40.958  5845  5857 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 22:46:41.093  5845  5857 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-31 22:49:41.838  5886  5886 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 22:49:41.842  5886  5886 I AndroidRuntime: Using default boot image
+12-31 22:49:41.842  5886  5886 I AndroidRuntime: Leaving lock profiling enabled
+12-31 22:49:41.910  5886  5886 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 22:49:41.937  5886  5886 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-31 22:49:41.937  5886  5886 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-31 22:49:41.937  5886  5886 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-31 22:49:41.938  5886  5886 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-31 22:49:42.040  5886  5886 D AndroidRuntime: Shutting down VM
+12-31 22:49:45.028   525   608 I ActivityManager: Killing 3673:com.google.android.packageinstaller/u0a93 (adj 975): empty #17
+12-31 22:49:45.033   525   608 I ActivityManager: Killing 2047:com.google.android.contacts/u0a154 (adj 975): empty #18
+12-31 22:49:45.035   525   608 I ActivityManager: Killing 3963:com.google.android.marvin.talkback/u0a138 (adj 985): empty #19
+12-31 22:49:45.035   525   608 I ActivityManager: Killing 3961:com.google.android.healthconnect.controller/u0a173 (adj 985): empty #20
+12-31 22:49:45.035   525   608 I ActivityManager: Killing 3946:com.android.emergency/u0a165 (adj 995): empty #21
+12-31 22:49:45.036   525   608 I ActivityManager: Killing 2075:com.google.android.documentsui/u0a98 (adj 995): empty #22
+12-31 22:49:45.036   525   608 I ActivityManager: Killing 1927:com.android.providers.calendar/u0a90 (adj 999): empty #23
+12-31 22:49:45.036   525   608 I ActivityManager: Killing 3739:com.google.android.rkpdapp/u0a186 (adj 999): empty #24
+12-31 22:49:45.036   525   608 I ActivityManager: Killing 3155:com.google.android.tts/u0a150 (adj 999): empty #25
+12-31 22:49:45.038   525   608 I ActivityManager: Killing 3590:com.google.android.configupdater/u0a130 (adj 999): empty #26
+12-31 22:49:45.038   525   608 I ActivityManager: Killing 2841:com.android.chrome/u0a149 (adj 999): empty #27
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 2484:com.android.externalstorage/u0a85 (adj 999): empty #28
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 2300:com.google.android.devicelockcontroller/u0a184 (adj 999): empty #29
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 3409:com.android.shell/2000 (adj 999): empty #30
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 1302:com.google.android.cellbroadcastreceiver/u0a181 (adj 999): empty #31
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 2782:com.android.imsserviceentitlement/u0a117 (adj 999): empty #32
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 3347:com.android.dynsystem:dynsystem/1000 (adj 999): empty #33
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 3321:com.android.dynsystem/1000 (adj 999): empty #34
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 2166:com.android.carrierdefaultapp/u0a108 (adj 999): empty #35
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 3292:com.android.camera2/u0a145 (adj 999): empty #36
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 1700:com.android.managedprovisioning/u0a99 (adj 999): empty #37
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 3214:com.google.android.onetimeinitializer/u0a126 (adj 999): empty #38
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 3127:com.android.traceur/u0a116 (adj 999): empty #39
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 1340:com.android.cellbroadcastreceiver/u0a91 (adj 999): empty #40
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 1960:com.android.keychain/1000 (adj 999): empty #41
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 1865:com.android.printspooler/u0a104 (adj 999): empty #42
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 1744:com.google.android.googlesdksetup/u0a158 (adj 999): empty #43
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 2377:com.android.localtransport/1000 (adj 999): empty #44
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 1451:com.android.carrierconfig/u0a163 (adj 999): empty #45
+12-31 22:49:45.039   525   608 I ActivityManager: Killing 1130:com.android.bluetooth/1002 (adj 999): empty #46
+12-31 22:49:45.144   525   954 W ActivityManager: Scheduling restart of crashed service com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService in 1000ms for connection
+12-31 22:49:46.152   525   554 I ActivityManager: Start proc 5918:com.android.chrome/u0a149 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-31 22:49:46.213  5918  5918 I cr_SplitCompatApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=true processName=com.android.chrome isIsolated=false
+12-31 22:49:46.221  5918  5938 I cr_LibraryLoader: Loading monochrome_64 from within /data/app/~~dYGLySeEs2TFmeuNEHGVcw==/com.android.chrome-M__TumlqZncWBXUQ4piVMw==/Chrome.apk
+12-31 22:49:46.222  5918  5938 I cr_Linker: loadLibraryImplLocked: monochrome_64, relroMode=1
+12-31 22:49:46.233  5918  5933 E GoogleCertificates: 	at Bo0.i(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:378)
+12-31 22:49:46.233  5918  5933 E GoogleCertificates: 	at fT0.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:19)
+12-31 22:49:46.233  5918  5933 E GoogleCertificates: 	at tU0.c(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:30)
+12-31 22:49:46.233  5918  5933 E GoogleCertificates: 	at sy0.g(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:29)
+12-31 22:49:46.233  5918  5933 E GoogleCertificates: 	at sy0.f(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:7)
+12-31 22:49:46.233  5918  5933 E GoogleCertificates: 	at CR0.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:3)
+12-31 22:49:46.233  5918  5933 E GoogleCertificates: 	at n3.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-31 22:49:46.233  5918  5933 E GoogleCertificates: 	at Ji.call(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:10)
+12-31 22:49:46.233  5918  5933 E GoogleCertificates: 	at Ki.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:26)
+12-31 22:49:46.233  5918  5933 E GoogleCertificates: 	at LJ2.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-31 22:49:46.233  5918  5933 E GoogleCertificates: 	at fj3.f(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:64)
+12-31 22:49:46.233  5918  5933 E GoogleCertificates: 	at dj3.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:3)
+12-31 22:49:46.233  5918  5933 E GoogleCertificates: 	at TK.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:8)
+12-31 22:49:46.234  5918  5933 E GoogleCertificates: 	at Bo0.i(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:378)
+12-31 22:49:46.234  5918  5933 E GoogleCertificates: 	at fT0.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:19)
+12-31 22:49:46.234  5918  5933 E GoogleCertificates: 	at fT0.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-31 22:49:46.234  5918  5933 E GoogleCertificates: 	at tU0.c(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:139)
+12-31 22:49:46.234  5918  5933 E GoogleCertificates: 	at sy0.g(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:29)
+12-31 22:49:46.234  5918  5933 E GoogleCertificates: 	at sy0.f(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:7)
+12-31 22:49:46.234  5918  5933 E GoogleCertificates: 	at CR0.a(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:3)
+12-31 22:49:46.234  5918  5933 E GoogleCertificates: 	at n3.b(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-31 22:49:46.234  5918  5933 E GoogleCertificates: 	at Ji.call(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:10)
+12-31 22:49:46.234  5918  5933 E GoogleCertificates: 	at Ki.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:26)
+12-31 22:49:46.234  5918  5933 E GoogleCertificates: 	at LJ2.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:5)
+12-31 22:49:46.234  5918  5933 E GoogleCertificates: 	at fj3.f(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:64)
+12-31 22:49:46.234  5918  5933 E GoogleCertificates: 	at dj3.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:3)
+12-31 22:49:46.234  5918  5933 E GoogleCertificates: 	at TK.run(chromium-TrichromeChromeGoogle6432.aab-stable-567263637:8)
+12-31 22:49:46.241  5918  5938 I cr_LibraryLoader: Successfully loaded native library
+12-31 22:49:46.241  5918  5938 I cr_CachingUmaRecorder: Flushed 24 samples from 23 histograms.
+12-31 22:49:47.929  5943  5943 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 22:49:47.933  5943  5943 I AndroidRuntime: Using default boot image
+12-31 22:49:47.933  5943  5943 I AndroidRuntime: Leaving lock profiling enabled
+12-31 22:49:47.992  5943  5943 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 22:49:48.014  5943  5943 W libc    : Access denied finding property "ro.product.name_for_attestation"
+12-31 22:49:48.014  5943  5943 W libc    : Access denied finding property "ro.product.brand_for_attestation"
+12-31 22:49:48.014  5943  5943 W libc    : Access denied finding property "ro.product.model_for_attestation"
+12-31 22:49:48.015  5943  5943 D AndroidRuntime: Calling main entry com.android.commands.content.Content
+12-31 22:49:48.028  5943  5943 D AndroidRuntime: Shutting down VM
+12-31 22:49:48.902   525   545 I ActivityManager: Killing 4160:com.google.android.apps.messaging:rcs/u0a129 (adj 985): empty #17
+12-31 22:50:18.627  1625  1655 I MediaProvider: Open with lower FS for /storage/emulated/0/Pictures/Revelado/.pending-1799362218-grande.jpg. Uid: 10192
+12-31 22:50:18.632  1625  1655 D MediaProvider: Moving /storage/emulated/0/Pictures/Revelado/.pending-1799362218-grande.jpg to /storage/emulated/0/Pictures/Revelado/grande.jpg
+12-31 22:50:24.104  4316  4316 I Revelado: WARNING Failed to create WebGPU Context Provider @https://appassets.androidplatform.net/index.html:0
