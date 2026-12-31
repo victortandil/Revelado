@@ -29,7 +29,7 @@ const fmtR = (a, b) => `${fmtT(a)} a ${fmtT(b)}`;
 const OK_FX = new Set(['adjust', 'art', 'hdr', 'lente', 'night', 'blur', 'pixel', 'replace', 'edge', 'light']);
 export const videoOp = op => OK_FX.has(op.kind) && !op.stroke; // qué efectos del editor de fotos sirven para todo el video
 const filterOp = name => { for (const grp of FILTERS) for (const f of grp.items || []) if (f.name === name) return { kind: 'adjust', p: { ...f.p } }; return null; };
-let uidN = 1; const uid = () => 'c' + Date.now().toString(36) + (++uidN).toString(36) + Math.floor(Math.random() * 1296).toString(36);
+const uid = () => 'c' + Date.now().toString(36) + (++uidN).toString(36) + Math.floor(Math.random() * 1296).toString(36);
 
 // ---------- lectura de un clip cuadro por cuadro ----------
 const cfgOf = v => ({ codec: v.codec, codedWidth: v.cw, codedHeight: v.ch, ...(v.desc ? { description: v.desc } : {}), ...(globalThis.__vsw ? { hardwareAcceleration: 'prefer-software' } : {}) }); /* __vsw: solo para el emulador, cuyo decodificador del anfitrión se cae */
